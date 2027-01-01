@@ -1,0 +1,129 @@
+import React,{useEffect,useState} from 'react'
+import {Trophy,ChevronDown,Timer,BookOpen} from 'lucide-react'
+import rows from './footage.json'
+import races from './race.json'
+import db from './gear.json'
+import monsters from './monsters.json'
+import './runs.css'
+
+const roster=monsters.filter(m=>!m.small),names=Object.fromEntries(roster.map(m=>[m.id,m.name]))
+const gear=Object.fromEntries(Object.values(db.items).map(i=>[i.id,i]))
+const slots=['武器','頭','身','腕','腰','腳']
+const external={target:'_blank',rel:'noreferrer'}
+const raceHome='https://mhn-leaderboard.pages.dev/'
+const pairs=Object.values(races).reduce((n,obj)=>n+Object.keys(obj).length,0)
+const total=Object.values(races).flatMap(v=>Object.values(v).flat()).length
+const reached=new Set([...rows.map(r=>r.id+r.type),...Object.entries(races).flatMap(([id,types])=>Object.keys(types).map(t=>id+t))]).size
+const href=(id,t,j)=>'?'+new URLSearchParams({monster:id,fight:t,...j!=null?{run:j}:{}})+'#runs'
+const evidence=r=>r.seen?'已核戰鬥畫面':r.paper?'結算圖與原帖':r.new14?(hasGuide(r)?'作者自述 · 未核畫面':'僅配裝'):r.demo?'另附動作示範':r.video?'原帖與影片標題':'原帖紀錄'
+const hasGuide=r=>Boolean(r.combo&&r.window)
+const verified=r=>r.seen&&r.pieces.length===6
+const complete=r=>verified(r)&&r.driftKnown&&hasGuide(r)&&!r.score.includes('內')
+const guideCount=rows.filter(hasGuide).length
+const keyOf=r=>r.id+'|'+r.type
+const counted=fn=>new Set(rows.filter(fn).map(keyOf)).size
+const filters=[
+ ['1','全部紀錄',()=>true],
+ ['guide','有打法',hasGuide],
+ ['gear','六件裝備',r=>r.pieces.length===6],
+ ['verified','畫面＋六件',verified],
+ ['new','本次新增',r=>r.new14],
+ ['drift','逐件漂移',r=>r.driftKnown],
+ ['full','完整實戰',complete],
+ ['only','僅配裝',r=>!hasGuide(r)],
+ ['seen','已核畫面',r=>r.seen],
+ ['race','計時投稿',()=>false],
+]
+function weaponTitle(i){return i.end||i.name}
+function Chips({ids,open,Art}){
+ return <div className="eGear">{ids.map(id=>{
+ const i=gear[id]
+ return <button key={id} onClick={()=>open(i)}><Art i={i}/><span><small>{slots[i.slot]}</small>{i.slot?i.series:weaponTitle(i)}</span></button>
+ })}</div>
+}
+function Record({r,open,Art}){
+ const yt=r.video?.includes('youtube.com/watch?')
+ const timeLinks=r.seen&&r.video&&(yt||(!r.part2&&/discourse-cdn\.com.*\.(mov|mp4)$/i.test(r.video)))
+ const linkAt=tm=>{const u=new URL(r.video),seconds=Number(tm.slice(0,2))*60+Number(tm.slice(-2));if(yt)u.searchParams.set('t',seconds+'s');else u.hash='t='+seconds;return u.href}
+ return <div className="sourceRun">
+ <div className="runTop"><div><small>{r.rank} · {r.type}</small><h3>{r.player}</h3></div><strong>{r.score}</strong></div>
+ <div className="runPad">
+ <div className="eMarks"><span>{evidence(r)}</span><span>{r.region}</span>{r.new14&&<span>本次新增</span>}{r.driftKnown&&<span>逐件漂移</span>}{r.pieces.length===6?<span>武器及五件防具</span>:<span>部分裝備</span>}</div>
+ <h4>這一場的裝備</h4><p>{r.gear}</p>
+ <Chips ids={r.pieces} {...{open,Art}}/>
+ {!!r.pieces.length&&<small className="ref13">點裝備查圖鑑，實戰等級與漂移以本場來源為準。</small>}
+  {r.drift&&<section className="drift14"><h4>漂移鍊成</h4>
+ {r.driftSlots?<dl>{r.driftSlots.map((v,j)=><div key={j}><dt>{slots[j+1]} · {r.armor[j]}</dt><dd>{v}</dd></div>)}</dl>:<p>{r.drift}</p>}</section>}
+ {hasGuide(r)?<div className="eSteps"><div><h4>連招與打點</h4><p>{r.combo}</p></div>
+ <div><h4>輸出時機</h4><p>{r.window}</p></div></div>:<p className="missing14">已查到配裝，尚未核實這一場的連招與輸出時機。</p>}
+ <div className="proofLine">{r.proof}</div>
+ <div className="eLinks"><a href={r.source} {...external}>{r.source===r.video?'原片與說明欄':'玩家原帖'}</a>
+ {r.buildURL&&<a href={r.buildURL} {...external}>作者配裝表</a>}
+ {r.video&&r.source!==r.video&&<a href={r.video} {...external}>{r.demo?'動作示範':r.part2?'前段影片':'原帖影片'}</a>}
+ {r.part2&&<a {...external} href={r.part2}>後段影片</a>}
+ {r.equipmentPost&&<a {...external} href={r.equipmentPost}>配裝原帖</a>}
+ {timeLinks&&[...new Set((r.combo+' '+r.window).match(/\d\d:\d\d/g)||[])].slice(0,7).map(tm=><a key={tm} href={linkAt(tm)} {...external}>{tm}</a>)}</div>
+ </div></div>
+}
+function TimeRow({record,open,Art}){
+ const [rank,s,id,g,user,date,url,archive,note]=record,i=gear[id]
+ return <div className="raceItem">
+ <div className="timeTitle"><strong>★{rank}　{s} 秒</strong><b>{user}</b><small>{date}</small></div>
+ <button className="fromRace" onClick={()=>open(i)}><Art i={i}/><span>{i.series} · {i.type}　{g}<small>{archive.includes('体力調整済')?'體力調整版':archive.includes('古龍迎撃戦')?'古龍迎擊戰':'一般個體'} · 查武器詳情</small></span></button>
+ {note&&<small className="ref13">{note}</small>}<div className="eLinks"><a {...external} href={url}>投稿原片</a><a {...external} href={raceHome+'archives/'+encodeURIComponent(archive)}>核對榜單</a></div>
+ </div>
+}
+export function MonsterRuns({m,t,select,open,Art}){
+ useEffect(()=>{
+  if(location.hash==='#runs'||new URLSearchParams(location.search).has('run')){
+   const id=requestAnimationFrame(()=>document.getElementById('runs')?.scrollIntoView({block:'start'}))
+   return ()=>cancelAnimationFrame(id)
+  }
+ },[m.id])
+ const entries=rows.filter(r=>r.id===m.id),matches=entries.filter(r=>r.type===t).sort((a,b)=>Number(hasGuide(b))-Number(hasGuide(a))||Number(b.seen)-Number(a.seen))
+ const active=rows[Number(new URL(location.href).searchParams.get('run')??-1)]
+ if(matches.includes(active))matches.unshift(...matches.splice(matches.indexOf(active),1))
+ const others=[...new Set(entries.map(r=>r.type))].filter(n=>n!==t)
+ const records=races[m.id]?.[t]||[]
+ return <div className="hunterRuns" id="runs">
+ <div className="bookTitle"><h2><Trophy size={19}/>玩家實戰</h2><a href="?monsters=1&runs=1">全部紀錄</a></div>
+ <div className="runSelect"><label className="bookFilter"><select aria-label="切換實戰武器" value={t} onChange={e=>select(e.target.value)}>{db.types.map(n=><option value={n} key={n}>{n} · {entries.some(r=>r.type===n&&hasGuide(r))?'有打法':entries.some(r=>r.type===n)?'有配裝':races[m.id]?.[n]?'有秒數':'待查證'}</option>)}</select><ChevronDown size={18}/></label>
+ <span>{m.name} · {t}</span></div>
+ {others.length>0&&<div className="otherRuns">其他實戰 {others.map(n=><button key={n} onClick={()=>select(n)}>{n}</button>)}</div>}
+ {matches.map((r,j)=><div key={r.source+r.player+j}><Record {...{r,open,Art}}/></div>)}
+ {!matches.length&&!records.length&&<p className="sourceNote">這組尚未查到能對應同場成績與裝備的資料。</p>}
+ {!!records.length&&<><h3 className="raceLead"><Timer size={18}/>計時投稿</h3>
+ <div className="raceGrid">{records.map(record=><TimeRow key={record[6]} {...{record,open,Art}}/>)}</div>
+ <p className="sourceNote">以上秒數、系列與階級來自 <a href={raceHome+'guideline'} {...external}>MHN Leaderboard</a> 投稿，未逐片核對。武器與原片有出入時會註明，防具、連招與時機需另有證據。{!matches.length&&'這組仍缺同場配裝與打法。'}</p></>}
+ </div>
+}
+export function RunBanner(){
+ return <a className="runBanner" href="?monsters=1&runs=1"><Trophy size={23}/><span>玩家實戰紀錄<small>{guideCount} 場打法 · {total.toLocaleString('zh-TW')} 筆計時投稿</small></span><b>查實戰</b></a>
+}
+export function RunIndex({norm}){
+ const initial=new URLSearchParams(location.search)
+ const start=filters.find(f=>f[0]===initial.get('runs'))||filters[0]
+ const [type,change]=useState(''),[mode,view]=useState(start[1]),[q,set]=useState('')
+ const active=filters.find(f=>f[1]===mode)
+ const find=s=>norm(s).includes(norm(q.trim()))
+ const shown=rows.filter(r=>active[2](r)&&(!type||r.type===type)&&find([names[r.id],r.type,r.player,r.gear,r.drift,r.combo,r.window,r.proof,r.region,r.rank].join(' '))).sort((a,b)=>Number(!!b.new14)-Number(!!a.new14)||Number(complete(b))-Number(complete(a))||Number(b.seen)-Number(a.seen)||Number(hasGuide(b))-Number(hasGuide(a)))
+ const list=roster.filter(m=>find(m.name)&&races[m.id]&&(!type||races[m.id][type]))
+ return <>
+ <a className="crumb" href="?monsters=1">魔物圖鑑</a>
+ <div className="bookTitle"><h2><Trophy size={21}/>玩家實戰紀錄</h2></div>
+ <p className="sourceNote">{roster.length} 隻大型魔物 × {db.types.length} 種武器，共 {roster.length*db.types.length} 組。已有 {reached} 組可查成績，{roster.length*db.types.length-reached} 組待查。其中 {counted(hasGuide)} 組有打法，{counted(()=>true)-counted(hasGuide)} 組有配裝待核打法，{reached-counted(()=>true)} 組僅有計時投稿。</p>
+ <div className="bookBlock finder13">
+ <div className="filterRow"><input type="search" value={q} onChange={e=>set(e.target.value)} placeholder={mode==='計時投稿'?'搜尋魔物':'魔物、玩家、技能、語言'} aria-label="搜尋實戰"/>
+ <label className="bookFilter"><select value={type} aria-label="依武器篩選" onChange={e=>change(e.target.value)}><option value="">全武器</option>{db.types.map(t=><option key={t}>{t}</option>)}</select><ChevronDown size={16}/></label></div>
+ <div className="bookChoice">{filters.map(([code,n])=><button key={n} aria-pressed={mode===n} onClick={()=>{view(n);const url=new URL(location.href);url.searchParams.set('runs',code);history.replaceState(history.state,'',url)}}>{n}</button>)}</div>
+ <small>{mode==='計時投稿'?total+' 筆投稿，涵蓋 '+pairs+' 組魔物與武器。僅列星級、時間與武器資料。':mode==='完整實戰'?'本次已核對戰鬥片段、連招、時機、用時、武器及五件防具的紀錄。包含已確認未裝漂移的欄位。':mode==='逐件漂移'?'依作者逐件列出的漂移或配裝表整理，包含明確標示的空槽。':mode==='僅配裝'?'已找到作者配裝，缺少可核實的實戰連招或時機。':rows.length+' 筆紀錄，其中 '+guideCount+' 筆有打法，'+rows.filter(r=>r.seen).length+' 筆看過戰鬥畫面。語言依原片或貼文標示，可搜尋「日文」或「繁中」。'}</small>
+ </div>
+ {mode==='計時投稿'?<>
+ <p className="sourceNote">依 <a href={raceHome} {...external}>MHN Leaderboard</a> 公開檔案選錄至 2026/11/11。每組先選高星級，再按用時挑選。另有不同玩家的同星級 YouTube 投稿時加列一場。不同版本與狩獵條件分別看待。</p>
+ <div className="beastDeck">{list.map(m=><div className="bookBlock" key={m.id}><h3>{m.name}</h3><div className="bookChoice">{db.types.filter(n=>races[m.id][n]&&(!type||type===n)).map(n=><a key={n} href={href(m.id,n)}>{n} · ★{races[m.id][n][0][0]}</a>)}</div></div>)}</div></>:
+ <><p className="sourceNote">符合 {shown.length} 場。成績採結算、作者報時或榜單投稿。「50 秒內」僅表示達標。時間碼用來定位招式。六件裝備指武器系列與五件防具。</p>
+ <div className="beastDeck">{shown.map(r=><a key={rows.indexOf(r)} className="beastMini" href={href(r.id,r.type,rows.indexOf(r))}><img loading="lazy" className="fieldIcon" alt="" src={'/beasts/'+r.id+'.png'}/><span><strong>{names[r.id]} · {r.type}</strong><b className="hitMat">{r.rank}　{r.score}</b><small>{r.player} · {evidence(r)} · {r.region}{r.driftKnown?' · 逐件漂移':''}</small></span></a>)}</div></>}
+ {!(mode==='計時投稿'?list:shown).length&&<div className="bookEmpty">沒有相符的紀錄，請試試其他關鍵字或武器。</div>}
+ <p className="sourceNote"><BookOpen size={15}/> 實戰資料來自玩家。圖鑑保留原作者的版本與活動條件。影片連結若失效，可回原帖或榜單核對。</p>
+ </>
+}

@@ -1,0 +1,72 @@
+.runBanner,.runSelect,.runTop,.timeTitle,.eMarks,.eLinks,.fromRace,.eGear button,.raceLead,.otherRuns{display:flex;align-items:center;gap:9px}
+.runBanner{border:1px solid #b7cfc0;background:#e4f2eb;color:#145144;font-weight:700;gap:14px;padding:14px 18px;border-radius:14px;margin:16px 0;font-size:17px}
+.runBanner>span,.timeTitle b,.fromRace span{flex:1;min-width:0}
+.runBanner small,.timeTitle small,.fromRace small,.eGear small,.finder13 small,.runTop small{display:block;font-size:14px;font-weight:500;line-height:1.45}
+.runBanner b{font-size:14px}
+.hunterRuns{scroll-margin-top:65px}
+.runSelect{justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:15px}
+.runSelect select{font-size:16px;color:#145448}
+.runSelect>span{color:#65533d;font-weight:700}
+.otherRuns{font-size:14px;margin-top:11px;gap:6px;flex-wrap:wrap;color:#605746}
+.otherRuns button,.eLinks a{font-size:14px;color:#165c50;background:#fbfcf5;border:1px solid #cbd7ca;padding:7px 11px;border-radius:9px;min-height:39px;display:inline-flex;align-items:center;justify-content:center;font-weight:650}
+.sourceRun,.raceItem{border-radius:15px;border:1px solid var(--rule);background:var(--warm);box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.sourceRun{margin-top:13px}
+.runTop{background:#154f46;color:white;justify-content:space-between;padding:14px 18px;flex-wrap:wrap;overflow-wrap:anywhere}
+.runTop h3{margin:3px 0 0;color:#fff}
+.runTop strong{font-size:22px;line-height:1.35;color:#ffe09a;font-variant-numeric:tabular-nums}
+.runPad,.raceItem{padding:16px 18px}
+.eMarks,.eLinks,.timeTitle{flex-wrap:wrap}
+.eMarks span{font-size:14px;color:#215a4c;padding:4px 9px;border-radius:6px;background:#e8f2e9}
+.eMarks span:last-child{color:#77460d;background:#f9edd5}
+.sourceRun h4{font-size:16px;margin:14px 0 4px;color:#155448}
+.sourceRun p{font-size:16px;line-height:1.7;margin:0}
+.eGear{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:11px}
+.eGear button{padding:7px;border:1px solid #ddd9cc;background:#f6f3e9;border-radius:10px;min-width:0;text-align:left;gap:5px;color:#493b2d;font-size:14px;font-weight:700;line-height:1.5}
+.eGear button:only-child{grid-column:span 3}
+.eGear button small{color:#796d5e}
+.eGear img,.fromRace img{width:42px;height:42px;object-fit:contain;flex:none}
+.eSteps,.raceGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.proofLine{font-size:14px;line-height:1.65;color:#625744;border-top:1px solid var(--rule);margin-top:13px;padding-top:12px}
+.eLinks{margin-top:10px;gap:6px}
+.eLinks a:first-child{background:#166253;color:white;border-color:#166253}
+.hunterRuns .raceLead{margin:16px 0 8px;font-size:16px}
+.raceGrid:has(>:only-child){grid-template-columns:1fr}
+.timeTitle strong{color:#905014;font-size:18px;font-variant-numeric:tabular-nums}
+.timeTitle b{overflow-wrap:anywhere;font-size:15px;color:#443a30}
+.timeTitle small,.fromRace small{color:#665e51}
+.fromRace{text-align:left;font-weight:700;color:#174d43;margin-top:10px;line-height:1.5;gap:10px}
+.fromRace img{height:50px;width:50px;background:#f4f1e6;border-radius:9px}
+.finder13 .filterRow input{border:1px solid #cecabb;padding:9px 10px;background:#fffef8;font-size:16px;min-width:0;flex:2;border-radius:9px}
+.finder13 .bookFilter{min-width:100px}
+@media(max-width:930px){.eGear{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+ .eGear{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .eGear button:only-child{grid-column:span 2}
+ .eSteps,.raceGrid{grid-template-columns:1fr;gap:9px}
+ .eSteps{gap:0}
+ .runPad,.raceItem,.runTop,.runBanner{padding:13px}
+ .runBanner{gap:8px}.runBanner small{font-size:13px}
+ .runSelect>span{font-size:14px}
+ .runTop strong{font-size:20px}
+ .eGear button{padding:6px 4px}
+ .eGear img{height:36px;width:36px}
+ .eGear span{min-width:0}
+ .timeTitle b{min-width:72px}
+}
+.ref13{display:block;font-size:14px;line-height:1.5;color:#685f52;margin:7px 0 1px}
+.hunterRuns{scroll-margin-top:116px}
+.finder13 .filterRow{display:flex;gap:8px}
+@media(max-width:385px){.finder13 .bookChoice{display:grid;grid-template-columns:1fr 1fr}}
+.fieldPage .runTop small{color:#d5f2e3}
+.fieldPage .runTop h3{color:#fff}
+.fieldPage .runTop strong{color:#ffe09a}
+
+.drift14{margin:16px 0 3px;border-radius:10px;background:#edf4eb;padding:12px 14px}
+.drift14 h4{margin:0 0 5px}
+.drift14 dl,.drift14 dd{margin:0}
+.drift14 dl>div{display:grid;align-items:baseline;grid-template-columns:minmax(92px,32%) 1fr;gap:9px;padding:7px 0;line-height:1.5;font-size:15px}
+.drift14 dl>div+div{border-top:1px solid #cfdccd}
+.drift14 dt{color:#31594b;font-weight:650}
+.sourceRun .missing14{font-size:15px;color:#73531e;margin-top:14px}
+@media(max-width:640px){.finder13 .bookChoice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.finder13 .bookChoice button{padding:8px 3px;font-size:15px}.drift14{padding:11px}.runPad .eLinks{flex-wrap:wrap}}
+@media(min-width:355px) and (max-width:640px){.finder13 .bookChoice{grid-template-columns:repeat(3,minmax(0,1fr))}.finder13 .bookChoice button{font-size:14px;min-height:39px}.finder13 .bookChoice button:last-child{grid-column:1/-1}}

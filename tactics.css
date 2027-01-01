@@ -1,0 +1,66 @@
+.tactics{
+ --accent:#1d627e;--tint:#e6f3f7;
+ margin:13px 0 16px;padding:0;line-height:1.7;overflow-wrap:anywhere
+}
+.ig .tactics-ice{--accent:#395b8a;--tint:#e9f1fc}
+.ig .tactics-fire{--accent:#914220;--tint:#fff0df}
+.tacticHead{background:linear-gradient(110deg,var(--tint),#fffef8);text-align:left;justify-content:space-between;width:100%;padding:13px 18px;color:var(--accent);gap:8px}
+.tacticHead small,.tacticCase h4{display:flex;align-items:center;gap:6px}
+.tacticHead small{font-size:.875rem;color:var(--accent);font-weight:650}
+.tacticHead strong{display:block;color:var(--ink);font-size:1.16rem;line-height:1.42;margin-top:4px}
+.playbook{padding:14px 18px 0;border-top:1px solid var(--line);font-size:1rem}
+.tactics .tacticLimit{font-size:.875rem;line-height:1.55;color:#625747;margin:7px 0 13px}
+.tacticMenu,.caseOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.tacticMenu{border-bottom:1px solid #d7d5c9;margin-bottom:14px}
+.tacticMenu button,.caseOptions button{font-size:.9375rem;min-height:44px;line-height:1.4}
+.tacticMenu button{border-bottom:3px solid transparent;color:#685f54}
+.tacticMenu button[aria-pressed=true]{background:var(--tint);color:var(--accent);border-radius:9px 9px 0 0;border-bottom-color:var(--accent)}
+.kinsectLine{color:var(--accent);font-weight:600;font-size:.875rem;margin:0 0 12px}
+.tactics ol{list-style:none;padding:0;margin:0}
+.tactics li{display:flex;gap:11px;margin:0 0 15px}
+.tactics li>span{width:26px;height:26px;background:var(--accent);color:white;border-radius:50%;flex:none;display:grid;place-items:center;font-size:.875rem;font-weight:bold;line-height:1}
+.tactics h4{margin:0 0 5px;font-size:1.025rem;color:var(--accent);line-height:1.55}
+.tactics .synergy>div{margin-bottom:13px}
+.tactics .synergy>div+div{padding-top:12px;border-top:1px solid var(--line)}
+.caseOptions{margin:11px 0}
+.caseOptions button{border:1px solid #cfc9b7;border-radius:9px;padding:6px 2px;font-size:.875rem}
+.caseOptions button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
+.tacticCase>p:first-of-type{background:var(--tint);border-radius:11px;padding:12px 14px;margin:8px 0 17px}
+.tacticSources{border-top:1px solid var(--line);margin-top:13px}
+.tacticSources summary{line-height:1.75;font-size:.9375rem;padding:11px 0}
+.tacticSources p{font-size:.875rem}
+.tacticSources .links{gap:4px 15px}
+@media(max-width:550px){
+ .tacticHead{padding:12px 13px}
+ .tacticHead strong{font-size:1.0625rem}
+ .playbook{padding:12px 13px 0}
+ .tactics li{gap:9px}
+}
+@media(max-width:360px){
+ .tacticHead strong{font-size:1rem}
+ .caseOptions{grid-template-columns:1fr}
+ .tacticMenu button{font-size:.875rem}
+}
+
+.tactics-gold{--accent:#805112;--tint:#fff2cf}
+.tactics-green{--accent:#126456;--tint:#e6f4eb}
+.transcripts .tactics{margin:12px 0}
+.transcripts .tactics .tacticSources{margin:13px 0 0}
+.transcripts .tacticSources summary{display:list-item;list-style:disclosure-closed;padding:11px 0}
+.transcripts .tacticSources[open] summary{list-style:disclosure-open}
+.transcripts .tacticSources summary::-webkit-details-marker{display:inline}
+.transcripts .tactics p{margin:0}
+.transcripts .tactics .tacticLimit{margin:7px 0 13px}
+.transcripts .tacticCase>p:first-of-type{margin:8px 0 17px}
+.transcripts .tacticSources .links{margin:10px 0}
+.transcripts>details{scroll-margin-top:86px}
+.transcripts>details>summary{border-radius:8px}
+.transcripts>details[open]>summary{background:#fff3d2}
+.transcripts>details>.rows{margin-top:10px}
+@media(max-width:420px){
+ .transcripts .tactics .tacticHead{padding:11px 10px}
+ .transcripts .tactics .playbook{padding:10px 10px 0}
+ .transcripts .tacticMenu button{font-size:.875rem}
+ .transcripts .caseOptions{grid-template-columns:1fr}
+ .transcripts .piece .slot{display:none}
+}

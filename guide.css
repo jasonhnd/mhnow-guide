@@ -1,0 +1,79 @@
+nav button{width:min(16.66%,164px)}
+@media(max-width:760px){nav button{width:16.666%;font-size:clamp(13px,3.7vw,14px);white-space:nowrap}}
+@media(max-width:335px){nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{width:100%;height:39px;flex-direction:row;font-size:14px}}
+.guide{line-height:1.76;font-size:1rem;--offset:50px;--green:#12685b;overflow-wrap:anywhere}
+.guideTitle{background:linear-gradient(120deg,#15493f,#226e61);color:#fffdf3;padding:22px 25px;border-radius:16px 16px 0 0;border-bottom:3px solid #eab14d}
+.guideTitle>span{font-size:.875rem;color:#ffda93;font-weight:700;letter-spacing:.04em}
+.guideTitle h2{font-size:1.6rem;line-height:1.38;margin:6px 0 9px}
+.guideMenu{position:sticky;top:var(--offset);z-index:1;background:#fffdf2;display:flex;align-items:center;color:#21594d;border:1px solid #d6cfbc;border-radius:0 0 12px 12px;box-shadow:0 3px 4px #40301f11}
+.guideMenu select{margin:0;padding:0 42px;background:transparent;border:none;font-weight:650}
+.guideMenu svg{position:absolute;pointer-events:none;left:15px}
+.guideMenu svg:last-child{right:15px;left:auto}
+.guide .chapter{padding:22px 25px;scroll-margin-top:calc(var(--offset) + 58px);outline-offset:-3px}
+.chapter h2{font-size:1.25rem;line-height:1.45;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.chapter h2 svg,.chapter h3,.chapter dt{color:var(--green)}
+.chapter h3{font-size:1.075rem;margin:20px 0 0;line-height:1.5}
+.chapter>p,.chapter>.links{margin-top:12px}
+.chapter .links{border-top:1px solid var(--line);padding-top:9px;align-items:center;gap:3px 18px}
+.chapter .links button{margin-left:auto;font-size:.875rem;color:var(--green);min-height:44px}
+.huntLoop,.studyList{margin:14px 0;padding:0;list-style:none}
+.huntLoop li{position:relative;display:flex;gap:14px;padding:7px 0;align-items:flex-start}
+.huntLoop li:not(:last-child):before{content:'';position:absolute;left:17px;top:40px;bottom:-10px;border-left:2px dashed #c3d4bf}
+.huntLoop svg{background:#e4f1e7;padding:8px;color:var(--green);width:36px;height:36px;border-radius:50%;margin-top:2px;position:relative}
+.huntLoop p{color:#605747}
+.guidePairs{margin:10px 0}
+.guidePairs>div{display:grid;grid-template-columns:6em 1fr;gap:10px;padding:10px 0}
+.guidePairs>div+div,.extracts>div+div{border-top:1px solid var(--line)}
+.guidePairs dt{font-weight:700}
+.guidePairs dd{margin:0}
+.trial,.takeaway{background:#e8f2e9;padding:16px 18px;border-radius:13px;margin-top:16px;font-variant-numeric:tabular-nums;color:#204c40}
+.trial label,.guideResult,.affinity,.meterEnds,.extracts>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.trial label{font-weight:600}
+.trial label b{font-size:1.18rem}
+.trial input{display:block;width:100%;accent-color:var(--green);height:32px;cursor:pointer;margin:0}
+.meterEnds,.affinity,.trial p{font-size:.875rem}
+.guideResult{font-weight:700;border-top:1px solid #c5dccc;margin-top:10px;padding-top:8px;flex-wrap:wrap}
+.guideResult output{color:#075b4e;font-size:1.55rem;line-height:1.5}
+.timeTable{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:12px 0;text-align:left}
+.timeTable td,.timeTable th{padding:6px 10px;border-bottom:1px solid var(--line)}
+.timeTable th{font-size:.875rem;color:#645949}
+.timeTable tr>*:last-child{text-align:right}
+.timeTable .highlight{background:#fff1c7;color:#704100;font-weight:bold}
+.chapter>small{display:block;line-height:1.55}
+.guideKit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+.guideKit button{background:#faf7ea;border:1px solid #ddd6c1;border-radius:10px;padding:9px 5px;text-align:left;justify-content:flex-start;line-height:1.42}
+.guideKit small{display:block;font-size:.8125rem}
+.guideKit strong{font-size:.9375rem}
+.guideKit button:hover{background:#fff0ca}
+.critBar{display:flex;background:#d3dfd3;overflow:hidden;height:11px;border-radius:8px;margin:7px 0 16px}
+.critBar i{background:#188273}
+.critBar i+i{background:#e4a22b}
+.affinity b:last-child{color:#805000}
+.extracts{margin:12px 0}
+.extracts>div{gap:12px;padding:10px 0;justify-content:flex-start}
+.extracts b{width:34px;height:34px;flex:none;text-align:center;line-height:32px;border:1px solid #cfcbbe;background:white;border-radius:50%}
+.extracts>div:nth-child(2) b{background:#af3337;color:white;border-color:#a22328}
+.extracts>div:nth-child(3) b{background:#ffb650;border-color:#dd8922}
+.studyList{list-style:disc;padding-left:1.4em}
+.studyList li{margin:6px 0}
+.studyList li::marker{color:var(--mint)}
+@media(max-width:760px){
+ .guide{--offset:57px}
+ .guideTitle,.guide .chapter{padding:16px}
+ .guideTitle h2{font-size:1.38rem}
+ .guidePairs>div{grid-template-columns:4.5em 1fr;gap:9px}
+ .guideKit{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .guideKit .mini{width:36px;height:40px}
+ .guideKit strong{font-size:.875rem}
+ .trial{padding:13px}
+ .chapter h2{font-size:1.15rem}
+ .chapter .stats{padding:8px 2px}
+ .chapter .stats small{font-size:.8125rem}
+ .chapter .stats b{font-size:1rem}
+}
+@media(max-width:375px){.guideKit button{flex-direction:column;text-align:center;gap:2px}.guide .chapter{padding:13px}.guideResult output{font-size:1.28rem}.guideKit .mini{width:47px;height:47px}}
+@media(max-width:335px){.guide{--offset:78px}}
+nav{z-index:3}
+#guide-crit{scroll-margin-top:calc(var(--offset) + 64px)}
+.guide [tabindex="-1"]:focus{outline:2px solid #a07d31;outline-offset:-2px}
+.guide #guide-crit:focus{outline-offset:5px}

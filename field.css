@@ -1,0 +1,177 @@
+.brand11{color:#fff9e8;gap:10px}
+nav.fieldNav{display:flex;justify-content:center;gap:0;background:#fffef8f5;isolation:isolate;z-index:5}
+.fieldNav a{width:16.666%;max-width:163px;justify-content:center;height:51px;gap:7px;font-size:16px;color:#655744;position:relative}
+.fieldNav [aria-current]{color:#135d51;font-weight:800}
+.fieldNav [aria-current]::after{position:absolute;content:'';width:72%;bottom:0;background:#efae34;border-radius:5px 5px 0 0;height:4px}
+.subMenu{margin:14px auto 0;max-width:760px;display:flex;gap:4px;padding:0 8px}
+.subMenu a{border:1px solid #d6d6c9;border-radius:9px;background:#fffcf3;flex:1;justify-content:center;color:#635541;padding:4px 0;min-height:42px}
+.subMenu a:nth-child(2){flex:1.25}
+.subMenu a[aria-current]{background:#155d52;color:white;border-color:#155d52}
+.lessonBanner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}
+main.fieldPage{max-width:1010px;--pine:#155f53;--rule:#dedbce;--ink:#362e23;--warm:#fffef9;--shadow:0 2px 3px #3736240a;color:var(--ink);font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+.fieldPage .bookTitle{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:22px 0 10px}
+.fieldPage>.bookTitle:first-child,.bookMeta:first-child{margin-top:0}
+.fieldPage h2{font-size:20px;line-height:1.35;letter-spacing:.02em}
+.fieldPage h3{font-size:17px;color:var(--pine);margin:0 0 6px;line-height:1.5}
+.bookTitle h2 svg{color:var(--pine)}
+.bookTitle a,.bookMeta a,.sourceNote a,.bookMeta button{font-size:14px;font-weight:700;color:var(--pine)}
+.sourceNote{color:#666359;line-height:1.65;font-size:14px;margin:12px 0 18px}
+.sourceNote a{display:inline;text-decoration:underline;text-underline-offset:3px}
+.bookBlock,.twoTips section,.bookSearch,.gateGrid a,.beastMini,.typeCard,.fieldGear button,.readList,.inputs,.matHead,.dropsGrid>a,.dropLinks a{background:var(--warm);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow);min-width:0}
+.bookSearch{display:flex;align-items:center;padding:0 15px;gap:10px;border-color:#bcbfae;color:#7a7766;min-height:48px}
+.bookSearch:focus-within{outline:2px solid #358b77;outline-offset:1px}
+.bookSearch input{outline:0;width:100%;font-size:16px;color:#3b332d}
+.frontSpread{margin:16px 0 20px;display:grid;grid-template-columns:1.27fr 1fr;gap:14px}
+.coverStory{position:relative;display:flex;align-items:stretch;border-radius:18px;color:white;background-color:#252944;background-size:74% auto;background-position:right 39%;background-repeat:no-repeat;min-height:244px;isolation:isolate;overflow:hidden;box-shadow:0 3px 0 #18213533}
+.coverStory:before{content:'';position:absolute;inset:0;background:linear-gradient(95deg,#182238 24%,#19243dde 35%,#14224025 72%,#0000),linear-gradient(0deg,#14183188,#0000 50%);z-index:-1}
+.coverStory>div{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px 6%}
+.coverStory small,.lessonIntro small{color:#ffdb8d;font-size:14px;font-weight:700;letter-spacing:.05em}
+.coverStory h2{font-size:39px;letter-spacing:.06em;margin:7px 0 3px}
+.coverStory p{font-size:16px;font-weight:500;text-shadow:0 1px 3px #000}
+.coverStory span{display:inline-block;background:#ffd070;color:#382712;border-radius:9px;padding:8px 15px;margin-top:21px;font-size:14px;font-weight:750}
+.gateGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gateGrid a{flex-direction:column;justify-content:center;align-items:start;gap:5px;padding:14px 9%;background:linear-gradient(125deg,#fffefa,#f6f3e7);color:#393124}
+.gateGrid a svg{width:23px;height:23px;color:#176c5c}
+.gateGrid strong,.beastMini strong,.typeCard strong,.fieldGear strong,.dropsGrid strong{display:block;font-size:17px;color:#3e3328;line-height:1.44}
+.gateGrid small,.typeCard small,.fieldGear small,.dropsGrid small,.beastMini small{font-size:14px;display:block;line-height:1.45;margin-top:3px}
+.spotGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.spotGrid>a{display:block;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--rule);border-radius:13px;background:var(--warm);color:#382e23}
+.spotGrid img{display:block;aspect-ratio:1.35;object-fit:cover;object-position:50% 39%;width:100%}
+.spotGrid>a>span{display:block;padding:8px 10px 11px;font-size:16px}
+.weakLine{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;color:#146254;font-size:14px}
+.weakLine b{font-size:13px;min-width:25px;line-height:22px;text-align:center;padding:0 6px;border-radius:5px;background:#ebe7dc;color:#5e4f38}
+.weakLine .weak火{color:#9c371d;background:#ffe1c8}.weakLine .weak爆破{color:#8e3116;background:#f9d9c9}
+.weakLine .weak雷,.weakLine .weak麻痺{background:#fff0ac;color:#765008}.weakLine .weak水{background:#d7ebff;color:#205598}
+.weakLine .weak冰{color:#036177;background:#d0f4fa}.weakLine .weak龍{color:#692e57;background:#f5deef}
+.weakLine .weak毒,.weakLine .weak睡眠{color:#5b3c93;background:#ece2fb}
+.chapterPair,.twoTips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.readList{padding:2px 14px}
+.readList a{display:flex;color:var(--pine);justify-content:space-between;gap:10px;padding:12px 0;font-size:15px}
+.readList a+a,.inputs li+li{border-top:1px solid #e6e5dc}
+.readList small{flex:none;font-size:13px}
+.bookBlock,.twoTips section{padding:16px 18px;line-height:1.75;margin:0}
+.bookBlock .bookSearch{background:#f8f9f3;box-shadow:none}
+.bookChoice,.partsLine,.gearRefs,.bookSources{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.bookChoice{margin:12px 0}
+.bookChoice button,.bookChoice a,.partsLine>span,.gearRefs a{border:1px solid #d9d9c9;padding:7px 13px;font-size:14px;min-height:39px;border-radius:10px;background:#fffef7;color:#60533e}
+.bookChoice [aria-pressed=true]{color:white;background:#146354;border-color:#146354}
+.bookChoice a,.gearRefs a{color:#125d52}
+.filterRow{display:flex;gap:9px}
+.bookFilter{font-size:14px;font-weight:600;position:relative;display:inline-flex;align-items:center;min-width:0}
+.filterRow .bookFilter{flex:1}
+.bookFilter svg{position:absolute;right:9px;pointer-events:none}
+.bookFilter select{appearance:none;width:100%;border-radius:9px;border:1px solid #cecabb;padding:9px 27px 9px 11px;background:#fffef8;line-height:1.5}
+.bookMeta{display:flex;align-items:center;justify-content:space-between;margin:13px 0 10px;min-height:38px}
+.bookMeta button{min-height:40px}
+.beastDeck,.weaponShelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.beastMini,.typeCard,.fieldGear button,.dropsGrid>a,.dropLinks a{display:flex;align-items:center;gap:12px;padding:13px}
+.beastMini{width:100%;height:100%;min-height:105px}
+.beastMini>span,.typeCard>div,.fieldGear button div{min-width:0;flex:1}
+.fieldIcon{object-fit:contain;flex:none}
+.markRow{position:relative}
+.markRow .beastMini{padding-right:37px}
+.bookStar{width:42px;height:42px;color:#8c7b5d}
+.markRow .bookStar{position:absolute;top:1px;right:0}
+.bookStar[aria-pressed=true]{color:#b37305}
+.bookEmpty{padding:26px 12px;color:#685d4e;text-align:center}
+.fieldPage .hitMat{color:#176458;font-size:14px}
+.bookSources{margin-top:18px;gap:22px}
+.huntHead,.lessonIntro{border-radius:18px;background:linear-gradient(120deg,#153c36,#176958);display:flex;align-items:center;overflow:hidden;color:#fffdf4}
+.huntPhoto{width:46%;height:264px;object-fit:cover;object-position:center 38%;flex-shrink:0}
+.huntMain{padding:22px 5%;flex:1}
+.huntID{display:flex;align-items:center;gap:14px}
+.huntID .fieldIcon{background:#fffdf2;border-radius:14px;padding:4px}
+.huntID h2,.lessonIntro h2{font-size:28px;letter-spacing:.04em}
+.huntID small,.bookFacts>span:not(.weakLine){font-size:14px;color:#ffdfa1}
+.bookFacts{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 17px;line-height:1.5;border-top:1px solid #ffffff45;padding-top:14px;margin-top:16px}
+.bookFacts .weakLine{margin:0}
+.twoTips section{border-top:3px solid #cc9340}
+.twoTips section+section{border-top-color:#33836d}
+.twoTips section:only-child{grid-column:1/-1}
+.partsLine b{font-size:13px;color:#9d4810;margin-left:6px}
+.dropsGrid,.fieldGear,.dropLinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dropsGrid .mi,.matHead .mi{width:43px;height:43px}
+.dropsGrid strong,.fieldGear strong{font-size:16px}
+.fieldGear button{text-align:left;justify-content:start}
+.fieldGear button>span,.typeCard>span{display:grid;place-items:center;width:52px;height:52px;flex:none;background:#f4f0e4;border-radius:9px}
+.typeCard>span{width:74px;height:74px}
+.fieldGear img,.typeCard img{width:94%;height:94%;object-fit:contain;min-height:0;min-width:0;max-width:72px;max-height:72px}
+.fieldGear img{max-width:49px;max-height:49px}
+.matHead{display:flex;align-items:center;gap:13px;padding:16px;margin:12px 0}
+.gearRefs{margin:12px 0}
+.gearRefs a{padding:6px 10px;gap:6px}
+.gearRefs .fieldIcon{width:24px;height:24px}
+.matName a{min-height:30px;line-height:1.4;text-decoration:underline;text-decoration-color:#91c0ab;text-underline-offset:3px;font-size:inherit;overflow-wrap:anywhere;min-width:0}
+.lessonIntro{position:relative;padding:22px 5%;gap:18px;justify-content:space-between;min-height:158px;background:radial-gradient(circle at 86% 0,#527e6c,#194b41 42%,#0d3834)}
+.lessonIntro img{width:29%;max-width:158px;height:135px;object-fit:contain;filter:drop-shadow(0 4px 4px #09251c6b)}
+.lessonIntro p{margin-top:6px}
+.inputs{margin:0;padding:0 16px 0 42px}
+.inputs li{padding:12px 2px 12px 4px}
+.inputs li::marker{font-weight:750;color:var(--pine)}
+.kinNote{margin:8px 0}
+.kinNote b{color:var(--pine);margin-right:10px}
+.kinNote+h3{margin-top:20px}
+.bugTable{margin-bottom:12px}
+.bugTable>div{display:grid;grid-template-columns:1fr 1fr 1fr 1.5fr;font-size:15px;padding:7px 0;text-align:center;border-bottom:1px solid #e7e4d8}
+.bugTable>div:first-child{color:#73644c;background:#f3eedf;font-size:14px}
+.bugTable>div.emph{color:var(--pine);background:#ddf4e9}
+@media(hover:hover){.fieldPage a:hover,.fieldPage button:hover,.fieldNav a:hover{filter:brightness(.96);box-shadow:0 0 0 1px #30766660}}
+@media(max-width:870px){
+ .beastDeck,.weaponShelf,.fieldGear,.dropLinks,.dropsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .frontSpread{grid-template-columns:1fr 1fr}.gateGrid a{padding:12px}.gateGrid small{font-size:13px}
+ .spotGrid{gap:7px}.spotGrid>a>span{padding:6px 7px 10px}
+ .coverStory p{max-width:165px}.coverStory{background-size:auto 115%}
+}
+@media(max-width:690px){
+ .fieldNav a{font-size:14px;flex-direction:column;height:55px;gap:2px}
+ .brand11 h1{font-size:19px}.brand11{gap:7px}
+ .frontSpread,.twoTips,.chapterPair{grid-template-columns:1fr;gap:10px}
+ .frontSpread{margin:12px 0 15px}.chapterPair{gap:0}
+ .coverStory{min-height:187px;background-size:73% auto}
+ .coverStory>div{padding:17px}
+ .coverStory p{font-size:14px;max-width:146px}.coverStory h2{font-size:29px;margin:5px 0}
+ .coverStory span{font-size:13px;padding:6px 11px;margin-top:10px}.coverStory small{font-size:13px}
+ .gateGrid{gap:7px}.gateGrid a{flex-direction:row;align-items:center;justify-content:start;gap:9px;padding:12px 9px}
+ .gateGrid a svg{width:20px}.gateGrid strong{font-size:16px}.gateGrid small{font-size:12px;margin-top:1px}
+ .spotGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .spotGrid>a>span{font-size:15px}.weakLine b{font-size:12px;padding:0 5px;min-width:21px;line-height:20px}
+ .fieldPage h2{font-size:18px}.fieldPage .bookTitle{margin-top:16px}.fieldPage .bookTitle:first-child{margin-top:0}
+ .bookBlock,.twoTips section{padding:13px}.bookChoice{gap:5px}.bookChoice button,.bookChoice a,.partsLine>span{padding:7px 9px;min-height:37px}
+ .filterRow{gap:6px}.filterRow .bookFilter select{padding:9px 21px 9px 7px}.filterRow .bookFilter svg{right:5px}
+ .huntHead{display:block}.huntPhoto{display:block;width:100%;height:178px}.huntMain{padding:15px}
+ .huntID h2,.lessonIntro h2{font-size:25px}.coverStory h2{font-size:29px}.bookFacts{padding-top:11px;margin-top:11px;gap:6px 15px}
+ .huntID .fieldIcon{height:54px;width:54px}.lessonIntro{padding:18px;gap:8px}.lessonIntro img{height:115px}
+ .beastDeck,.weaponShelf,.fieldGear,.dropLinks,.dropsGrid{grid-template-columns:1fr;gap:8px}
+ .beastMini{padding:10px 13px;min-height:93px}.typeCard{padding:11px 13px}
+ .dropsGrid>a,.fieldGear button{padding:9px 12px}.dropsGrid .mi{width:36px;height:36px}
+ .subMenu a{font-size:14px}.readList{padding:2px 10px}
+}
+@media(max-width:380px){
+ .gateGrid small{font-size:12px}.gateGrid a{padding:9px 6px;gap:6px}
+ .gateGrid a svg{display:none}.subMenu a{font-size:13px}
+ .bookBlock{padding:11px}.filterRow{flex-wrap:wrap}.filterRow .bookFilter{min-width:90px}
+ .brand11+small{display:none}.coverStory{background-size:auto 110%}
+}
+.fieldPage img.fieldIcon{width:60px;height:60px}
+.spotGrid>a>img{height:auto}
+.bookBlock>.bookChoice[aria-label="魔物分組"]{display:grid;grid-template-columns:repeat(6,1fr)}
+@media(max-width:690px){
+ .huntPhoto{width:100%}
+ .bookBlock>.bookChoice[aria-label="魔物分組"]{grid-template-columns:repeat(3,1fr)}
+ .bookBlock>.bookChoice[aria-label="魔物分組"] button{padding:5px}
+ .filterRow .bookFilter{min-width:0}
+ .filterRow .bookFilter select{padding:8px 19px 8px 6px}
+}
+@media(max-width:360px){.filterRow .bookFilter select{padding:8px 14px 8px 3px;font-size:13px}.filterRow .bookFilter svg{right:3px;width:13px}}
+.zoneCard .bookChoice{margin:0 0 10px}
+.zoneCard .bookChoice button{flex:1}
+.zoneAdvice{color:#48574f;font-size:14px;margin:4px 0 10px}
+.zoneAdvice b{color:#115e53}
+.zoneStats{border-collapse:collapse;table-layout:fixed;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+.zoneStats td,.zoneStats th{padding:6px 2px;text-align:center;border-top:1px solid var(--rule);line-height:1.5}
+.zoneStats th:first-child{text-align:left;width:39%;overflow-wrap:anywhere}
+.zoneStats small{display:block;font-size:12px;color:#655e50;font-weight:400}
+.zoneStats .picked{background:#e3f2eb;color:#135747;font-weight:700}
+.zoneStats .soft{color:#a64303;font-weight:750}
+.zoneCard details{margin:10px 0 0;border-top:1px solid var(--rule)}
+.zoneCard summary{padding:11px 0 3px;font-weight:700;color:#146354;cursor:pointer;font-size:14px}
