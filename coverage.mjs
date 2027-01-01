@@ -5,6 +5,8 @@ export const hasGuide = r => !!(r.combo && r.window)
 export const timed = r => /\d+\s*秒/.test(r.score) && !r.score.includes('內')
 export const verified = r => !!(r.seen && !r.demo && r.pieces.length===6)
 export const complete = r => !!(verified(r) && r.driftKnown && hasGuide(r) && timed(r))
+export const compareRuns = (a,b) => Number(complete(b))-Number(complete(a)) ||
+ Number(hasGuide(b))-Number(hasGuide(a)) || Number(!!b.seen)-Number(!!a.seen)
 export const runLink = (id,t,j) => '?'+new URLSearchParams({monster:id,fight:t,...j!=null?{run:j}:{}})+'#runs'
 
 export function makeSets(db, data) {

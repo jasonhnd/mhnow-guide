@@ -1,5 +1,5 @@
 import {CoverageLink} from './Coverage.jsx'
-import {hasGuide,verified,complete,runLink as href} from './coverage.mjs'
+import {hasGuide,verified,complete,compareRuns,runLink as href} from './coverage.mjs'
 import React,{useEffect,useState} from 'react'
 import {Trophy,ChevronDown,Timer,BookOpen} from 'lucide-react'
 import allRows from './footage.json'
@@ -26,7 +26,7 @@ const filters=[
  ['guide','有打法',hasGuide],
  ['gear','六件裝備',r=>r.pieces.length===6],
  ['verified','畫面＋六件',verified],
- ['new','本版核對',r=>r.v023],
+ ['new','本版核對',r=>r.v024],
  ['drift','逐件漂移',r=>r.driftKnown],
  ['full','完整實戰',complete],
  ['only','僅配裝',r=>!hasGuide(r)],
@@ -40,6 +40,7 @@ function Chips({ids,open,Art}){
  return <button key={id} onClick={()=>open(i)}><Art i={i}/><span><small>{slots[i.slot]}</small>{i.slot?i.series:weaponTitle(i)}</span></button>
  })}</div>
 }
+const stamp=t=>[Math.floor(t/60),t%60].map(n=>String(n).padStart(2,'0')).join(':')
 function Record({r,open,Art}){
  const yt=r.video?.includes('youtube.com/watch?')
  const timeLinks=r.seen&&r.video&&(yt||(!r.part2&&/discourse-cdn\.com.*\.(mov|mp4)$/i.test(r.video)))
@@ -47,18 +48,24 @@ function Record({r,open,Art}){
  return <div className="sourceRun">
  <div className="runTop"><div><small>{r.rank} · {r.type}</small><h3>{r.player}</h3></div><strong>{r.score}</strong></div>
  <div className="runPad">
- <div className="eMarks"><span>{evidence(r)}</span><span>{r.region}</span>{r.v023&&<span>v0.2.3 核對</span>}{r.v022&&<span>v0.2.2 核對</span>}{r.v021&&<span>v0.2.1 核對</span>}{r.driftKnown&&<span>逐件漂移</span>}{r.pieces.length===6?<span>武器及五件防具</span>:<span>部分裝備</span>}</div>
+ <div className="eMarks"><span>{evidence(r)}</span><span>{r.region}</span>{r.v024&&<span>v0.2.4 核對</span>}{r.v023&&<span>v0.2.3 核對</span>}{r.v022&&<span>v0.2.2 核對</span>}{r.v021&&<span>v0.2.1 核對</span>}{r.driftKnown&&<span>逐件漂移</span>}{r.pieces.length===6?<span>武器及五件防具</span>:<span>部分裝備</span>}</div>
  <h4>這一場的裝備</h4><p>{r.gear}</p>
  <Chips ids={r.pieces} {...{open,Art}}/>
  {!!r.pieces.length&&<small className="ref13">點裝備查圖鑑，實戰等級與漂移以本場來源為準。</small>}
   {r.drift&&<section className="drift14"><h4>漂移鍊成{!r.driftKnown&&' · 尚未逐件確認'}</h4>
+ {r.buildConflict&&<p><strong>作者配裝表的漂移與遊戲畫面不同。以下依原片逐件記錄。</strong></p>}
  {r.driftSlots?<dl>{r.driftSlots.map((v,j)=><div key={j}><dt>{slots[j+1]} · {r.armor[j]}</dt><dd>{v}</dd></div>)}</dl>:<p>{r.drift}</p>}</section>}
  {hasGuide(r)?<div className="eSteps"><div><h4>連招與打點</h4><p>{r.combo}</p></div>
  <div><h4>輸出時機</h4><p>{r.window}</p></div></div>:<p className="missing14">已查到配裝，尚未核實這一場的連招與輸出時機。</p>}
+ {r.tactic&&<><h4>技能與時機 · 攻略分析</h4><p>{r.tactic}</p></>}
  <div className="proofLine">{r.proof}</div>
- <div className="eLinks"><a href={r.source} {...external}>{r.source===r.video?'原片與說明欄':'玩家原帖'}</a>
+ <div className="eLinks">
+ {timeLinks&&r.gearAt!=null&&<a href={linkAt(stamp(r.gearAt))} {...external}>看配裝 {stamp(r.gearAt)}</a>}
+ {timeLinks&&r.scoreAt!=null&&<a href={linkAt(stamp(r.scoreAt))} {...external}>看結算 {stamp(r.scoreAt)}</a>}
+ <a href={r.source} {...external}>{r.source===r.video?'原片與說明欄':'玩家原帖'}</a>
  {r.alternateVideo&&<a href={r.alternateVideo} {...external}>同場另一支上傳</a>}
- {r.buildURL&&<a href={r.buildURL} {...external}>作者配裝表</a>}
+ {r.buildURL&&<a href={r.buildURL} {...external}>{r.buildConflict?'配裝表（漂移有出入）':'作者配裝表'}</a>}
+ {r.skillUrl&&<a href={r.skillUrl} {...external}>官方技能說明</a>}
  {r.video&&r.source!==r.video&&<a href={r.video} {...external}>{r.demo?'動作示範':r.part2?'前段影片':'原帖影片'}</a>}
  {r.part2&&<a {...external} href={r.part2}>後段影片</a>}
  {r.equipmentPost&&<a {...external} href={r.equipmentPost}>配裝原帖</a>}
@@ -80,7 +87,7 @@ export function MonsterRuns({m,t,select,open,Art}){
    return ()=>cancelAnimationFrame(id)
   }
  },[m.id])
- const entries=rows.filter(r=>r.id===m.id),matches=entries.filter(r=>r.type===t).sort((a,b)=>Number(hasGuide(b))-Number(hasGuide(a))||Number(b.seen)-Number(a.seen))
+ const entries=rows.filter(r=>r.id===m.id),matches=entries.filter(r=>r.type===t).sort(compareRuns)
  const requested=allRows[Number(new URL(location.href).searchParams.get('run')??-1)]
  const active=allRows[requested?.duplicateOf]??requested
  if(matches.includes(active))matches.unshift(...matches.splice(matches.indexOf(active),1))
@@ -88,7 +95,7 @@ export function MonsterRuns({m,t,select,open,Art}){
  const records=races[m.id]?.[t]||[]
  return <div className="hunterRuns" id="runs">
  <div className="bookTitle"><h2><Trophy size={19}/>玩家實戰</h2><a href="?monsters=1&runs=1">全部紀錄</a></div>
- <div className="runSelect"><label className="bookFilter"><select aria-label="切換實戰武器" value={t} onChange={e=>select(e.target.value)}>{db.types.map(n=><option value={n} key={n}>{n} · {entries.some(r=>r.type===n&&hasGuide(r))?'有打法':entries.some(r=>r.type===n)?'有配裝':races[m.id]?.[n]?'有秒數':'待查證'}</option>)}</select><ChevronDown size={18}/></label>
+ <div className="runSelect"><label className="bookFilter"><select aria-label="切換實戰武器" value={t} onChange={e=>select(e.target.value)}>{db.types.map(n=><option value={n} key={n}>{n} · {entries.some(r=>r.type===n&&complete(r))?'完整實戰':entries.some(r=>r.type===n&&hasGuide(r))?'有打法':entries.some(r=>r.type===n)?'有配裝':races[m.id]?.[n]?'有秒數':'待查證'}</option>)}</select><ChevronDown size={18}/></label>
  <span>{m.name} · {t}</span></div>
  {others.length>0&&<div className="otherRuns">其他實戰 {others.map(n=><button key={n} onClick={()=>select(n)}>{n}</button>)}</div>}
  {matches.map((r,j)=><div key={r.source+r.player+j}><Record {...{r,open,Art}}/></div>)}
@@ -107,7 +114,7 @@ export function RunIndex({norm}){
  const [type,change]=useState(''),[mode,view]=useState(start[1]),[q,set]=useState('')
  const active=filters.find(f=>f[1]===mode)
  const find=s=>norm(s).includes(norm(q.trim()))
- const shown=rows.filter(r=>active[2](r)&&(!type||r.type===type)&&find([names[r.id],r.type,r.player,r.gear,r.drift,r.combo,r.window,r.proof,r.region,r.rank].join(' '))).sort((a,b)=>Number(!!b.v023)-Number(!!a.v023)||Number(complete(b))-Number(complete(a))||Number(b.seen)-Number(a.seen)||Number(hasGuide(b))-Number(hasGuide(a)))
+ const shown=rows.filter(r=>active[2](r)&&(!type||r.type===type)&&find([names[r.id],r.type,r.player,r.gear,r.drift,r.combo,r.window,r.tactic,r.proof,r.region,r.rank].join(' '))).sort((a,b)=>Number(!!b.v024)-Number(!!a.v024)||compareRuns(a,b))
  const list=roster.filter(m=>find(m.name)&&races[m.id]&&(!type||races[m.id][type]))
  return <>
  <a className="crumb" href="?monsters=1">魔物圖鑑</a>
