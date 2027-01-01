@@ -64,3 +64,41 @@ test('推薦與體驗分開，風格不得共用未查明的防具',()=>{
 test('CSV 保留中文、引號及換行，防止試算表執行公式',()=>{
  assert.equal(csv([['魔物','a"b','=10','a\nb']]),'\ufeff"魔物","a""b","\'=10","a\nb"')
 })
+
+test('體驗組合按部位對照圖鑑，連到同支影片、同一武器與防具',()=>{
+ for(const s of rentals.extra){
+  const ids=s.items.map((name,i)=>{
+   const item=db.items[name]
+   assert.equal(item.slot,i)
+   if(i===0)assert.equal(item.type,s.type)
+   return item.id
+  })
+  const set=sets.find(row=>row.key===s.key)
+  assert.ok(set.url.startsWith('https://'))
+  if(s.key==='sleep-gs'){
+   assert.equal(s.run,undefined)
+   assert.match(s.action,/失敗/)
+   continue
+  }
+  const r=rows[s.run]
+  assert.equal(new URL(s.clip).searchParams.get('v'),new URL(r.video).searchParams.get('v'))
+  assert.deepEqual(r.pieces,ids)
+  assert.equal(r.type,s.type)
+  assert.ok(!r.driftKnown)
+ }
+})
+test('v0.2.1 逐場保留原始證據，不把未定位的鍊成或簡稱當作逐件漂移',()=>{
+ const batch=records.filter(r=>r.v021)
+ assert.ok(batch.length>0)
+ assert.equal(new Set(batch.map(r=>r.video)).size,batch.length)
+ for(const r of batch){
+  assert.ok(r.seen && r.video && r.combo && r.window)
+  assert.match(r.proof,/\d\d:\d\d/)
+  if(r.driftKnown)assert.doesNotMatch(r.drift,/待查|待確認/)
+ }
+ for(const i of [6,7,304,305])assert.ok(records[i].missing.includes('逐件漂移'))
+ assert.equal(records[302].driftSlots[4],'死裡逃生')
+ assert.match(records[302].proof,/作者.*更正/)
+ for(const i of [296,297,298,299,311])assert.equal(records[i].pieces.length,1)
+ assert.equal(records[132].video,'https://www.youtube.com/watch?v=zjd3N3Y-Y3s')
+})

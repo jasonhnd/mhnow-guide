@@ -13,6 +13,9 @@ import Library,{Compare,byId} from './Library.jsx'
 import {Facts,Skills,Family} from './GearExtras.jsx'
 import FieldBook,{GearRefs} from './FieldBook.jsx'
 import {PawPrint,LibraryBig} from 'lucide-react'
+import rentalData from './rental-data.json'
+import footage from './footage.json'
+import {runLink} from './coverage.mjs'
 import Coverage,{CoverageLink} from './Coverage.jsx'
 import simplified from './searchMap.json'
 const {sets,events,items,recipes}=db,all=Object.values(items),slots=['武器','頭部','身體','腕部','腰部','腳部']
@@ -183,7 +186,25 @@ function Transcripts({open}){
  </section>
 }
 function Archive({open,show}){
- return <div className="archive"><section><h2>操蟲棍 · 體驗組合</h2><p>「操蟲棍紀錄」收錄嵐龍、冰牙龍和棘龍的體驗組合。另有三份玩家轉錄的推薦組合。8 月公告提到「水屬性攻擊強化．境界」，沒有列出部位。</p><div className="links"><Ext to="https://monsterhunternow.com/zh/news/riftbornemizutsunepaolumu-082026">8 月公告</Ext><Ext to="https://scopelyexplore.helpshift.com/hc/zh-hant/15-monster-hunter-now/faq/2583-rental-sets/">體驗組合說明</Ext></div></section>
+ const rental=rentalData.extra.find(r=>r.key===entry.get('rental'))
+ if(rental){
+  const run=footage[rental.run]
+  return <div className="archive"><section>
+   <a className="crumb" href="?archive=1">活動紀錄</a>
+   <h2>{rental.title}</h2><p>體驗組合　·　風格 {rental.style||'待查'}</p>
+   {rental.stats&&<Stats pairs={rental.stats}/>}
+   <p>{rental.note}</p>
+   <div className="rows">{rental.items.map(n=><Piece key={n} i={items[n]} open={open}/>)}</div>
+   <p className="sub">{rental.items.length<6?'頭、身、腕、腰、腳均待查。':'六件依畫面圖示比對。'}圖鑑以生產名顯示，階級與逐件漂移待查。</p>
+   {rental.skills&&<><h2>畫面可讀的技能</h2><p>{rental.skills.join('、')}</p></>}
+   <h2>這一場怎麼打</h2><p>{rental.action}</p>
+   <div className="links">{run&&<a href={runLink(run.id,run.type,rental.run)}>查看這場實戰</a>}
+    <Ext to={rental.clip}>畫面依據</Ext><Ext to={events[rental.event][3]}>活動公告</Ext>
+   </div></section></div>
+ }
+ return <div className="archive"><section><h2>三週年與第 12 季 · 體驗組合</h2>
+  {rentalData.extra.map(r=><div key={r.key} className="links"><a href={'?archive=1&rental='+r.key}>{r.title}　{r.style||'風格待查'} <ChevronRight size={16}/></a></div>)}
+ </section><section><h2>操蟲棍 · 體驗組合</h2><p>「操蟲棍紀錄」收錄嵐龍、冰牙龍和棘龍的體驗組合。另有三份玩家轉錄的推薦組合。8 月公告提到「水屬性攻擊強化．境界」，沒有列出部位。</p><div className="links"><Ext to="https://monsterhunternow.com/zh/news/riftbornemizutsunepaolumu-082026">8 月公告</Ext><Ext to="https://scopelyexplore.helpshift.com/hc/zh-hant/15-monster-hunter-now/faq/2583-rental-sets/">體驗組合說明</Ext></div></section>
  <Transcripts open={open}/>
  {events.map(([title,when,scope,url],j)=><section key={j}><h2>{title}</h2><small>{when}</small><p>{scope}</p>{j===1&&<><button className="related" onClick={()=>show(-2)}>冬日祭 · 查看六種風格與配裝<ChevronRight size={17}/></button><div className="rows">{['雪鏟','花環雙劍','包裝禮物弓'].map(n=><Piece key={n} i={items[n]} open={open}/>)}</div></>}<Ext to={url}>活動公告</Ext></section>)}</div>
 }

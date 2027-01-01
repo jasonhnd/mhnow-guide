@@ -18,7 +18,7 @@
 | [配裝](https://mhnow.bnps.io/?kit=1) | 官方範例、體驗紀錄、玩家轉錄與打法分析 |
 | [指南](https://mhnow.bnps.io/?guide=hunt) | 狩獵核心機制與操作說明 |
 
-查證簿使用網址保留篩選與頁碼。詳見 [v0.2.0 查證報告](docs/coverage-v0.2.0.md)，可直接查看[這一版查核的紀錄](https://mhnow.bnps.io/?coverage=runs&updated=1)。
+查證簿使用網址保留篩選與頁碼。[v0.2.1 查證報告](docs/coverage-v0.2.1.md)列出 4 筆體驗組合與 [29 場實戰](https://mhnow.bnps.io/?coverage=runs&updated=0.2.1)的原始依據。也可查看 [v0.2.0 報告](docs/coverage-v0.2.0.md)與[當時核對的場次](https://mhnow.bnps.io/?coverage=runs&updated=1)。
 
 收藏與裝備階級保存在目前瀏覽器。切換裝置或改用 Pages 預覽網址時，原來的收藏不會自動帶入。清除站點資料前請自行備份重要紀錄。
 

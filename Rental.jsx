@@ -3,8 +3,17 @@ import InsectTactics from './InsectTactics.jsx'
 import {ChevronRight,ExternalLink} from 'lucide-react'
 import db from './gear.json'
 
-// Keep the rental transcript independent of editable crafting targets.
 import rentalData from './rental-data.json'
+import monsters from './monsters.json'
+import footage from './footage.json'
+import {runLink} from './coverage.mjs'
+function RentalRuns({ids}){
+ return <section className="notes"><h2>體驗實戰</h2>{ids.map(id=>{
+  const r=footage[id]
+  const name=monsters.find(m=>m.id===r.id).name
+  return <div key={id}><h3>{name} · {r.score}{id===296?' · 00:33 破頭':id===311?' · 00:35 破頭':''}</h3><p>{r.combo}{r.window}</p><div className="links"><a href={runLink(r.id,r.type,id)}>{r.player} · 查看這場紀錄</a></div></div>
+ })}</section>
+}
 const {parts,entries,ice,fireSource,iceSource}=rentalData
 export {ice}
 const skills=['力量解放 Lv5','高能強化【水】 Lv3','嵐龍的驟天 Lv3','力量解放．境界 Lv2（3/2）','弱點特效 Lv1','超會心 Lv1','鎖定 Lv1','輕巧 Lv1','獵人集結 Lv1','鬥氣活性 Lv1','追擊 Lv1','溟波龍的雷浪 Lv1','攻擊活化 Lv1','嵐龍的嵐渦刃 Lv1']
@@ -65,6 +74,7 @@ function Amatsu({Stats,...props}){
    <Stats pairs={[['體力',100],['攻擊力',2431],['會心率','-19%'],['水',2365],['防禦力',995]]}/>
   </Header>
   <InsectTactics kind="water"/>
+  <RentalRuns ids={[297]}/>
   <Equipment {...props} names={parts} title="體驗裝備" kind="嵐龍"/>
   <p className="sub">五件防具各有防禦力 197，耐性皆為無。裝備名稱末尾保留遊戲顯示的數字。六件數值均對應階級 10 Lv5。</p>
   <section className="notes"><h2>裝備技能</h2><Tags values={skills}/><p className="sub">「力量解放．境界」在腕、腰、腳各有 1 級，遊戲顯示 Lv2（3/2）。</p></section>
@@ -78,6 +88,7 @@ function Ice({Stats,...props}){
    <Stats pairs={icePanel}/>
   </Header>
   <InsectTactics kind="ice"/>
+  <RentalRuns ids={[310]}/>
   <section className="notes"><h2>體驗選單 · 可讀的技能等級</h2><Tags values={iceSkills}/><h2 className="battleTitle">狩獵中顯示發動 · 等級未顯示</h2>
   <Tags values={['冰呪龍的冰纏','心無雜念','鋼龍的凍風']}/>
   <p className="sub">畫面有鎖定按鈕。尚缺完整技能表及五件防具的漂移明細。</p></section>
@@ -92,6 +103,7 @@ function Espinas(props){
    <p>季度 12　週期 1</p>
   </Header>
   <InsectTactics kind="fire"/>
+  <RentalRuns ids={[296,311]}/>
   <section className="notes"><h2>狩獵中確認的技能</h2><Tags values={['心無雜念','鬥氣活性','破壞王【SP技能】']}/><p>原片約 00:03、00:27、00:35 依序出現這三項提示，畫面也有鎖定按鈕。未顯示技能等級與來源部位。</p></section>
   <Equipment {...props} names={[[ '薔薇棘棍' ]]} title="武器圖鑑 · 生產名稱" kind="棘龍"/>
   <section className="notes"><h2>尚缺體驗組合詳情</h2><p>未見頭部、身體、腕部、腰部、腳部的裝備明細。風格、階級、整套能力值與漂移鑲嵌也未確認。</p>

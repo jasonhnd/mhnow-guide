@@ -50,9 +50,10 @@ function SetCard({s,open}){
  </article>
 }
 function RunCard({s,open}){
- return <article className="auditCard"><small>{s.rank} · {s.type}　{s.v02?'本版核對':''}</small>
+ return <article className="auditCard"><small>{s.rank} · {s.type}　{s.v021?'v0.2.1 核對':s.v02?'v0.2.0 核對':''}</small>
  <h3>{s.name} · {s.score}</h3><p>{s.player}　{stages[s.stage]}</p>
  <Pieces open={open} ids={s.pieces} items={s.gearNames} drifts={s.driftSlots}/>
+ {s.v021&&<p>{s.gear}</p>}
  {s.drift&&!s.driftSlots&&<p>漂移　{s.drift}</p>}
  <Status missing={s.missing}/><p>{s.proof}</p><Actions s={s}/></article>
 }
@@ -83,7 +84,7 @@ function TimeCard({s}){
 function download(mode,list){
  let table
  if(mode==='sets')table=[['類別','名稱','武器類型','風格',...slots,'階級','逐件漂移','公告建議','待查','手冊','來源','畫面依據','備註'],...list.map(s=>[
-  s.kind,s.title,s.type,s.style,...slots.map((_,i)=>s.items[i]),s.level,s.drifts?.join('／'),s.drift,s.missing.join('、'),root+s.href,s.url,s.clip,s.note])]
+  s.kind,s.title,s.type,s.style,...slots.map((_,i)=>s.items[i]),s.level,s.drifts?.join('／'),s.drift,s.missing.join('、'),root+s.href,s.url,s.clip,[s.note,s.stats?.map(([k,v])=>k+' '+v).join('、'),s.skills?.join('、'),s.action].filter(Boolean).join(' ')])]
  if(mode==='pairs')table=[['魔物','武器','進度','實戰筆數','投稿筆數','代表場次待查','手冊','實戰來源','計時來源'],...list.map(p=>[p.name,p.type,stages[p.stage],p.rows.length,p.times.length,p.missing.join('、'),root+p.href,p.rows.map(r=>r.source).join(' '),p.times.map(t=>t[6]).join(' ')])]
  if(mode==='times')table=[['魔物','武器類型','星級','秒數','玩家','投稿日','武器','階級','備註','已對應實戰編號','待查','手冊','投稿來源'],...list.map(r=>[r.name,r.type,r.rank,r.seconds,r.player,r.date,r.weapon,r.grade,r.correction,r.linked?.index,r.missing.join('、'),root+r.href,r.source])]
  if(mode==='runs')table=[['編號','魔物','武器類型','玩家','難度','成績','進度',...slots,'配裝紀錄','漂移','連招','時機','待查','依據','手冊','原帖','原片','配裝表'],...list.map(r=>[r.index,r.name,r.type,r.player,r.rank,r.score,stages[r.stage],...r.gearNames,r.gear,r.drift,r.combo,r.window,r.missing.join('、'),r.proof,root+r.href,r.source,r.video,r.buildURL])]
@@ -108,8 +109,8 @@ export default function Coverage({norm,open}){
    history.replaceState(null,'','?'+next)
    set(next)
  }
- const matches=pool.filter(s=>(!type||s.type===type)&&(!status||(s.kind||stages[s.stage])===status)&&(!gap||(gap==='any'?s.missing.length:s.missing.includes(gap)))&&(!read('updated')||s.v02)&&
-  (!q||norm([s.title,s.name,s.type,s.style,s.player,s.weapon,s.gear,s.gearNames?.join(' '),s.items?.join(' '),s.drifts?.join(' '),s.note,s.drift,s.proof,s.combo,s.window].join(' ')).includes(norm(q))))
+ const matches=pool.filter(s=>(!type||s.type===type)&&(!status||(s.kind||stages[s.stage])===status)&&(!gap||(gap==='any'?s.missing.length:s.missing.includes(gap)))&&(!read('updated')||(read('updated')==='0.2.1'?s.v021:s.v02))&&
+  (!q||norm([s.title,s.name,s.type,s.style,s.rank,s.player,s.weapon,s.gear,s.gearNames?.join(' '),s.items?.join(' '),s.drifts?.join(' '),s.note,s.skills?.join(' '),s.drift,s.proof,s.combo,s.window].join(' ')).includes(norm(q))))
  const last=Math.max(1,Math.ceil(matches.length/perPage)),page=Math.min(last,Math.max(1,parseInt(read('page'))||1))
  const pageTo=n=>{change({page:n});document.getElementById('auditFilters').scrollIntoView({block:'start'})}
  const Card={sets:SetCard,pairs:PairCard,runs:RunCard,times:TimeCard}[mode]
@@ -126,7 +127,11 @@ export default function Coverage({norm,open}){
  <div className="auditModes">{Object.entries(pages).map(([key,name])=><button key={key} aria-pressed={mode===key} onClick={()=>change({coverage:key,type:''})}>{name}<small>{groups[key].length}</small></button>)}</div>
  {mode==='sets'&&<details className="auditScope"><summary>活動範圍與未收錄的武器類型</summary>
  <p>{labels.map(label=>label+' '+sets.filter(s=>s.kind===label).length+' 套').join('、')}。兩次活動均公告有 14 類武器，未確認的組合不列入套數。</p>
- {[2,0].map(i=><div key={i}><a {...ext} href={db.events[i][3]}>{db.events[i][0]} ↗</a><p>目前只建檔操蟲棍。其餘類型待查　{db.types.filter(t=>t!=='操蟲棍').join('、')}。</p></div>)}
+ {[2,0].map(i=>{
+   const known=new Set(sets.filter(s=>s.kind===labels[0]&&s.url===db.events[i][3]).map(s=>s.type))
+   return <div key={i}><a {...ext} href={db.events[i][3]}>{db.events[i][0]} ↗</a>
+   <p>已建檔　{[...known].join('、')}。尚未建檔　{db.types.filter(t=>!known.has(t)).join('、')}。</p></div>
+ })}
  <p>冬日祭三把武器各兩種風格，逐套分列。官網範例未指定風格時保留原樣。</p></details>}
  {mode==='times'&&<p>{submissions.filter(t=>t.linked).length} 筆投稿已對應實戰。須同時符合來源網址、魔物、武器類型、星級及秒數。其餘僅列投稿可辨識的資料。</p>}
  {mode==='runs'&&<p>點裝備名稱可查素材。圖鑑名稱代表系列，實戰等級、風格與詳細技能請見原場次。</p>}
@@ -135,7 +140,7 @@ export default function Coverage({norm,open}){
  <section id="auditFilters">
  <label><Search size={18}/><input type="search" aria-label="搜尋查證簿" placeholder={mode==='pairs'?'搜尋魔物或武器':mode==='times'?'搜尋魔物、武器、玩家':mode==='runs'?'搜尋魔物、玩家、技能':'搜尋活動、風格、裝備'} value={q} onChange={e=>change({q:e.target.value})}/></label>
  <div className="auditSelect">{[[type,'type','全武器',db.types],[status,'state',mode==='sets'?'全來源':'全進度',options],[gap,'gap','全欄位',fields]].map(([val,k,title,items])=><select aria-label={title} key={k} value={val} onChange={e=>change({[k]:e.target.value})}><option value="">{title}</option>{k==='gap'&&<option value="any">有缺項</option>}{items.map(x=><option key={x} value={x}>{k==='gap'?'缺'+x:x}</option>)}</select>)}</div>
- {mode==='runs'&&<button className="auditNew" aria-pressed={!!read('updated')} onClick={()=>change({updated:read('updated')?'':'1'})}>只看 v0.2.0 核對紀錄</button>}
+ {mode==='runs'&&<div>{[['0.2.1','0.2.1'],['1','0.2.0']].map(([key,v])=><button key={key} className="auditNew" aria-pressed={read('updated')===key} onClick={()=>change({updated:read('updated')===key?'':key})}>v{v} 核對</button>)}</div>}
  <div className="auditTools"><strong aria-live="polite">符合 {matches.length} {mode==='sets'?'套':mode==='pairs'?'組':'筆'}</strong><button onClick={()=>change({coverage:mode,type:''})}>重設</button><button disabled={!matches.length} onClick={()=>download(mode,matches)}><Download size={16}/>匯出篩選結果</button></div>
  </section>
  <div className="auditGrid">{matches.slice((page-1)*perPage,page*perPage).map(s=><Card open={open} s={s} key={mode==='times'?s.source:s.href}/>)}</div>
