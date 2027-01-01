@@ -8,12 +8,17 @@
 
 | 入口 | 適合查詢的內容 |
 | --- | --- |
+| [配裝查證簿](https://mhnow.bnps.io/?coverage=sets) | 分開查詢體驗組合、官網範例、玩家轉錄，依風格或缺少的部位篩選 |
+| [對戰組合](https://mhnow.bnps.io/?coverage=pairs) | 從每隻大型魔物與各武器的組合找到最佳證據與待查項目 |
+| [逐場查證](https://mhnow.bnps.io/?coverage=runs) · [計時投稿](https://mhnow.bnps.io/?coverage=times) | 核對原始來源、明細與缺項。四種查證清單都可匯出篩選結果為 CSV |
 | [魔物圖鑑](https://mhnow.bnps.io/?monsters=1) | 弱點、部位、素材、武器對策與實戰紀錄 |
 | [附配裝的實戰紀錄](https://mhnow.bnps.io/?monsters=1&runs=full) | 依魔物、武器或玩家篩選，檢視成績與證據 |
 | [武器](https://mhnow.bnps.io/?weapon=all) | 14 類武器操作、攻擊節奏與輸出時機 |
 | [裝備](https://mhnow.bnps.io/?library=1) | 點選武器或防具，設定目前與目標階級，試算逐級素材 |
 | [配裝](https://mhnow.bnps.io/?kit=1) | 官方範例、體驗紀錄、玩家轉錄與打法分析 |
 | [指南](https://mhnow.bnps.io/?guide=hunt) | 狩獵核心機制與操作說明 |
+
+查證簿使用網址保留篩選與頁碼。詳見 [v0.2.0 查證報告](docs/coverage-v0.2.0.md)，可直接查看[這一版查核的紀錄](https://mhnow.bnps.io/?coverage=runs&updated=1)。
 
 收藏與裝備階級保存在目前瀏覽器。切換裝置或改用 Pages 預覽網址時，原來的收藏不會自動帶入。清除站點資料前請自行備份重要紀錄。
 
@@ -32,7 +37,7 @@ npm run dev
 
 | 指令 | 用途 |
 | --- | --- |
-| `npm test` | 檢查版本遞增、Issue 連結、變更紀錄及穩定版門檻 |
+| `npm test` | 檢查配裝缺項、實戰證據分級、投稿比對、匯出、版本遞增、Issue 連結、變更紀錄及穩定版門檻 |
 | `npm run check` | 檢查魔物、圖片、攻略、武器和實戰資料之間的關聯 |
 | `npm run build` | 先檢查資料，再建置至 `dist/` 並產生 `version.json` |
 | `npm run preview` | 預覽上一次建置的靜態網站 |
@@ -44,6 +49,7 @@ npm run dev
 | --- | --- |
 | `App.jsx`、`Guide.jsx` | 頁面入口、導覽、資料說明及狩獵指南 |
 | `FieldBook.jsx`、`Matchup.jsx`、`Runs.jsx` | 魔物圖鑑、對戰建議與玩家紀錄 |
+| `Coverage.jsx`、`coverage.mjs`、`rental-data.json` | 查證簿、單場證據判定與體驗裝共用資料 |
 | `Library.jsx`、`Material.jsx`、`GearExtras.jsx` | 裝備查詢與素材換算 |
 | `Rental.jsx`、`Winter.jsx`、`InsectTactics.jsx`、`WeaponTactics.jsx` | 體驗裝、活動與各武器打法 |
 | `public/beasts/`、`public/items/` | 隨網站發佈的本機圖片 |

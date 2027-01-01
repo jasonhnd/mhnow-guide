@@ -3,15 +3,9 @@ import {ChevronRight} from 'lucide-react'
 import db from './gear.json'
 import WeaponTactics,{winterKeys} from './WeaponTactics.jsx'
 
-const poster='https://x.com/hunteryaapan/status/2138087890030866927'
-const dual=['天狗獸頭盔','眩鳥鎧甲','雌火龍腕甲','天狗獸腰甲','人魚龍護腿']
+import rentalData from './rental-data.json'
+const {poster,weapons}=rentalData
 const festival=db.events[1]
-// Keep the announcement examples separate from the rental selection screen.
-const weapons=[
- {key:'雪鏟',styles:['穿刺斬','精準突擊'],seen:[['雷狼龍頭盔','冰狼龍鎧甲','雪崩腕甲','雪崩腰甲','慘爪龍護腿'],null],example:13},
- {key:'花環雙劍',styles:['螺旋斬','鬼人化【獸】'],seen:[dual,dual]},
- {key:'包裝禮物弓',label:'禮物包裝弓',styles:['躲避箭斬','剛連射'],seen:[null,null],example:4}
-]
 export const festivalIndex=name=>weapons.findIndex(w=>w.key===name)
 export default function Winter({open,Piece,Ext,Art,Element,selected,choose}){
  const [index,style]=selected

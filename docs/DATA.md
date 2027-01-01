@@ -17,6 +17,7 @@
 | `monsters.json`、`matchups.json` | 保持魔物代號一致。新增圖示放在 `public/beasts/<id>.png`，對戰攻略另需同名 JPG 封面。 |
 | `manual.json`、`weaponPlans.json`、`combat.js` | 分開記錄操作、配裝機制與對戰時機，技能名稱採繁體中文遊戲介面。 |
 | `footage.json`、`race.json` | 逐筆核對魔物、武器、玩家、星級、時間及來源。前者採用索引連結，新資料優先附加於末尾，避免舊網址指向別場狩獵。 |
+| `rental-data.json`、`coverage.mjs` | 依活動與風格記錄體驗選單、逐件確認的部位及來源。缺項直接由同一份資料產生。查證方式與數量見 [v0.2.0 報告](coverage-v0.2.0.md)。 |
 | `searchMap.json` | 補充名稱對照與檢索詞，實測繁體中文搜尋結果。 |
 
 ## 查證範例

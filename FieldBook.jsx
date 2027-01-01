@@ -1,3 +1,4 @@
+import {CoverageLink} from './Coverage.jsx'
 import React,{useState} from 'react'
 import {Search,BookOpen,Swords,Layers3,Compass,Shield,MapPin,Star,Target,Pickaxe,Eye,ChevronDown,LibraryBig,PawPrint,ScrollText,Bookmark,ShieldCheck} from 'lucide-react'
 import monsters from './monsters.json'
@@ -61,7 +62,7 @@ function Home(props){
  <div className="frontSpread">
  <a className="coverStory" href={beast(focus[0])} style={{backgroundImage:'url('+cover(focus[0])+')'}}><div><small>季度 12　／　狩獵焦點</small><h2>焰狐龍</h2><p>躲過追蹤泡泡，瞄準白焰解除攻勢</p><span>閱讀討伐攻略</span></div></a>
  <div className="gateGrid">{paths.map(([href,I,n,s])=><a href={href} key={n}><I/><div><strong>{n}</strong><small>{s}</small></div></a>)}</div></div>
- <RunBanner/>
+ <RunBanner/><CoverageLink mode="pairs"/>
  <Title icon={Target} href="?monsters=1" link="查看全部魔物">選擇狩獵目標</Title>
  <div className="spotGrid">{['acidicglavenus','daimyohermitaur','amatsu','espinas','zinogre','rathalos'].map(k=>{const m=byName[k];return <a key={k} href={beast(m)}><img src={cover(m)} alt=""/><span><strong>{m.name}</strong><Weak m={m}/></span></a>})}</div>
  <div className="chapterPair"><div><Title icon={Compass} href="?guide=hunt" link="狩獵指南">實戰課題</Title>
@@ -80,7 +81,7 @@ function List({norm}){
  const result=monsters.filter(m=>(!f.group||({big:!m.small,small:m.small,elder:m.species==='古龍種',rift:m.mats.some(r=>r[3]),fav:saved.includes(m.id)})[f.group])&&(!f.zone||m.area.includes(f.zone))&&(!f.weak||m.weak.includes(f.weak))&&(!f.species||m.species===f.species)&&hit([m.name,m.species,...m.area,...m.weak,...m.parts.map(p=>p[0]),...m.mats.map(r=>r[0])].join(' ')))
  return <><Title icon={PawPrint}>魔物圖鑑</Title>
  <div className="bookBlock">
- <RunBanner/>
+ <RunBanner/><CoverageLink mode="pairs"/>
  <SearchBox q={f.find} set={find=>update({find})} placeholder="搜尋魔物、可破壞部位或掉落素材"/>
  <Choices label="魔物分組" selected={f.group} choose={group=>update({group,species:'',weak:group==='small'?'':f.weak,zone:group==='elder'?'':f.zone})} list={[[ '', '全部'],['big','大型'],['elder','古龍'],['small','小型'],['rift','突變素材'],['fav','收藏']]}/>
  <div className="filterRow">{[['weak','弱點屬性',el],['zone','出現區域',['森林','沙漠','沼澤','雪原','火山']],['species','種族',[...new Set(large.map(m=>m.species))]]].map(([k,label,options])=><Filter key={k} {...{label,options}} value={f[k]} set={value=>update({[k]:value})}/>)}</div></div>

@@ -1,0 +1,64 @@
+.auditLink,.auditActions,.auditHead,.auditTools,.auditTools button,.audit h2,.auditPager,.auditPager button,#auditFilters label{display:flex;align-items:center;gap:8px}
+.auditLink{max-width:980px;margin:12px auto;padding:11px 16px;background:#fff5d7;color:#654316;border:1px solid #ddc58a;border-radius:13px;font-weight:800;line-height:1.4}
+.auditLink span{flex:1}
+.auditLink small{display:block;font-weight:500;font-size:14px}
+.audit{max-width:960px;margin:auto;padding:4px 0 32px;line-height:1.55;color:#392e25}
+.audit button,.audit select,.audit input{min-height:44px}
+.audit button:disabled{opacity:.45}
+.audit h2,.audit h3,.audit p,.audit dl{margin:0}
+.audit h2{color:#fff8de;font-size:21px}
+.audit p,.audit summary,.audit small,.audit details a{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.audit summary{cursor:pointer;font-weight:700;padding:9px 0}
+.auditIntro{padding:18px;background:#124d44;color:#f7f4df;border-radius:16px;box-shadow:inset 0 0 0 3px #ffffff18}
+.auditIntro>p,.auditIntro details p{margin:7px 0;color:#dbece3}
+.auditIntro summary{color:#ffe09b}
+.auditStats{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:13px}
+.auditStats button{background:#ffffff12;color:#fffef4;font-size:14px;padding:8px 2px;border:1px solid #ffffff29;border-radius:9px}
+.auditStats b{display:block;font-size:23px;line-height:1.3;color:#ffda82}
+.auditStats button[aria-pressed=true]{border-color:#ffce69;background:#ffffff27}
+.auditModes,.auditSelect{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.auditModes{margin:14px 0 10px}
+.auditModes button,.auditPager button,.auditNew{background:#fffef8;border:1px solid #c7c9bc;border-radius:10px;color:#23594f;font-size:15px;font-weight:700;padding:6px}
+.auditModes small{display:block;color:inherit;font-weight:500}
+.auditModes button[aria-pressed=true],.auditNew[aria-pressed=true]{background:#155d52;color:#fff;border-color:#155d52}
+.auditScope{padding:0 13px;margin-bottom:10px;border-left:3px solid #d6a844}
+.auditScope p{margin:0 0 10px}
+.auditScope a,.audit details a,.auditActions a{color:#136356;font-weight:700}
+#auditFilters{scroll-margin-top:115px}
+#auditFilters label,.auditSelect select{border-radius:10px;background:#fffef8;border:1px solid #d1d4c7;color:#463b2e;padding:0 9px}
+#auditFilters label input{flex:1;min-width:0;width:100%;font-size:16px}
+.auditSelect{margin-top:7px}
+.auditSelect select{width:100%;font-size:15px;text-overflow:ellipsis}
+.auditNew{margin-top:9px;font-size:14px;padding:6px 12px}
+.auditTools{font-size:14px;color:#155d52;margin:5px 0;gap:14px}
+.auditTools strong{margin-right:auto}
+.auditTools button{gap:4px}
+.auditGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.auditCard{display:grid;gap:8px;min-width:0;background:#fffef8;padding:16px;border:1px solid #ddd9c9;border-radius:15px;box-shadow:0 2px 3px #4335100a;overflow-wrap:anywhere}
+.auditCard h3{font-size:18px;color:#342b21;line-height:1.4}
+.auditCard small{color:#166357;font-weight:700}
+.auditCard p{color:#635744}
+.auditGear{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#e6e3d6;border:1px solid #e6e3d6;border-radius:9px;overflow:hidden}
+.auditGear div{padding:7px;background:#faf9f1;min-width:0;display:flex;align-items:baseline;gap:6px}
+.auditGear dt{color:#746443;font-size:13px;flex-shrink:0}
+.auditGear dd{font-weight:600;font-size:14px;margin:0}
+.auditGear .unknown{color:#916027}
+.auditGear dd small{display:block;font-size:13px;font-weight:500}
+.auditGap,.auditOK{font-size:14px;border-radius:7px;padding:7px 10px;color:#754610;background:#fff0cc}
+.auditOK{color:#18594d;background:#e3f2e9}
+.auditHead img{width:55px;height:55px;object-fit:contain}
+.auditActions{border-top:1px solid #e6e3d6;flex-wrap:wrap;gap:4px 14px;padding-top:6px}
+.auditActions a,.audit details a{display:flex;align-items:center;gap:3px;min-height:40px;font-size:14px}
+.auditActions a:first-child{margin-right:auto;font-size:15px}
+.auditPager{margin:18px 0;justify-content:space-between}
+@media(max-width:760px){.auditGrid{grid-template-columns:1fr}.auditStats{grid-template-columns:repeat(3,1fr)}.auditCard,.auditIntro{padding:13px}.auditModes button,.auditSelect select{font-size:14px;padding:4px}.auditTools{gap:9px}.auditGear div{padding:6px}.auditLink{padding:10px 12px}.auditLink small{font-size:13px}}
+@media(max-width:360px){.auditStats button,.auditModes button,.auditTools{font-size:13px}.auditTools{gap:6px}.auditGear{grid-template-columns:1fr}}
+.auditKit{max-width:784px;padding:0 12px;margin:auto}
+.auditStats button,.auditModes button{display:block;overflow-wrap:normal}
+.auditStats b,.auditModes small{white-space:nowrap}
+.auditIntro{margin-top:0}
+#auditFilters{margin:10px 0 12px;padding:10px}
+.auditModes{grid-template-columns:repeat(4,minmax(0,1fr))}
+.auditModes button{font-size:14px;padding-inline:2px}
+@media(max-width:380px){.auditModes button{font-size:13px}.auditStats button{font-size:13px}}
+.auditGear dd button{min-height:32px;display:block;text-align:left;font-size:14px;line-height:1.45;white-space:normal;overflow-wrap:anywhere;color:#0f6455;text-decoration:underline;text-decoration-color:#a7c8b7;text-underline-offset:3px}

@@ -4,17 +4,11 @@ import {ChevronRight,ExternalLink} from 'lucide-react'
 import db from './gear.json'
 
 // Keep the rental transcript independent of editable crafting targets.
-const parts=[
- ['凶輪【雲霓】',5,'獵人集結 Lv1、嵐龍的嵐渦刃 Lv1'],
- ['將軍蟹頭盔',7,'高能強化【水】 Lv1、追擊 Lv1','力量解放 Lv1','攻擊力 +5'],
- ['觸角鎧甲',5,'溟波龍的雷浪 Lv1、力量解放 Lv1、超會心 Lv1','力量解放 Lv1','防禦力 +5'],
- ['荒天【袖】',5,'嵐龍的驟天 Lv1、力量解放．境界 Lv1、鎖定 Lv1、攻擊活化 Lv1','輕巧 Lv1','會心率 +1%'],
- ['荒天【帶】',5,'嵐龍的驟天 Lv1、力量解放．境界 Lv1、力量解放 Lv2','鬥氣活性 Lv1','攻擊力 +5'],
- ['荒天【下裳】',5,'嵐龍的驟天 Lv1、力量解放．境界 Lv1、高能強化【水】 Lv2','弱點特效 Lv1','防禦力 +5']
-]
+import rentalData from './rental-data.json'
+const {parts,entries,ice,fireSource,iceSource}=rentalData
+export {ice}
 const skills=['力量解放 Lv5','高能強化【水】 Lv3','嵐龍的驟天 Lv3','力量解放．境界 Lv2（3/2）','弱點特效 Lv1','超會心 Lv1','鎖定 Lv1','輕巧 Lv1','獵人集結 Lv1','鬥氣活性 Lv1','追擊 Lv1','溟波龍的雷浪 Lv1','攻擊活化 Lv1','嵐龍的嵐渦刃 Lv1']
 const labels=['武器','頭部','身體','腕部','腰部','腳部']
-export const ice=['琥珀曲棍','千刃龍頭盔','迅龍鎧甲','雪崩腕甲','鋼龍安穩','銀白耀日護腿']
 export const iceSkills=['超會心 Lv5','弱點特效 Lv3','看破 Lv1','迴避距離UP Lv1','風壓耐性 Lv1']
 const insects={
  '凶輪【雲霓】':['嵐龍','凶輪【雲霓】','西納托紅楓蟲','飛翔型','力量','切斷','制空'],
@@ -25,11 +19,7 @@ const insects={
  '命運長刀':['黑角龍','命運長刀','彈頭雀蛾','飛翔型','力量','打擊','制空']
 }
 // Only the first pattern explicitly labelled as recommended in each written record.
-const entries=[
- ['泡狐龍','水屬性攻擊強化．境界','20260320mhnow03',['狐薙刀秋風拂朝露','千刃龍頭盔','泥翁龍鎧甲','將軍蟹腕甲','觸角腰甲','銀白耀日護腿']],
- ['千刃龍','連擊','20260319mhnow',['蟲棍河鼓二','千刃龍頭盔','千刃龍鎧甲','雌火龍腕甲','朱毒腰甲','朱毒護腿']],
- ['黑角龍','連擊．境界','20261001mhnow01',['命運長刀','朱毒頭盔','千刃龍鎧甲','雌火龍腕甲','朱毒腰甲','爆鱗龍護腿']]
-]
+
 export const inAmatsu=name=>parts.some(([n])=>name===n)
 export function igName(i,g){
  const d=insects[i.name]
@@ -93,7 +83,7 @@ function Ice({Stats,...props}){
   <p className="sub">畫面有鎖定按鈕。尚缺完整技能表及五件防具的漂移明細。</p></section>
   <Equipment {...props} names={ice.map(n=>[n])} title="圖示比對結果" kind="冰牙龍"/>
   <p className="sub">三週年租借畫面顯示武器階級 10，名稱採用圖鑑對應階級的「琥珀曲棍‧改」。武器等級與防具階級未顯示。腳部圖示已與銀白耀日護腿比對。</p>
-  <div className="links"><Link url={db.events[2][3]}>三週年活動公告</Link><a href="?guide=crit">狩獵指南 · 弱點會心試算</a></div>
+  <div className="links"><Link url={db.events[2][3]}>三週年活動公告</Link><Link url={iceSource}>租借選單 · 00:03</Link><Link url="https://www.youtube.com/watch?v=46exMzqxhr4&t=390s">日文選單 · 06:30</Link><a href="?guide=crit">狩獵指南 · 弱點會心試算</a></div>
  </>
 }
 function Espinas(props){
@@ -102,10 +92,10 @@ function Espinas(props){
    <p>季度 12　週期 1</p>
   </Header>
   <InsectTactics kind="fire"/>
-  <section className="notes"><h2>狩獵中確認的技能</h2><Tags values={['心無雜念','鬥氣活性','破壞王【SP技能】']}/><p>三項皆有發動提示，畫面也有鎖定按鈕。未顯示技能等級與來源部位。</p></section>
+  <section className="notes"><h2>狩獵中確認的技能</h2><Tags values={['心無雜念','鬥氣活性','破壞王【SP技能】']}/><p>原片約 00:03、00:27、00:35 依序出現這三項提示，畫面也有鎖定按鈕。未顯示技能等級與來源部位。</p></section>
   <Equipment {...props} names={[[ '薔薇棘棍' ]]} title="武器圖鑑 · 生產名稱" kind="棘龍"/>
   <section className="notes"><h2>尚缺體驗組合詳情</h2><p>未見頭部、身體、腕部、腰部、腳部的裝備明細。風格、階級、整套能力值與漂移鑲嵌也未確認。</p>
-   <div className="links"><Link url={db.events[0][3]}>季度 12 活動公告</Link></div></section>
+   <div className="links"><Link url={db.events[0][3]}>季度 12 活動公告</Link><Link url={fireSource}>實戰發動提示 · 00:03</Link></div></section>
  </>
 }
 function Recommendations({choice,...props}){
@@ -120,8 +110,9 @@ function Recommendations({choice,...props}){
  </>
 }
 export default function Rental(props){
- const [group,change]=React.useState(0)
- const [current,set]=React.useState(()=>[props.initial||0,0])
+ const idx = Number(new URLSearchParams(location.search).get("rec"))-1
+ const [group,change]=React.useState(entries[idx]?1:0)
+ const [current,set]=React.useState(()=>[props.initial||0,entries[idx]?idx:0])
  const active=current[group]
  const Page=group?Recommendations:[Amatsu,Ice,Espinas][active]
  const tabs=group?entries.map(item=>item[0]):['嵐龍 · 水','三週年 · 冰','棘龍 · 火']
@@ -129,8 +120,10 @@ export default function Rental(props){
   const u=new URL(location.href)
   if(!u.searchParams.has('ig'))return
   u.searchParams.set('ig',['water','ice','fire'][current[0]])
+  if(group)u.searchParams.set('rec',String(current[1]+1))
+  else u.searchParams.delete('rec')
   history.replaceState(history.state,'',u)
- },[current])
+ },[current,group])
  return <div className="ig">
   <div className="lessonBanner"><a href="?weapon=操蟲棍">操蟲棍操作與獵蟲查詢</a><small>以下保留體驗與推薦組合的原始紀錄。</small></div>
   <div className="groupTabs">{['體驗組合','推薦紀錄'].map((s,n)=><button key={s} aria-pressed={n===group} onClick={()=>change(n)}>{s}</button>)}</div>
