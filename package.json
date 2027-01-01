@@ -5,7 +5,8 @@
   "scripts": {
     "check": "node scripts/check.mjs",
     "prebuild": "npm run check",
-    "build": "vite build"
+    "build": "vite build",
+    "postbuild": "node scripts/version.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

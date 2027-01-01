@@ -38,3 +38,5 @@ Cloudflare Pages 使用 `main` 分支，從儲存庫根目錄執行 `npm run bui
 可在提交前執行 `npm run check` 單獨檢查資料。推送至 `main` 後，請在 GitHub 查看該次提交的 Cloudflare Pages 檢查結果，並核對 Pages 正式部署的提交編號。
 
 若首次建置成功，後續推送卻沒有觸發部署，請檢查 GitHub 的 Cloudflare Workers and Pages 應用程式是否已取得本儲存庫的存取權，以及 Pages 是否啟用正式分支的自動部署。
+
+可比對[正式網域版本](https://mhnow.bnps.io/version.json)與 [Pages 版本](https://mhnow-guide.pages.dev/version.json) 的提交編號，確認網域實際提供的版本。
