@@ -1,0 +1,35 @@
+name: PR 驗證
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+  issues: read
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    name: handbook-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: 檢查需求與版本
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/check-pr.mjs
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: 驗證建置版本
+        run: |
+          node -e "const v=require('./dist/version.json');require('node:assert/strict').deepEqual(v,{version:require('./package.json').version,commit:process.env.GITHUB_SHA})"
