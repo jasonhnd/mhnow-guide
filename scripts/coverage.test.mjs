@@ -10,7 +10,7 @@ const sets=makeSets(db,rentals)
 test('每組魔物及武器只有一列，實戰與計時都沒有遺失',()=>{
  assert.equal(pairs.length,mobs.filter(m=>!m.small).length*db.types.length)
  assert.equal(new Set(pairs.map(p=>p.href)).size,pairs.length)
- assert.equal(pairs.flatMap(p=>p.rows).length,rows.length)
+ assert.equal(pairs.flatMap(p=>p.rows).length,rows.filter(r=>r.duplicateOf==null).length)
  assert.equal(submissions.length,Object.values(races).flatMap(Object.values).flat().length)
  assert.equal(new Set(submissions.map(t=>t.source)).size,submissions.length)
  for(const r of records) {
@@ -82,6 +82,12 @@ test('體驗組合按部位對照圖鑑，連到同支影片、同一武器與�
   assert.ok(set.url.startsWith('https://'))
   for(const i of s.related||[]){
    assert.equal(rows[i].type,s.type)
+   if(s.key==='amatsu-ls'){
+    assert.deepEqual(rows[i].pieces,ids)
+    assert.equal(rows[i].video,rows[s.run].video)
+    assert.notEqual(rows[i].rank,rows[s.run].rank)
+    continue
+   }
    assert.deepEqual(rows[i].pieces,[ids[0]])
    assert.match(rows[i].rank,/體驗組合/)
    assert.notEqual(rows[i].video,rows[s.run]?.video)
@@ -91,6 +97,12 @@ test('體驗組合按部位對照圖鑑，連到同支影片、同一武器與�
    assert.equal(s.items.length,6)
    assert.equal(s.clip,'https://www.youtube.com/watch?v=EXPEzsO-vsQ&t=118s')
    assert.ok(set.missing.includes('逐件漂移'))
+   continue
+  }
+  if(s.key==='barroth-sa'){
+   assert.deepEqual(set.missing,['完整階級'])
+   assert.deepEqual(s.drifts,['以牙還牙','連擊','連擊','連擊','變形強化'])
+   assert.equal(s.run,undefined)
    continue
   }
   if(s.key==='sleep-gs'){
@@ -117,7 +129,7 @@ test('v0.2.1 逐場保留原始證據，不把未定位的鍊成或簡稱當作�
  for(const i of [6,7,304,305])assert.ok(records[i].missing.includes('逐件漂移'))
  assert.equal(records[302].driftSlots[4],'死裡逃生')
  assert.match(records[302].proof,/作者.*更正/)
- for(const i of [296,297,298,299,311])assert.equal(records[i].pieces.length,1)
+ for(const i of [296,297,298,299])assert.equal(records[i].pieces.length,1)
  assert.equal(records[132].video,'https://www.youtube.com/watch?v=zjd3N3Y-Y3s')
 })
 
@@ -154,5 +166,34 @@ test('v0.2.2 逐場核對時間碼、結算、重複上傳與漂移空欄',()=>{
   assert.equal(r.driftSlots[2].match(/蓄力大師/g).length,2)
   assert.ok(complete(r))
  }
- for(const i of [8,131,319])assert.deepEqual(records[i].missing,['逐件漂移'])
+ for(const i of [8,131,319])assert.deepEqual(records.find(r=>r.index===i).missing,['逐件漂移'])
+})
+
+test('v0.2.3 原片時間、逐件漂移與成績各自核對',()=>{
+ const batch=records.filter(r=>r.v023)
+ assert.equal(batch.length,127)
+ for(const r of batch){
+  assert.ok(r.video && r.source && r.seen)
+  for(const s of [r.combo,r.window])assert.match(s,/\d\d:[0-5]\d/)
+  if(r.driftKnown)assert.equal(r.driftSlots.filter(Boolean).length,5)
+  if(r.driftSlots)assert.equal(r.armor.length,5)
+ }
+ for(const i of [0,2,20,21,22,321,322,323,324])assert.ok(!complete(rows[i]))
+ assert.match(rows[55].driftSlots[2],/會心率 \+1%/)
+ assert.match(rows[56].proof,/1,278,242 分/)
+ assert.ok(!complete(rows[56]))
+ assert.equal(rows[58].score,'1 分 15 秒')
+ assert.match(rows[243].window,/破頭.*斷尾/)
+ assert.match(rows[126].proof,/用時依投稿/)
+})
+test('同場重複上傳只算一次，保留原網址和後續場次的編號',()=>{
+ for(const [index,r] of rows.entries()){
+  if(r.duplicateOf==null)continue
+  const original=records.find(x=>x.index===r.duplicateOf)
+  assert.equal(original.alternateVideo,r.video)
+  for(const key of ['player','score','type','id'])assert.equal(original[key],r[key])
+  assert.ok(!records.some(x=>x.index===index))
+ }
+ assert.equal(rows[311].duplicateOf,296)
+ assert.equal(records.find(r=>r.index===312).video,rows[312].video)
 })
