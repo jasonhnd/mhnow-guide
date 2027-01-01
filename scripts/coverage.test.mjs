@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { makeSets,makeLedger,complete,csv,slots } from '../coverage.mjs'
+import { makeSets,makeLedger,complete,compareRuns,csv,slots } from '../coverage.mjs'
 const read=name=>JSON.parse(readFileSync(name+'.json','utf8'))
 const [db,mobs,rows,races,rentals]=['gear','monsters','footage','race','rental-data'].map(read)
 const {pairs,records,submissions}=makeLedger(db,mobs,rows,races)
@@ -196,4 +196,25 @@ test('同場重複上傳只算一次，保留原網址和後續場次的編號',
  }
  assert.equal(rows[311].duplicateOf,296)
  assert.equal(records.find(r=>r.index===312).video,rows[312].video)
+})
+
+test('v0.2.4 每場十星操蟲棍都能核對結算、配裝、漂移與攻擊時機',()=>{
+ const batch=records.filter(r=>r.v024)
+ assert.equal(batch.length,35)
+ assert.equal(new Set(batch.map(r=>r.id)).size,35)
+ for(const r of batch){
+  assert.ok(complete(r)&&r.type==='操蟲棍'&&r.rank.startsWith('★10'))
+  assert.ok(r.tactic&&r.buildURL&&r.video&&r.gearAt>r.scoreAt&&r.scoreAt>0)
+  for(const s of [r.combo,r.window])assert.match(s,/\d\d:[0-5]\d/)
+  for(const t of [r.gearAt,r.scoreAt])assert.ok(r.proof.includes(new Date(1000*t).toISOString().slice(14,19)))
+  assert.equal(r.driftSlots.filter(Boolean).length,5)
+  const same=records.filter(x=>x.id===r.id&&x.type===r.type)
+  assert.ok(complete(same.sort(compareRuns)[0]))
+ }
+ assert.deepEqual(batch.filter(r=>r.buildConflict).map(r=>r.index),[333,337])
+ assert.ok(rows[333].driftSlots.every(s=>s.startsWith('雙重打擊')))
+ assert.ok(rows[337].driftSlots.every(s=>s.startsWith('以牙還牙')))
+ for(const i of [340,344])assert.ok(rows[i].driftSlots.every(s=>s==='無（作者明示）'))
+ assert.match(rows[359].driftSlots[3],/轉禍為福.*完美巧擊/)
+ assert.equal(rows[359].score,'24 秒')
 })

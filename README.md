@@ -4,6 +4,10 @@
 
 這是一份以手機閱讀為主的繁體中文非官方攻略。**目前為 0.x 開發預覽版。** 已有成績的狩獵不一定有完整配裝。只有在來源能辨識裝備、技能與動作時，才可將它們標示為已查證。
 
+## 十星操蟲棍實戰
+
+[這次新增的 35 場](https://mhnow.bnps.io/?monsters=1&runs=new)可直接在魔物頁查看五件防具、逐件漂移、連招與攻擊時機。想看覺蟲擊可從[獄狼龍 24 秒](https://mhnow.bnps.io/?monster=stygianzinogre&fight=操蟲棍&run=359#runs)開始，想看沒有漂移的打法可看[恐暴龍 63 秒](https://mhnow.bnps.io/?monster=deviljho&fight=操蟲棍&run=340#runs)。兩場都是玩家實戰。
+
 ## 查詢指南
 
 | 入口 | 適合查詢的內容 |
