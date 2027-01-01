@@ -16,8 +16,8 @@
 | `gear.json`、`materialIcons.json`、`skillInfo.json` | 核對名稱、武器類型、頭身腕腰腳順序、素材鍵及技能等級。圖示須有可追溯的遊戲原圖來源。 |
 | `monsters.json`、`matchups.json` | 保持魔物代號一致。新增圖示放在 `public/beasts/<id>.png`，對戰攻略另需同名 JPG 封面。 |
 | `manual.json`、`weaponPlans.json`、`combat.js` | 分開記錄操作、配裝機制與對戰時機，技能名稱採繁體中文遊戲介面。 |
-| `footage.json`、`race.json` | 逐筆核對魔物、武器、玩家、星級、時間及來源。前者採用索引連結，新資料優先附加於末尾，避免舊網址指向別場狩獵。 |
-| `rental-data.json`、`coverage.mjs` | 依活動與風格記錄體驗選單、逐件確認的部位及來源。缺項直接由同一份資料產生。查證方式與數量見 [v0.2.2 查證報告](coverage-v0.2.2.md)、[v0.2.1 查證報告](coverage-v0.2.1.md)及 [v0.2.0 基準](coverage-v0.2.0.md)。 |
+| `footage.json`、`race.json` | 逐筆核對魔物、武器、玩家、星級、時間及來源。前者採用索引連結，新資料優先附加於末尾，避免舊網址指向別場狩獵。以多個相同動作、傷害及結算確認重複上傳後，用 `duplicateOf` 指回原索引，原紀錄保留 `alternateVideo`。同片不同場須分列星級與時間。 |
+| `rental-data.json`、`coverage.mjs` | 依活動與風格記錄體驗選單、逐件確認的部位及來源。缺項直接由同一份資料產生。查證方式與數量見 [v0.2.3 查證報告](coverage-v0.2.3.md)、[v0.2.2 查證報告](coverage-v0.2.2.md)、[v0.2.1 查證報告](coverage-v0.2.1.md)及 [v0.2.0 基準](coverage-v0.2.0.md)。 |
 | `searchMap.json` | 補充名稱對照與檢索詞，實測繁體中文搜尋結果。 |
 
 ## 查證範例

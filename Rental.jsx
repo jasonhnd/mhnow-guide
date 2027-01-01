@@ -11,7 +11,7 @@ function RentalRuns({ids}){
  return <section className="notes"><h2>體驗實戰</h2>{ids.map(id=>{
   const r=footage[id]
   const name=monsters.find(m=>m.id===r.id).name
-  return <div key={id}><h3>{name} · {r.score}{id===296?' · 00:33 破頭':id===311?' · 00:35 破頭':''}</h3><p>{r.combo}{r.window}</p><div className="links"><a href={runLink(r.id,r.type,id)}>{r.player} · 查看這場紀錄</a></div></div>
+  return <div key={id}><h3>{name} · {r.score}{id===296?' · 00:33 破頭':''}</h3><p>{r.combo}{r.window}</p><div className="links"><a href={runLink(r.id,r.type,id)}>{r.player} · 查看這場紀錄</a></div></div>
  })}</section>
 }
 const {parts,entries,ice,fireSource,iceSource}=rentalData
@@ -103,7 +103,7 @@ function Espinas(props){
    <p>季度 12　週期 1</p>
   </Header>
   <InsectTactics kind="fire"/>
-  <RentalRuns ids={[296,311]}/>
+  <RentalRuns ids={[296]}/>
   <section className="notes"><h2>狩獵中確認的技能</h2><Tags values={['心無雜念','鬥氣活性','破壞王【SP技能】']}/><p>原片約 00:03、00:27、00:35 依序出現這三項提示，畫面也有鎖定按鈕。未顯示技能等級與來源部位。</p></section>
   <Equipment {...props} names={[[ '薔薇棘棍' ]]} title="武器圖鑑 · 生產名稱" kind="棘龍"/>
   <section className="notes"><h2>尚缺體驗組合詳情</h2><p>未見頭部、身體、腕部、腰部、腳部的裝備明細。風格、階級、整套能力值與漂移鑲嵌也未確認。</p>

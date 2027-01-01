@@ -196,15 +196,16 @@ function Archive({open,show}){
    {rental.stats&&<Stats pairs={rental.stats}/>}
    <p>{rental.note}</p>
    <div className="rows">{rental.items.map((n,i)=>n?<Piece key={n} i={items[n]} open={open}/>:<p key={i}>{slots[i]}待查</p>)}</div>
-   <p className="sub">{rental.items.length<6?'頭、身、腕、腰、腳均待查。':rental.items.every(Boolean)?'六件依畫面圖示比對。':'僅列出可辨識的部位。'}圖鑑以生產名顯示，階級與逐件漂移待查。</p>
+   <p className="sub">{rental.items.length<6?'頭、身、腕、腰、腳均待查。':rental.items.every(Boolean)?'六件依畫面圖示比對。':'僅列出可辨識的部位。'}圖鑑以生產名顯示。{rental.level||'階級待查。'}{!rental.drifts&&'逐件漂移待查。'}</p>
+   {rental.drifts&&<><h2>逐件漂移鍊成</h2><dl className="auditGear">{rental.drifts.map((skill,j)=><div key={j}><dt>{slots[j+1]}</dt><dd>{rental.items[j+1]} · {skill}</dd></div>)}</dl></>}
    {rental.skills&&<><h2>畫面可讀的技能</h2><p>{rental.skills.join('、')}</p></>}
    {rental.action&&<><h2>這一場怎麼打</h2><p>{rental.action}</p></>}
    <div className="links">{run&&<a href={runLink(run.id,run.type,rental.run)}>查看這場實戰</a>}
-    <Ext to={rental.clip}>畫面依據</Ext><Ext to={events[rental.event][3]}>活動公告</Ext>
+    <Ext to={rental.clip}>畫面依據</Ext>{events[rental.event]&&<Ext to={events[rental.event][3]}>活動公告</Ext>}
    </div></section>
    {rental.related&&<RelatedRuns indices={rental.related}/>}</div>
  }
- return <div className="archive"><section><h2>三週年與第 12 季 · 體驗組合</h2>
+ return <div className="archive"><section><h2>三週年、嵐龍與第 12 季 · 體驗組合</h2>
   {rentalData.extra.map(r=><div key={r.key} className="links"><a href={'?archive=1&rental='+r.key}>{r.title}　{r.style||'風格待查'} <ChevronRight size={16}/></a></div>)}
  </section><section><h2>操蟲棍 · 體驗組合</h2><p>「操蟲棍紀錄」收錄嵐龍、冰牙龍和棘龍的體驗組合。另有三份玩家轉錄的推薦組合。8 月公告提到「水屬性攻擊強化．境界」，沒有列出部位。</p><div className="links"><Ext to="https://monsterhunternow.com/zh/news/riftbornemizutsunepaolumu-082026">8 月公告</Ext><Ext to="https://scopelyexplore.helpshift.com/hc/zh-hant/15-monster-hunter-now/faq/2583-rental-sets/">體驗組合說明</Ext></div></section>
  <Transcripts open={open}/>

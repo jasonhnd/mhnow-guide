@@ -31,4 +31,4 @@ for (const [id, groups] of Object.entries(race)) {
     count += runs.length
   }
 }
-console.log(`資料關聯檢查通過。魔物 ${ids.size} 種、武器 ${types.length} 類、實戰 ${footage.length} 筆、成績 ${count} 筆。`)
+console.log(`資料關聯檢查通過。魔物 ${ids.size} 種、武器 ${types.length} 類、實戰 ${footage.filter(r=>r.duplicateOf==null).length} 筆、成績 ${count} 筆。`)

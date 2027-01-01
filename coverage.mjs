@@ -17,7 +17,7 @@ export function makeSets(db, data) {
  const list=[
   {kind:rental,type:ig,title:'棘龍操蟲棍',items:['薔薇棘棍（圖鑑生產名）'],url:db.events[0][3],clip:fireSource,href:'?ig=fire',note:'季度 12。影片標題指出棘龍系列，畫面只顯示租借狀態與技能發動，不能推定防具。'},
   {kind:rental,type:ig,title:'三週年 · 冰牙龍操蟲棍',items:['琥珀曲棍‧改',...ice.slice(1)],style:'覺蟲擊',level:'武器 G10，防具待查',url:db.events[2][3],clip:iceSource,href:'?ig=ice',note:'租借畫面可辨識六件圖示與整套技能，未展開各部位漂移。'},
-  ...data.extra.map(s=>({...s,kind:rental,href:'?archive=1&rental='+s.key,url:db.events[s.event][3]})),
+  ...data.extra.map(s=>({...s,kind:rental,href:'?archive=1&rental='+s.key,url:db.events[s.event]?.[3]||s.clip})),
   ...weapons.flatMap((w,i)=>w.styles.map((style,j)=>({
    kind:rental,type:db.items[w.key].type,title:'冬日祭 · '+(w.label||w.key),style,items:[w.label||w.key,...(w.seen[j]||[])],
    url:db.events[1][3],clip:w.seen[j]?poster:null,href:'?winter='+winterKeys[i*2+j],
@@ -45,6 +45,7 @@ export function makeLedger(db, monsters, footage, races){
  })))
  const lookup=new Map(pairs.map(p=>[p.id+'|'+p.type,p]))
  const records=footage.map((r,index)=>{
+   if(r.duplicateOf!=null)return null
    const p=lookup.get(r.id+'|'+r.type)
    const gear=Array(6).fill('')
    for(const id of r.pieces){ const i=bySlot[id]; gear[i.slot]=i.name }
@@ -58,7 +59,7 @@ export function makeLedger(db, monsters, footage, races){
    const row={...r, name:p.name, index, gearNames:gear, missing,stage,href:runLink(r.id,r.type,index)}
    p.rows.push(row)
    return row
- })
+ }).filter(Boolean)
  const submissions=[]
  for(const p of pairs){
    p.rows.sort((a,b)=>b.stage-a.stage || a.missing.length-b.missing.length)
