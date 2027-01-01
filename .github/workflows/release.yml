@@ -1,0 +1,49 @@
+name: 版本發佈
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 核對正式網域與 Pages 的版本及提交
+        run: |
+          set -eu
+          for attempt in {1..50}; do
+            if node scripts/verify-live.mjs "$GITHUB_SHA"; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo '部署未同步，停止建立版本'
+          exit 1
+      - name: 依最新變更紀錄發佈相同提交
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag="v$(node -p 'require("./package.json").version')"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
+          fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "已發佈 $tag，保留原版本"
+            exit 0
+          fi
+          awk '/^## / {if (++section == 2) exit; next} section == 1' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md"
+          flags=()
+          if [[ "$tag" == v0.* ]]; then flags+=(--prerelease); fi
+          gh release create "$tag" "${flags[@]}" --target "$GITHUB_SHA" --title "獵人攻略手冊 $tag" --notes-file "$RUNNER_TEMP/notes.md"

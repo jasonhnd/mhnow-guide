@@ -1,0 +1,25 @@
+name: 攻略資料新增或勘誤
+description: 提交可查證的配裝、素材、魔物或狩獵紀錄
+title: "[資料] "
+labels: ["data"]
+body:
+  - type: input
+    id: scope
+    attributes:
+      label: 遊戲版本、活動、魔物或裝備名稱
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: 現有內容、建議更正與驗收標準
+      description: 請分開列出官方原裝、玩家實戰與個人分析。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 可查核的來源與時間點
+      description: 公告網址、截圖或影片時間點。請遮蔽個人資訊，註明未能確認的部件、漂移與成績。
+    validations:
+      required: true

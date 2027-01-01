@@ -1,0 +1,23 @@
+name: 功能、文件或維護需求
+description: 提出功能改善、文件、建置與部署需求
+title: "[需求] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 使用情境與目前困難
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 變更範圍與限制
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 可驗證的完成條件
+    validations:
+      required: true

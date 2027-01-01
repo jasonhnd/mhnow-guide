@@ -1,42 +1,63 @@
 # 獵人攻略手冊 · 魔物獵人 Now
 
-繁體中文的非官方手機攻略手冊，收錄魔物圖鑑、武器操作、體驗裝備、強化素材與實戰紀錄。
+[開啟手冊](https://mhnow.bnps.io/) · [版本紀錄](CHANGELOG.md) · [路線圖](docs/ROADMAP.md) · [回報問題](https://github.com/jasonhnd/mhnow-guide/issues/new/choose)
 
-- [開啟攻略手冊](https://mhnow.bnps.io/)
-- [查看附有完整配裝的實戰紀錄](https://mhnow.bnps.io/?monsters=1&runs=full)
+這是一份以手機閱讀為主的繁體中文非官方攻略。**目前為 0.x 開發預覽版。** 已有成績的狩獵不一定有完整配裝。只有在來源能辨識裝備、技能與動作時，才可將它們標示為已查證。
 
-## 本機開發
+## 查詢指南
 
-使用 Node.js 22.12 以上的 22.x 版本或 Node.js 24，並安裝 npm。
+| 入口 | 適合查詢的內容 |
+| --- | --- |
+| [魔物圖鑑](https://mhnow.bnps.io/?monsters=1) | 弱點、部位、素材、武器對策與實戰紀錄 |
+| [附配裝的實戰紀錄](https://mhnow.bnps.io/?monsters=1&runs=full) | 依魔物、武器或玩家篩選，檢視成績與證據 |
+| [武器](https://mhnow.bnps.io/?weapon=all) | 14 類武器操作、攻擊節奏與輸出時機 |
+| [裝備](https://mhnow.bnps.io/?library=1) | 點選武器或防具，設定目前與目標階級，試算逐級素材 |
+| [配裝](https://mhnow.bnps.io/?kit=1) | 官方範例、體驗紀錄、玩家轉錄與打法分析 |
+| [指南](https://mhnow.bnps.io/?guide=hunt) | 狩獵核心機制與操作說明 |
+
+收藏與裝備階級保存在目前瀏覽器。切換裝置或改用 Pages 預覽網址時，原來的收藏不會自動帶入。清除站點資料前請自行備份重要紀錄。
+
+## 開發環境
+
+使用 Git、Node.js 22.12 以上的 22.x 版本與 npm。版本設定見 [.node-version](.node-version)，相依套件由鎖定檔固定。主程式採用 React 與 Vite，資料隨前端一同建置，不需另外架設資料庫。部分圖片取自外部圖鑑，離線時可能無法顯示。
 
 ```sh
+git clone https://github.com/jasonhnd/mhnow-guide.git
+cd mhnow-guide
 npm ci
-npx vite
+npm run dev
 ```
 
-## 建置與預覽
+開啟終端機顯示的本機網址。若要重現接近上線的結果，依序執行以下指令。
 
-```sh
-npm run build
-npx vite preview
-```
+| 指令 | 用途 |
+| --- | --- |
+| `npm test` | 檢查版本遞增、Issue 連結、變更紀錄及穩定版門檻 |
+| `npm run check` | 檢查魔物、圖片、攻略、武器和實戰資料之間的關聯 |
+| `npm run build` | 先檢查資料，再建置至 `dist/` 並產生 `version.json` |
+| `npm run preview` | 預覽上一次建置的靜態網站 |
+| `node scripts/verify-live.mjs` | 在已發佈的主分支提交上，核對兩個公開站點的版號與提交 |
 
-Cloudflare Pages 使用 `main` 分支，從儲存庫根目錄執行 `npm run build`，發佈目錄為 `dist`。
+## 專案導覽
 
-## 資料維護
+| 檔案 | 責任 |
+| --- | --- |
+| `App.jsx`、`Guide.jsx` | 頁面入口、導覽、資料說明及狩獵指南 |
+| `FieldBook.jsx`、`Matchup.jsx`、`Runs.jsx` | 魔物圖鑑、對戰建議與玩家紀錄 |
+| `Library.jsx`、`Material.jsx`、`GearExtras.jsx` | 裝備查詢與素材換算 |
+| `Rental.jsx`、`Winter.jsx`、`InsectTactics.jsx`、`WeaponTactics.jsx` | 體驗裝、活動與各武器打法 |
+| `public/beasts/`、`public/items/` | 隨網站發佈的本機圖片 |
+| `scripts/`、`.github/` | 資料檢查、驗收測試、Issue 表單與工作流程 |
 
-體驗裝備請依遊戲內畫面逐項核對。未確認的裝備與漂移技能請保留缺漏，並將實戰分析與原始配裝分開。更新資料時請一併核對來源和相關連結。
+## 如何參與
 
-本手冊與遊戲官方無隸屬關係。遊戲名稱、商標及圖像等素材的權利歸原權利人所有。
+1. 先查詢[已有 Issue](https://github.com/jasonhnd/mhnow-guide/issues)，記下需求、來源與驗收條件。
+2. 依[貢獻指南](CONTRIBUTING.md)建立分支。遊戲內容須遵守[資料查證規則](docs/DATA.md)。
+3. 更新版號與變更紀錄，提出 PR，核對自動檢查及手機預覽。
+4. 合併後由 Cloudflare Pages 建置，GitHub Actions 驗證上線結果。詳見[發佈與回復](docs/RELEASE.md)。
 
-建置前會自動檢查魔物圖示、攻略封面、武器操作說明與實戰紀錄的資料關聯。這項檢查不會判定配裝或狩獵成績的真偽，仍需人工核對原始資料。
+[正式版號](https://mhnow.bnps.io/version.json) · [Pages 版號](https://mhnow-guide.pages.dev/version.json) · [GitHub Releases](https://github.com/jasonhnd/mhnow-guide/releases) · [里程碑](https://github.com/jasonhnd/mhnow-guide/milestones)
 
-[Cloudflare Pages 站點](https://mhnow-guide.pages.dev/)
+## 素材與權利
 
-## 發佈驗證
-
-可在提交前執行 `npm run check` 單獨檢查資料。推送至 `main` 後，請在 GitHub 查看該次提交的 Cloudflare Pages 檢查結果，並核對 Pages 正式部署的提交編號。
-
-若首次建置成功，後續推送卻沒有觸發部署，請檢查 GitHub 的 Cloudflare Workers and Pages 應用程式是否已取得本儲存庫的存取權，以及 Pages 是否啟用正式分支的自動部署。
-
-可比對[正式網域版本](https://mhnow.bnps.io/version.json)與 [Pages 版本](https://mhnow-guide.pages.dev/version.json) 的提交編號，確認網域實際提供的版本。
+本手冊與遊戲官方無隸屬關係。遊戲商標、圖像及第三方資料的權利歸原權利人所有。公開原始碼不代表取得第三方素材的再授權。請以原始來源確認條款。
