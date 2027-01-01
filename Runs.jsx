@@ -25,7 +25,7 @@ const filters=[
  ['guide','有打法',hasGuide],
  ['gear','六件裝備',r=>r.pieces.length===6],
  ['verified','畫面＋六件',verified],
- ['new','本版核對',r=>r.v021],
+ ['new','本版核對',r=>r.v022],
  ['drift','逐件漂移',r=>r.driftKnown],
  ['full','完整實戰',complete],
  ['only','僅配裝',r=>!hasGuide(r)],
@@ -46,7 +46,7 @@ function Record({r,open,Art}){
  return <div className="sourceRun">
  <div className="runTop"><div><small>{r.rank} · {r.type}</small><h3>{r.player}</h3></div><strong>{r.score}</strong></div>
  <div className="runPad">
- <div className="eMarks"><span>{evidence(r)}</span><span>{r.region}</span>{r.v021&&<span>v0.2.1 核對</span>}{r.driftKnown&&<span>逐件漂移</span>}{r.pieces.length===6?<span>武器及五件防具</span>:<span>部分裝備</span>}</div>
+ <div className="eMarks"><span>{evidence(r)}</span><span>{r.region}</span>{r.v022&&<span>v0.2.2 核對</span>}{r.v021&&<span>v0.2.1 核對</span>}{r.driftKnown&&<span>逐件漂移</span>}{r.pieces.length===6?<span>武器及五件防具</span>:<span>部分裝備</span>}</div>
  <h4>這一場的裝備</h4><p>{r.gear}</p>
  <Chips ids={r.pieces} {...{open,Art}}/>
  {!!r.pieces.length&&<small className="ref13">點裝備查圖鑑，實戰等級與漂移以本場來源為準。</small>}
@@ -104,7 +104,7 @@ export function RunIndex({norm}){
  const [type,change]=useState(''),[mode,view]=useState(start[1]),[q,set]=useState('')
  const active=filters.find(f=>f[1]===mode)
  const find=s=>norm(s).includes(norm(q.trim()))
- const shown=rows.filter(r=>active[2](r)&&(!type||r.type===type)&&find([names[r.id],r.type,r.player,r.gear,r.drift,r.combo,r.window,r.proof,r.region,r.rank].join(' '))).sort((a,b)=>Number(!!b.v021)-Number(!!a.v021)||Number(complete(b))-Number(complete(a))||Number(b.seen)-Number(a.seen)||Number(hasGuide(b))-Number(hasGuide(a)))
+ const shown=rows.filter(r=>active[2](r)&&(!type||r.type===type)&&find([names[r.id],r.type,r.player,r.gear,r.drift,r.combo,r.window,r.proof,r.region,r.rank].join(' '))).sort((a,b)=>Number(!!b.v022)-Number(!!a.v022)||Number(complete(b))-Number(complete(a))||Number(b.seen)-Number(a.seen)||Number(hasGuide(b))-Number(hasGuide(a)))
  const list=roster.filter(m=>find(m.name)&&races[m.id]&&(!type||races[m.id][type]))
  return <>
  <a className="crumb" href="?monsters=1">魔物圖鑑</a>

@@ -68,6 +68,11 @@ test('CSV 保留中文、引號及換行，防止試算表執行公式',()=>{
 test('體驗組合按部位對照圖鑑，連到同支影片、同一武器與防具',()=>{
  for(const s of rentals.extra){
   const ids=s.items.map((name,i)=>{
+   if(!name){
+    assert.equal(s.key,'blast-hh')
+    assert.equal(i,3)
+    return null
+   }
    const item=db.items[name]
    assert.equal(item.slot,i)
    if(i===0)assert.equal(item.type,s.type)
@@ -75,6 +80,19 @@ test('體驗組合按部位對照圖鑑，連到同支影片、同一武器與�
   })
   const set=sets.find(row=>row.key===s.key)
   assert.ok(set.url.startsWith('https://'))
+  for(const i of s.related||[]){
+   assert.equal(rows[i].type,s.type)
+   assert.deepEqual(rows[i].pieces,[ids[0]])
+   assert.match(rows[i].rank,/體驗組合/)
+   assert.notEqual(rows[i].video,rows[s.run]?.video)
+  }
+  if(['blast-hh','ice-lance','guard-lance','ice-gl'].includes(s.key)){
+   assert.equal(s.run,undefined)
+   assert.equal(s.items.length,6)
+   assert.equal(s.clip,'https://www.youtube.com/watch?v=EXPEzsO-vsQ&t=118s')
+   assert.ok(set.missing.includes('逐件漂移'))
+   continue
+  }
   if(s.key==='sleep-gs'){
    assert.equal(s.run,undefined)
    assert.match(s.action,/失敗/)
@@ -101,4 +119,40 @@ test('v0.2.1 逐場保留原始證據，不把未定位的鍊成或簡稱當作�
  assert.match(records[302].proof,/作者.*更正/)
  for(const i of [296,297,298,299,311])assert.equal(records[i].pieces.length,1)
  assert.equal(records[132].video,'https://www.youtube.com/watch?v=zjd3N3Y-Y3s')
+})
+
+test('三週年狩獵笛缺腕甲不影響腰腳，冬日祭玩家配裝獨立於租借紀錄',()=>{
+ const horn=sets.find(s=>s.key==='blast-hh')
+ assert.deepEqual(horn.items.slice(3),[null,'朱毒腰甲','奇怪龍護腿'])
+ assert.deepEqual(horn.missing,['腕','逐件漂移','完整階級'])
+ const rush=records.filter(r=>r.winterStyle==='rush')
+ assert.deepEqual(rush.map(r=>r.stage),[5,4,5])
+ assert.ok(rush.every(r=>r.gearNames[0]==='雪鏟'&&r.gear.includes('精準突擊')))
+ assert.deepEqual(sets.find(s=>s.href==='?winter=rush').items,['雪鏟'])
+})
+
+test('v0.2.2 逐場核對時間碼、結算、重複上傳與漂移空欄',()=>{
+ const batch=records.filter(r=>r.v022)
+ assert.equal(batch.length,57)
+ assert.equal(new Set(batch.map(r=>r.video)).size,batch.length)
+ assert.ok(!records.some(r=>r.video?.includes('_dMgazUqZgs')))
+ for(const r of batch){
+  assert.ok(r.seen&&r.video&&r.source&&r.combo&&r.window)
+  for(const field of [r.combo,r.window,r.proof]){
+   assert.match(field,/\d\d:[0-5]\d/)
+   assert.doesNotMatch(field,/\d\d:[6-9]\d/)
+  }
+  assert.match(r.proof,/結算/)
+  if(r.driftKnown){
+   assert.doesNotMatch(r.drift,/待查|未列/)
+   assert.equal(r.driftSlots?.filter(Boolean).length,5)
+  }
+ }
+ for(const i of [191,194,220]){
+  const r=records[i]
+  assert.equal(r.driftSlots[3],'無（畫面明示）')
+  assert.equal(r.driftSlots[2].match(/蓄力大師/g).length,2)
+  assert.ok(complete(r))
+ }
+ for(const i of [8,131,319])assert.deepEqual(records[i].missing,['逐件漂移'])
 })
