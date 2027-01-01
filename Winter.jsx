@@ -3,6 +3,7 @@ import {ChevronRight} from 'lucide-react'
 import db from './gear.json'
 import WeaponTactics,{winterKeys} from './WeaponTactics.jsx'
 
+import RelatedRuns from './RelatedRuns.jsx'
 import rentalData from './rental-data.json'
 const {poster,weapons}=rentalData
 const festival=db.events[1]
@@ -24,6 +25,7 @@ export default function Winter({open,Piece,Ext,Art,Element,selected,choose}){
   {armor?<><div className="split"><b>體驗防具 · 圖示比對</b><Ext to={poster}>玩家選單截圖</Ext></div>
     <small className="distinction">{index===1?'兩種風格的五件防具圖示相同。':''}單件技能取自圖鑑，體驗階級與漂移未顯示。</small>
     {rows(armor)}</>:<div className="warn">尚未找到「{w.styles[style]}」的完整體驗選單。五件防具、階級和漂移均待核對。</div>}
+  <RelatedRuns winterStyle={winterKeys[index*2+style]}/>
   {example&&<details key={index+'-'+style} className="winterExample">
   <summary>{index===2?'另看上屆官網範例 · 未指定風格':'另看本屆官網範例 · 未指定風格'}</summary>
   <section className="notes">

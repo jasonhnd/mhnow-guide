@@ -13,6 +13,7 @@ import Library,{Compare,byId} from './Library.jsx'
 import {Facts,Skills,Family} from './GearExtras.jsx'
 import FieldBook,{GearRefs} from './FieldBook.jsx'
 import {PawPrint,LibraryBig} from 'lucide-react'
+import RelatedRuns from './RelatedRuns.jsx'
 import rentalData from './rental-data.json'
 import footage from './footage.json'
 import {runLink} from './coverage.mjs'
@@ -194,13 +195,14 @@ function Archive({open,show}){
    <h2>{rental.title}</h2><p>體驗組合　·　風格 {rental.style||'待查'}</p>
    {rental.stats&&<Stats pairs={rental.stats}/>}
    <p>{rental.note}</p>
-   <div className="rows">{rental.items.map(n=><Piece key={n} i={items[n]} open={open}/>)}</div>
-   <p className="sub">{rental.items.length<6?'頭、身、腕、腰、腳均待查。':'六件依畫面圖示比對。'}圖鑑以生產名顯示，階級與逐件漂移待查。</p>
+   <div className="rows">{rental.items.map((n,i)=>n?<Piece key={n} i={items[n]} open={open}/>:<p key={i}>{slots[i]}待查</p>)}</div>
+   <p className="sub">{rental.items.length<6?'頭、身、腕、腰、腳均待查。':rental.items.every(Boolean)?'六件依畫面圖示比對。':'僅列出可辨識的部位。'}圖鑑以生產名顯示，階級與逐件漂移待查。</p>
    {rental.skills&&<><h2>畫面可讀的技能</h2><p>{rental.skills.join('、')}</p></>}
-   <h2>這一場怎麼打</h2><p>{rental.action}</p>
+   {rental.action&&<><h2>這一場怎麼打</h2><p>{rental.action}</p></>}
    <div className="links">{run&&<a href={runLink(run.id,run.type,rental.run)}>查看這場實戰</a>}
     <Ext to={rental.clip}>畫面依據</Ext><Ext to={events[rental.event][3]}>活動公告</Ext>
-   </div></section></div>
+   </div></section>
+   {rental.related&&<RelatedRuns indices={rental.related}/>}</div>
  }
  return <div className="archive"><section><h2>三週年與第 12 季 · 體驗組合</h2>
   {rentalData.extra.map(r=><div key={r.key} className="links"><a href={'?archive=1&rental='+r.key}>{r.title}　{r.style||'風格待查'} <ChevronRight size={16}/></a></div>)}

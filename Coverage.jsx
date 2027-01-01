@@ -50,10 +50,10 @@ function SetCard({s,open}){
  </article>
 }
 function RunCard({s,open}){
- return <article className="auditCard"><small>{s.rank} · {s.type}　{s.v021?'v0.2.1 核對':s.v02?'v0.2.0 核對':''}</small>
+ return <article className="auditCard"><small>{s.rank} · {s.type}　{s.v022?'v0.2.2 核對':s.v021?'v0.2.1 核對':s.v02?'v0.2.0 核對':''}</small>
  <h3>{s.name} · {s.score}</h3><p>{s.player}　{stages[s.stage]}</p>
  <Pieces open={open} ids={s.pieces} items={s.gearNames} drifts={s.driftSlots}/>
- {s.v021&&<p>{s.gear}</p>}
+ {(s.v021||s.v022)&&<p>{s.gear}</p>}
  {s.drift&&!s.driftSlots&&<p>漂移　{s.drift}</p>}
  <Status missing={s.missing}/><p>{s.proof}</p><Actions s={s}/></article>
 }
@@ -109,7 +109,7 @@ export default function Coverage({norm,open}){
    history.replaceState(null,'','?'+next)
    set(next)
  }
- const matches=pool.filter(s=>(!type||s.type===type)&&(!status||(s.kind||stages[s.stage])===status)&&(!gap||(gap==='any'?s.missing.length:s.missing.includes(gap)))&&(!read('updated')||(read('updated')==='0.2.1'?s.v021:s.v02))&&
+ const matches=pool.filter(s=>(!type||s.type===type)&&(!status||(s.kind||stages[s.stage])===status)&&(!gap||(gap==='any'?s.missing.length:s.missing.includes(gap)))&&(!read('updated')||(read('updated')==='0.2.2'?s.v022:read('updated')==='0.2.1'?s.v021:s.v02))&&
   (!q||norm([s.title,s.name,s.type,s.style,s.rank,s.player,s.weapon,s.gear,s.gearNames?.join(' '),s.items?.join(' '),s.drifts?.join(' '),s.note,s.skills?.join(' '),s.drift,s.proof,s.combo,s.window].join(' ')).includes(norm(q))))
  const last=Math.max(1,Math.ceil(matches.length/perPage)),page=Math.min(last,Math.max(1,parseInt(read('page'))||1))
  const pageTo=n=>{change({page:n});document.getElementById('auditFilters').scrollIntoView({block:'start'})}
@@ -140,7 +140,7 @@ export default function Coverage({norm,open}){
  <section id="auditFilters">
  <label><Search size={18}/><input type="search" aria-label="搜尋查證簿" placeholder={mode==='pairs'?'搜尋魔物或武器':mode==='times'?'搜尋魔物、武器、玩家':mode==='runs'?'搜尋魔物、玩家、技能':'搜尋活動、風格、裝備'} value={q} onChange={e=>change({q:e.target.value})}/></label>
  <div className="auditSelect">{[[type,'type','全武器',db.types],[status,'state',mode==='sets'?'全來源':'全進度',options],[gap,'gap','全欄位',fields]].map(([val,k,title,items])=><select aria-label={title} key={k} value={val} onChange={e=>change({[k]:e.target.value})}><option value="">{title}</option>{k==='gap'&&<option value="any">有缺項</option>}{items.map(x=><option key={x} value={x}>{k==='gap'?'缺'+x:x}</option>)}</select>)}</div>
- {mode==='runs'&&<div>{[['0.2.1','0.2.1'],['1','0.2.0']].map(([key,v])=><button key={key} className="auditNew" aria-pressed={read('updated')===key} onClick={()=>change({updated:read('updated')===key?'':key})}>v{v} 核對</button>)}</div>}
+ {mode==='runs'&&<div>{[['0.2.2','0.2.2'],['0.2.1','0.2.1'],['1','0.2.0']].map(([key,v])=><button key={key} className="auditNew" aria-pressed={read('updated')===key} onClick={()=>change({updated:read('updated')===key?'':key})}>v{v} 核對</button>)}</div>}
  <div className="auditTools"><strong aria-live="polite">符合 {matches.length} {mode==='sets'?'套':mode==='pairs'?'組':'筆'}</strong><button onClick={()=>change({coverage:mode,type:''})}>重設</button><button disabled={!matches.length} onClick={()=>download(mode,matches)}><Download size={16}/>匯出篩選結果</button></div>
  </section>
  <div className="auditGrid">{matches.slice((page-1)*perPage,page*perPage).map(s=><Card open={open} s={s} key={mode==='times'?s.source:s.href}/>)}</div>
