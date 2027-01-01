@@ -13,9 +13,10 @@ import Library,{Compare,byId} from './Library.jsx'
 import {Facts,Skills,Family} from './GearExtras.jsx'
 import FieldBook,{GearRefs} from './FieldBook.jsx'
 import {PawPrint,LibraryBig} from 'lucide-react'
+import Coverage,{CoverageLink} from './Coverage.jsx'
 import simplified from './searchMap.json'
 const {sets,events,items,recipes}=db,all=Object.values(items),slots=['武器','頭部','身體','腕部','腰部','腳部']
-const tabs=['官網範例','裝備圖鑑','活動紀錄','操蟲棍體驗紀錄','冬日祭','狩獵指南','首頁','魔物圖鑑','武器攻略']
+const tabs=['官網範例','裝備圖鑑','活動紀錄','操蟲棍體驗紀錄','冬日祭','狩獵指南','首頁','魔物圖鑑','武器攻略','配裝與實戰查證簿']
 const menus=[[6,'首頁','./',LibraryBig],[7,'魔物','?monsters=1',PawPrint],[8,'武器','?weapon=all',Swords],[1,'裝備','?library=1',Shield],[0,'配裝','?kit=1',Layers3],[5,'指南','?guide=hunt',Compass]]
 const setsMenu=[[0,'官網範例','?kit=1'],[3,'操蟲棍紀錄','?ig=water'],[4,'冬日祭','?winter=drill'],[2,'活動紀錄','?archive=1']]
 const link='https://mhn.quest/'
@@ -198,7 +199,7 @@ const firstRecord=Number(entry.get('record'))-1
 const firstKit=Number(entry.get('kit'))-1
 const winterEntry=Math.max(0,winterKeys.indexOf(entry.get('winter')))
 function App(){
- const [no,select]=useState(()=>{if(sets[firstKit])return firstKit;try{const n=Number(localStorage.getItem("mh-set-v1")??1);return sets[n]?n:1}catch{return 1}}),[tab,setTab]=useState(()=>entry.has('monster')||entry.has('monsters')||entry.has('material')?7:entry.has('weapon')?8:entry.has('library')?1:entry.has('guide')?5:entry.has('winter')?4:sets[firstKit]?0:db.records[firstRecord]||entry.has('archive')?2:entry.has('ig')?3:entry.has('item')?1:6),[selected,choose]=useState(()=>[Math.floor(winterEntry/2),winterEntry%2]),[rentalKey,reset]=useState(0),[modal,set]=useState(()=>Object.hasOwn(byId,entry.get('item'))?byId[entry.get('item')]:null)
+ const [no,select]=useState(()=>{if(sets[firstKit])return firstKit;try{const n=Number(localStorage.getItem("mh-set-v1")??1);return sets[n]?n:1}catch{return 1}}),[tab,setTab]=useState(()=>entry.has('coverage')?9:entry.has('monster')||entry.has('monsters')||entry.has('material')?7:entry.has('weapon')?8:entry.has('library')?1:entry.has('guide')?5:entry.has('winter')?4:sets[firstKit]?0:db.records[firstRecord]||entry.has('archive')?2:entry.has('ig')?3:entry.has('item')?1:6),[selected,choose]=useState(()=>[Math.floor(winterEntry/2),winterEntry%2]),[rentalKey,reset]=useState(0),[modal,set]=useState(()=>Object.hasOwn(byId,entry.get('item'))?byId[entry.get('item')]:null)
  const [favs,stars]=useState(()=>{try{return JSON.parse(localStorage.getItem(favKey)||'[]').filter(id=>byId[id])}catch{return []}})
  function favorite(id){const v=favs.includes(id)?favs.filter(i=>i!==id):[...favs,id];stars(v);try{localStorage.setItem(favKey,JSON.stringify(v))}catch{}}
  const [prefs,update]=useState(()=>{try{return JSON.parse(localStorage.getItem(cacheKey))||{}}catch{return {}}})
@@ -229,10 +230,11 @@ function App(){
  useEffect(()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search);const f=()=>{const id=new URLSearchParams(location.search).get('item');set(Object.hasOwn(byId,id)?byId[id]:null)};window.addEventListener('popstate',f);return()=>window.removeEventListener('popstate',f)},[])
  const onSets=setsMenu.some(([idx])=>idx===tab)
  return <><header><div><a className="brand11" href="./"><span className="crest"><Swords size={23}/></span><h1>獵人攻略手冊</h1></a><small>魔物獵人 Now</small><button aria-label="資料說明" onClick={()=>open('help')}><Info size={21}/></button></div></header>
- <nav aria-label="手冊目錄" className="fieldNav">{menus.map(([id,label,to,I])=><a key={id} aria-current={id===(onSets?0:tab)?'page':undefined} href={to}><I size={19}/>{label}</a>)}</nav>
+ <nav aria-label="手冊目錄" className="fieldNav">{menus.map(([id,label,to,I])=><a key={id} aria-current={id===((onSets||tab===9)?0:tab)?'page':undefined} href={to}><I size={19}/>{label}</a>)}</nav>
  {onSets&&<div className="subMenu">{setsMenu.map(([id,label,to])=><a key={id} aria-current={id===tab?'page':undefined} href={to}>{label}</a>)}</div>}
+ {onSets&&<div className="auditKit"><CoverageLink/></div>}
  <main className={tab>=6?'fieldPage':tab===0?'layout':tab===1?'libMain':''}>
- {tab>=6?<FieldBook {...{tab,open,norm,Art}}/>:tab===5?<Guide {...{open,Ext,Art,Stats}}/>:tab===4?<Winter {...{open,Piece,Ext,Art,Element,selected,choose}}/>:tab===3?<Rental initial={rentalKey?0:({ice:1,fire:2})[new URLSearchParams(location.search).get('ig')]} key={rentalKey} {...{open,Art,Stats}}/>:tab===0?<><aside><SetList no={no} change={show}/></aside><Kit no={no} open={open} pick={()=>open('pick')}/></>:tab===1?<Library {...{open,Art,Element,norm,favs,favorite}}/>:<Archive open={open} show={show}/>}
+ {tab===9?<Coverage norm={norm} open={open}/>:tab>=6?<FieldBook {...{tab,open,norm,Art}}/>:tab===5?<Guide {...{open,Ext,Art,Stats}}/>:tab===4?<Winter {...{open,Piece,Ext,Art,Element,selected,choose}}/>:tab===3?<Rental initial={rentalKey?0:({ice:1,fire:2})[new URLSearchParams(location.search).get('ig')]} key={rentalKey} {...{open,Art,Stats}}/>:tab===0?<><aside><SetList no={no} change={show}/></aside><Kit no={no} open={open} pick={()=>open('pick')}/></>:tab===1?<Library {...{open,Art,Element,norm,favs,favorite}}/>:<Archive open={open} show={show}/>}
  </main>
  {modal&&<Sheet key={modal.id||0} close={close} title={modal.pair?'裝備比較':modal==='pick'?'選擇配裝':modal==='help'?'資料說明':'裝備詳情'}>{modal==='pick'?<SetList no={no} change={show}/>:modal==='help'?<div className="detail"><h2>獵人攻略手冊 · v{handbookVersion}{handbookVersion.startsWith('0.') && ' 開發預覽版'}</h2><p>資料基準日 2027.01.01　<a href="https://github.com/jasonhnd/mhnow-guide/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">版本紀錄</a></p><p>魔物圖鑑收錄官網 73 隻大型魔物與社群記錄的 9 隻小型魔物。亞種與稀有種分開列出。次元突變、次元臨界等特殊狀態不重複計數。弱點屬性與可破壞部位是兩種不同資訊。星級表示素材的最低取得條件，並非掉率。</p><p>「武器」提供 14 類基本操作和實戰建議。「配裝」保留活動當時的組合。點裝備查看強化用量，綠色素材名稱可反查魔物。</p><p>14 類武器共 828 條強化路線，防具 400 件。官網圖鑑 1,150 件，另收 78 件活動裝備。系列加部位或武器類型是索引名稱。收藏與階級僅儲存在這台裝置。</p><p>14 套官網範例，保留公告原名和部件。操蟲棍另有 3 份體驗紀錄及 3 份玩家轉錄的推薦組合。活動紀錄另收 9 份其他武器的玩家轉錄。冬日祭另列六種風格，三組可從選單圖示辨識防具。配裝解析依官方機制推演，官網範例、玩家轉錄和租借紀錄分開標示。未確認的技能與漂移鑲嵌不填入。活動範圍與推薦示例分開收錄。</p><p>點裝備可查看目標屬性、技能和強化素材。預設從未生產算到滿級，僅用於試算，不代表體驗階級。「記住階級」只存於本瀏覽器。</p><p>{all.filter(i=>!i.limited).length} 件一般裝備的面板與圖片來自官方圖鑑。活動裝備另採官方公告與 GameWith 收錄的單件圖片。素材圖來自官方圖鑑、社群素材庫和玩家實機截圖。無法核對的項目只標示缺圖。圖鑑防具行的技能名涵蓋後續解鎖項。</p><p>篩選「活動減免紀錄」可查看 7 件裝備。嘉年華 2026 的單件圖採自日本玩家「怠惰な人」的遊戲畫面，部分為低解析度預覽。活動券圖片來自日本與台灣玩家的遊戲畫面。</p><p>用量為社群資料，{all.filter(i=>i.compare).length} 件一般裝備經兩份素材表逐階核對。其餘一般裝備僅有一份素材用量資料。活動裝備依社群強化資料與公告註記，活動防具的同階防禦參考值已另作標示。</p><div className="links"><Ext to="https://monsterhunternow.com/zh/weapons">武器</Ext><Ext to="https://monsterhunternow.com/zh/armor">防具</Ext><Ext to={link}>社群素材庫</Ext><Ext to="https://guide.ludens.com.tw/mhnow/upgrade/">分階素材表</Ext></div></div>:modal.pair?<Compare pair={modal.pair} {...{inspect,Art}}/>:<Detail i={modal} save={save} pref={prefs[modal.id]||prefs[modal.name]} {...{show,inspect,favs,favorite}}/>}</Sheet>}</>
 }

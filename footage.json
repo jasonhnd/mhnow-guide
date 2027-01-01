@@ -618,7 +618,10 @@
   "series": "金火龍",
   "pieces": [
    "gold_rathian_gunlance"
-  ]
+  ],
+  "drift": "作者在原片標題明記本場未用漂移鍊成。防具名稱仍待查。",
+  "driftKnown": true,
+  "v02": true
  },
  {
   "id": "daimyohermitaur",
@@ -929,7 +932,10 @@
   "series": "斬龍",
   "pieces": [
    "glavenus_chargeblade"
-  ]
+  ],
+  "drift": "作者在原片標題明記本場未用漂移鍊成。防具名稱仍待查。",
+  "driftKnown": true,
+  "v02": true
  },
  {
   "id": "velkhana",
@@ -1309,16 +1315,39 @@
   "rank": "小試身手 10★",
   "score": "46 秒",
   "gear": "金火龍太刀。原文按部位記為「水妖／爆／霞／霞／金火」，漂移依序記為「奇襲／鬥氣／弱特／攻擊／攻擊」。",
-  "combo": "選能先打四刀再居合反擊的開局，爭取一輪就讓練氣槽進入強化狀態。",
-  "window": "等中毒生效後連放兩次特殊技能，爭取擊落水妖鳥。毒的觸發時間會變動，別預設固定秒數。",
+  "combo": "選能先打四刀再居合反擊的開局，爭取一輪就讓練氣槽進入強化狀態。 00:05 貼近頭側，00:12 鎖頭迎著展翼正面出刀。",
+  "window": "等中毒生效後連放兩次特殊技能，爭取擊落水妖鳥。毒的觸發時間會變動，別預設固定秒數。 00:19 開 SP，00:26 水柱附近有連續命中，00:35 頭部破壞。00:44 保持貼頭，接最後一次落斬。",
   "source": "https://forum.gamer.com.tw/Co.php?bsn=77414&sn=43358",
   "video": "https://www.youtube.com/watch?v=1VKs6v1Sf_I",
-  "proof": "原帖列出裝備簡稱、起手和中毒後的打法。對應影片標題確認金火龍太刀、十星水妖鳥與 46 秒。",
+  "proof": "原帖列出裝備簡稱、起手和中毒後的打法。對應影片標題確認金火龍太刀、十星水妖鳥與 46 秒。 依同一篇巴哈原帖的五組部位與括號技能逐項對照繁中圖鑑，保留上方原文簡稱。 本次抽查同場畫面。00:57 結算與原帖相符。",
   "region": "繁中",
   "series": "金火龍",
   "pieces": [
-   "gold_rathian_longsword"
-  ]
+   "gold_rathian_longsword",
+   "coral_pukeipukei_head",
+   "bazelgeuse_chest",
+   "chameleos_arms",
+   "chameleos_waist",
+   "gold_rathian_legs"
+  ],
+  "armor": [
+   "水妖鳥",
+   "爆鱗龍",
+   "霞龍",
+   "霞龍",
+   "金火龍"
+  ],
+  "driftSlots": [
+   "奇襲",
+   "鬥氣活性",
+   "弱點特效",
+   "攻擊",
+   "攻擊"
+  ],
+  "drift": "頭部奇襲、身部鬥氣活性、腕部弱點特效、腰部攻擊、腳部攻擊。",
+  "driftKnown": true,
+  "v02": true,
+  "seen": true
  },
  {
   "id": "pinkrathian",
@@ -1327,16 +1356,39 @@
   "rank": "小試身手 10★",
   "score": "49 秒",
   "gear": "恐暴龍充能斧。原帖簡記「傘／爆／金獅／熊／爆」，漂移為「防性／鬥氣／鬥氣／看破／鬥氣」。",
-  "combo": "剩約三分之一血時留在斧模式，以屬性解放斬第一、二段繼續削血，先不接高輸出。",
-  "window": "留意櫻火龍向後退開噴火的動作，等牠露出空檔才用高輸出屬性解放斬。連續退射時不要硬追。",
+  "combo": "剩約三分之一血時留在斧模式，以屬性解放斬第一、二段繼續削血，先不接高輸出。 00:04 從頭前劍擊起手，00:10 舉斧，00:17 從正面攻擊。",
+  "window": "留意櫻火龍向後退開噴火的動作，等牠露出空檔才用高輸出屬性解放斬。連續退射時不要硬追。 00:26 回到頭側，00:34 頭前爆出多段傷害。00:40 留在腹下橫斬，約 00:50 追到低頭位置補擊。",
   "source": "https://forum.gamer.com.tw/Co.php?bsn=77414&sn=43358",
   "video": "https://www.youtube.com/watch?v=YFlIvne3EIU",
-  "proof": "原帖與影片標題同為十星櫻火龍 49 秒。只記招式選擇，未採納作者對退射頻率的猜測。",
+  "proof": "原帖與影片標題同為十星櫻火龍 49 秒。只記招式選擇，未採納作者對退射頻率的猜測。 依同一篇巴哈原帖的五組部位與括號技能逐項對照繁中圖鑑，保留上方原文簡稱。 本次抽查同場畫面。00:57 出現狩獵報告，時間依原帖及片名。",
   "region": "繁中",
   "series": "恐暴龍",
   "pieces": [
-   "deviljho_chargeblade"
-  ]
+   "deviljho_chargeblade",
+   "aknosom_head",
+   "bazelgeuse_chest",
+   "rajang_arms",
+   "arzuros_waist",
+   "bazelgeuse_legs"
+  ],
+  "armor": [
+   "傘鳥",
+   "爆鱗龍",
+   "金獅子",
+   "青熊獸",
+   "爆鱗龍"
+  ],
+  "driftSlots": [
+   "防禦性能",
+   "鬥氣活性",
+   "鬥氣活性",
+   "看破",
+   "鬥氣活性"
+  ],
+  "drift": "頭部防禦性能、身部鬥氣活性、腕部鬥氣活性、腰部看破、腳部鬥氣活性。",
+  "driftKnown": true,
+  "v02": true,
+  "seen": true
  },
  {
   "id": "tigrex",
@@ -1345,16 +1397,39 @@
   "rank": "小試身手 10★",
   "score": "49 秒",
   "gear": "恐暴龍充能斧，陀螺儀操作。原帖簡記「傘／爆／金獅／熊／爆」，漂移為「防性／鬥氣／鬥氣／看破／鬥氣」。",
-  "combo": "把傷害高的招式集中在轟龍的右前腳，避免在左右腿之間分散傷害。",
-  "window": "咆哮前向牠的右前腳突進，調整站位，爭取在收尾時破腳。",
+  "combo": "把傷害高的招式集中在轟龍的右前腳，避免在左右腿之間分散傷害。 00:04 由頭側起手，00:10 舉斧對準前身，00:18 趁牠貼地守在前腳旁。",
+  "window": "咆哮前向牠的右前腳突進，調整站位，爭取在收尾時破腳。 00:27 跟著轉身調位，00:33 再沿前腳攻擊。00:40 轉入特寫，約 00:50 多段爆炸收尾。",
   "source": "https://forum.gamer.com.tw/Co.php?bsn=77414&sn=43358",
   "video": "https://www.youtube.com/watch?v=9AEitKGqy6E",
-  "proof": "原帖註明右前腳與咆哮前的站位。影片標題確認十星轟龍、陀螺儀恐暴龍充能斧與 49 秒。",
+  "proof": "原帖註明右前腳與咆哮前的站位。影片標題確認十星轟龍、陀螺儀恐暴龍充能斧與 49 秒。 依同一篇巴哈原帖的五組部位與括號技能逐項對照繁中圖鑑，保留上方原文簡稱。 本次抽查同場畫面。片長約 54 秒，未見完整結算頁，用時依原帖與片名。",
   "region": "繁中",
   "series": "恐暴龍",
   "pieces": [
-   "deviljho_chargeblade"
-  ]
+   "deviljho_chargeblade",
+   "aknosom_head",
+   "bazelgeuse_chest",
+   "rajang_arms",
+   "arzuros_waist",
+   "bazelgeuse_legs"
+  ],
+  "armor": [
+   "傘鳥",
+   "爆鱗龍",
+   "金獅子",
+   "青熊獸",
+   "爆鱗龍"
+  ],
+  "driftSlots": [
+   "防禦性能",
+   "鬥氣活性",
+   "鬥氣活性",
+   "看破",
+   "鬥氣活性"
+  ],
+  "drift": "頭部防禦性能、身部鬥氣活性、腕部鬥氣活性、腰部看破、腳部鬥氣活性。",
+  "driftKnown": true,
+  "v02": true,
+  "seen": true
  },
  {
   "id": "goldrathian",
@@ -8375,13 +8450,13 @@
   "rank": "★10",
   "score": "22 秒",
   "gear": "斬龍太刀 G10-5。威合 Lv20，屬性值 +300。頭、身、腕、腰、腳依序為斬龍、斬龍、爆鱗龍、轟龍、獄狼龍。防具階級依序為G9-5、G10-5、G10-5、G10-5、G10-5。",
-  "combo": "",
-  "window": "",
+  "combo": "00:04 從正面接近，00:07 躍至頭側斬擊，00:10 回到正面收刀。00:13 在下顎旁接續攻擊。",
+  "window": "00:16 頭部破壞後，趁大凶豺龍抬身再收刀。00:19–00:22 跟著頭部回落等出刀，00:25 最後一擊顯示腹部破壞。",
   "source": "https://www.youtube.com/watch?v=p-CS944P3yA",
   "video": "https://www.youtube.com/watch?v=p-CS944P3yA",
-  "proof": "用時依玩家計時投稿。配裝依原片標題與說明。",
+  "proof": "用時依玩家計時投稿。配裝依原片標題與說明。 本次抽核原片，00:33 結算為 00:22。",
   "region": "英文",
-  "seen": false,
+  "seen": true,
   "series": "斬龍",
   "armor": [
    "斬龍",
@@ -8407,7 +8482,8 @@
    "stygian_zinogre_legs"
   ],
   "driftKnown": true,
-  "new14": true
+  "new14": true,
+  "v02": true
  },
  {
   "id": "great-girros",
@@ -8703,13 +8779,13 @@
   "rank": "★10",
   "score": "13 秒",
   "gear": "斬龍太刀 G10-5。威合 Lv20，屬性值 +300。頭、身、腕、腰、腳依序為剛纏獸、獄狼龍、冰呪龍、轟龍、獄狼龍。防具階級依序為G9-5、G10-5、G10-5、G10-5、G10-5。",
-  "combo": "",
-  "window": "",
+  "combo": "00:04 開場鎖頭，00:06 貼著頸側起跳，00:08 落地後頭前出現縱向斬擊。00:10 再次收刀蓄力。",
+  "window": "00:12 奇怪龍伸頸貼地，玩家留在頭前。00:14 屹立不倒亮起，連續斬擊落在收回的頭部，00:16 最後一擊清空血條。",
   "source": "https://www.youtube.com/watch?v=bPJ9oqZbgqg",
   "video": "https://www.youtube.com/watch?v=bPJ9oqZbgqg",
-  "proof": "用時依玩家計時投稿。配裝依原片標題與說明。作者的目標是 12 秒，實際計時為 13 秒。",
+  "proof": "用時依玩家計時投稿。配裝依原片標題與說明。作者的目標是 12 秒，實際計時為 13 秒。 本次抽核原片，00:24 結算為 00:13。",
   "region": "英文",
-  "seen": false,
+  "seen": true,
   "series": "斬龍",
   "armor": [
    "剛纏獸",
@@ -8735,7 +8811,8 @@
    "stygian_zinogre_legs"
   ],
   "driftKnown": true,
-  "new14": true
+  "new14": true,
+  "v02": true
  },
  {
   "id": "magnamalo",
@@ -9077,5 +9154,1604 @@
   ],
   "driftKnown": true,
   "new14": true
+ },
+ {
+  "id": "barroth",
+  "type": "充能斧",
+  "player": "Ryozo",
+  "rank": "★10",
+  "score": "29 秒",
+  "gear": "銀火龍充能斧 G10-5。頭、身、腕、腰、腳依序為銀火龍、爆鱗龍、滅盡龍、青熊獸、爆鱗龍。防具階級依序為G8-2、G10-4、G10-4、G7-4、G8-5。",
+  "combo": "00:04 起在土砂龍頭下貼身出刀，00:09 轉換形態後續擊，00:14 在下顎旁命中，接著消耗 SP。",
+  "window": "00:16–00:19 土砂龍抬頭後，斧擊沿地面打出多段爆炸。00:24 與牠拉開，00:27 舉斧等牠迎面靠近，00:29 重擊收尾。",
+  "source": "https://www.youtube.com/watch?v=E9X6761naKU",
+  "video": "https://www.youtube.com/watch?v=E9X6761naKU",
+  "proof": "計時榜 2025/04/17 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。 00:37 結算 00:29，00:48 武器詳情及 00:52 腰部資訊可交叉核對。",
+  "region": "日文",
+  "seen": true,
+  "series": "銀火龍",
+  "pieces": [
+   "silver_rathalos_chargeblade",
+   "silver_rathalos_head",
+   "bazelgeuse_chest",
+   "nergigante_arms",
+   "arzuros_waist",
+   "bazelgeuse_legs"
+  ],
+  "armor": [
+   "銀火龍",
+   "爆鱗龍",
+   "滅盡龍",
+   "青熊獸",
+   "爆鱗龍"
+  ],
+  "driftSlots": [
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒"
+  ],
+  "drift": "頭部屹立不倒、身部屹立不倒、腕部屹立不倒、腰部屹立不倒、腳部屹立不倒。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "tobi-kadachi",
+  "type": "充能斧",
+  "player": "Ryozo",
+  "rank": "★10",
+  "score": "31 秒",
+  "gear": "轟龍充能斧 G10-5。頭、身、腕、腰、腳依序為轟龍、爆鱗龍、滅盡龍、轟龍、爆鱗龍。防具階級依序為G10-4、G8-2、G9-5、G10-4、G8-2。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=3Feymjexg7w",
+  "video": "https://www.youtube.com/watch?v=3Feymjexg7w",
+  "proof": "計時榜 2025/03/12 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "日文",
+  "seen": false,
+  "series": "轟龍",
+  "pieces": [
+   "tigrex_chargeblade",
+   "tigrex_head",
+   "bazelgeuse_chest",
+   "nergigante_arms",
+   "tigrex_waist",
+   "bazelgeuse_legs"
+  ],
+  "armor": [
+   "轟龍",
+   "爆鱗龍",
+   "滅盡龍",
+   "轟龍",
+   "爆鱗龍"
+  ],
+  "driftSlots": [
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "奇襲"
+  ],
+  "drift": "頭部屹立不倒、身部屹立不倒、腕部屹立不倒、腰部屹立不倒、腳部奇襲。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "vipertobikadachi",
+  "type": "大劍",
+  "player": "CodeB7",
+  "rank": "★10",
+  "score": "45 秒",
+  "gear": "奇怪龍大劍 G10-5。流斬。頭、身、腕、腰、腳依序為麒麟、爆鱗龍、霞龍、電龍、電龍。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=qU3boLS2m2Y",
+  "video": "https://www.youtube.com/watch?v=qU3boLS2m2Y",
+  "proof": "計時榜 2026/03/21 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "韓文／英文",
+  "seen": false,
+  "series": "奇怪龍",
+  "pieces": [
+   "khezu_greatsword",
+   "kirin_head",
+   "bazelgeuse_chest",
+   "chameleos_arms",
+   "astalos_waist",
+   "astalos_legs"
+  ],
+  "armor": [
+   "麒麟",
+   "爆鱗龍",
+   "霞龍",
+   "電龍",
+   "電龍"
+  ],
+  "driftSlots": [
+   "雷屬性攻擊強化",
+   "弱點特效",
+   "破壞王【SP技能】",
+   "雷屬性攻擊強化",
+   "雷屬性攻擊強化"
+  ],
+  "drift": "頭部雷屬性攻擊強化、身部弱點特效、腕部破壞王【SP技能】、腰部雷屬性攻擊強化、腳部雷屬性攻擊強化。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "anjanath",
+  "type": "充能斧",
+  "player": "Ryozo",
+  "rank": "★10",
+  "score": "37 秒",
+  "gear": "轟龍充能斧 G10-5。頭、身、腕、腰、腳依序為轟龍、爆鱗龍、滅盡龍、轟龍、爆鱗龍。防具階級依序為G10-4、G8-2、G9-5、G10-4、G8-2。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=6nM8T6p3kLk",
+  "video": "https://www.youtube.com/watch?v=6nM8T6p3kLk",
+  "proof": "計時榜 2025/03/02 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "日文",
+  "seen": false,
+  "series": "轟龍",
+  "pieces": [
+   "tigrex_chargeblade",
+   "tigrex_head",
+   "bazelgeuse_chest",
+   "nergigante_arms",
+   "tigrex_waist",
+   "bazelgeuse_legs"
+  ],
+  "armor": [
+   "轟龍",
+   "爆鱗龍",
+   "滅盡龍",
+   "轟龍",
+   "爆鱗龍"
+  ],
+  "driftSlots": [
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "連擊"
+  ],
+  "drift": "頭部屹立不倒、身部屹立不倒、腕部屹立不倒、腰部屹立不倒、腳部連擊。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "anjanath",
+  "type": "太刀",
+  "player": "Audy",
+  "rank": "★10",
+  "score": "39 秒",
+  "gear": "黑轟龍太刀 G10-5。頭、身、腕、腰、腳依序為痺毒龍、千刃龍、雌火龍、痺毒龍、爆鱗龍。防具階級依序為G10-5、G9-5、G10-5、G9-5、G10-5。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=GrIn6tMTl6M",
+  "video": "https://www.youtube.com/watch?v=GrIn6tMTl6M",
+  "proof": "計時榜 2026/06/19 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "英文",
+  "seen": false,
+  "series": "黑轟龍",
+  "pieces": [
+   "brute_tigrex_longsword",
+   "viper_tobikadachi_head",
+   "seregios_chest",
+   "rathian_arms",
+   "viper_tobikadachi_waist",
+   "bazelgeuse_legs"
+  ],
+  "armor": [
+   "痺毒龍",
+   "千刃龍",
+   "雌火龍",
+   "痺毒龍",
+   "爆鱗龍"
+  ],
+  "driftSlots": [
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙"
+  ],
+  "drift": "頭部以牙還牙、身部以牙還牙、腕部以牙還牙、腰部以牙還牙、腳部以牙還牙。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "legiana",
+  "type": "充能斧",
+  "player": "Ryozo",
+  "rank": "★10",
+  "score": "29 秒",
+  "gear": "斬龍充能斧 G10-5。頭、身、腕、腰、腳依序為轟龍、爆鱗龍、滅盡龍、轟龍、爆鱗龍。防具階級依序為G10-5、G10-4、G10-4、G10-5、G10-1。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=E_aaXD_ADAI",
+  "video": "https://www.youtube.com/watch?v=E_aaXD_ADAI",
+  "proof": "計時榜 2025/05/07 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "日文",
+  "seen": false,
+  "series": "斬龍",
+  "pieces": [
+   "glavenus_chargeblade",
+   "tigrex_head",
+   "bazelgeuse_chest",
+   "nergigante_arms",
+   "tigrex_waist",
+   "bazelgeuse_legs"
+  ],
+  "armor": [
+   "轟龍",
+   "爆鱗龍",
+   "滅盡龍",
+   "轟龍",
+   "爆鱗龍"
+  ],
+  "driftSlots": [
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒"
+  ],
+  "drift": "頭部屹立不倒、身部屹立不倒、腕部屹立不倒、腰部屹立不倒、腳部屹立不倒。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "barioth",
+  "type": "充能斧",
+  "player": "Ryozo",
+  "rank": "★10",
+  "score": "29 秒",
+  "gear": "斬龍充能斧 G10-5。頭、身、腕、腰、腳依序為轟龍、爆鱗龍、滅盡龍、轟龍、爆鱗龍。防具階級依序為G10-5、G10-4、G10-4、G10-5、G9-5。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=ZZTT0A5Tgew",
+  "video": "https://www.youtube.com/watch?v=ZZTT0A5Tgew",
+  "proof": "計時榜 2025/05/06 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "日文",
+  "seen": false,
+  "series": "斬龍",
+  "pieces": [
+   "glavenus_chargeblade",
+   "tigrex_head",
+   "bazelgeuse_chest",
+   "nergigante_arms",
+   "tigrex_waist",
+   "bazelgeuse_legs"
+  ],
+  "armor": [
+   "轟龍",
+   "爆鱗龍",
+   "滅盡龍",
+   "轟龍",
+   "爆鱗龍"
+  ],
+  "driftSlots": [
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒"
+  ],
+  "drift": "頭部屹立不倒、身部屹立不倒、腕部屹立不倒、腰部屹立不倒、腳部屹立不倒。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "ebonyodogaron",
+  "type": "太刀",
+  "player": "Audy",
+  "rank": "★10",
+  "score": "31 秒",
+  "gear": "泡狐龍太刀 G10-5。威合 Lv20，屬性值 +300。頭、身、腕、腰、腳依序為麒麟、爆鱗龍、溟波龍、斬龍、獄狼龍。防具階級依序為G9-5、G10-5、G9-5、G10-5、G10-5。",
+  "combo": "00:04 鎖頭開 SP，00:08 從上方落斬。依作者說明，之後才把鎖定移到前腳，00:13 收刀等牠轉身。",
+  "window": "00:18 兇爪龍壓低前身時追到腳邊，00:23 從上方斬下。00:29 倒地時再蓄力，00:34 收尾。作者刻意推遲前腳破壞，讓勇猛先觸發。",
+  "source": "https://www.youtube.com/watch?v=HKkvPMO3N_A",
+  "video": "https://www.youtube.com/watch?v=HKkvPMO3N_A",
+  "proof": "計時榜 2026/10/03 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。 00:42 結算 00:31，採用結算時間。",
+  "region": "英文",
+  "seen": true,
+  "series": "泡狐龍",
+  "pieces": [
+   "mizutsune_longsword",
+   "kirin_head",
+   "bazelgeuse_chest",
+   "namielle_arms",
+   "glavenus_waist",
+   "stygian_zinogre_legs"
+  ],
+  "armor": [
+   "麒麟",
+   "爆鱗龍",
+   "溟波龍",
+   "斬龍",
+   "獄狼龍"
+  ],
+  "driftSlots": [
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒"
+  ],
+  "drift": "頭部屹立不倒、身部屹立不倒、腕部屹立不倒、腰部屹立不倒、腳部屹立不倒。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "tzitzi-ya-ku",
+  "type": "充能斧",
+  "player": "Ryozo",
+  "rank": "★10",
+  "score": "32 秒",
+  "gear": "轟龍充能斧 G10-5。頭、身、腕、腰、腳依序為赤甲獸、土砂龍、爆鱗龍、轟龍、滅盡龍。防具階級依序為G8-2、G9-5、G8-2、G10-4、G8-2。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=KB5-8jUBMxg",
+  "video": "https://www.youtube.com/watch?v=KB5-8jUBMxg",
+  "proof": "計時榜 2025/03/03 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "日文",
+  "seen": false,
+  "series": "轟龍",
+  "pieces": [
+   "tigrex_chargeblade",
+   "volvidon_head",
+   "barroth_chest",
+   "bazelgeuse_arms",
+   "tigrex_waist",
+   "nergigante_legs"
+  ],
+  "armor": [
+   "赤甲獸",
+   "土砂龍",
+   "爆鱗龍",
+   "轟龍",
+   "滅盡龍"
+  ],
+  "driftSlots": [
+   "攻擊守勢",
+   "攻擊守勢",
+   "連擊",
+   "攻擊守勢",
+   "屹立不倒"
+  ],
+  "drift": "頭部攻擊守勢、身部攻擊守勢、腕部連擊、腰部攻擊守勢、腳部屹立不倒。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "tzitzi-ya-ku",
+  "type": "太刀",
+  "player": "Audy",
+  "rank": "★10",
+  "score": "23 秒",
+  "gear": "人魚龍太刀 G10-5。威合 Lv20，攻擊力 +300。頭、身、腕、腰、腳依序為浮眠龍、斬龍、爆鱗龍、轟龍、浮眠龍。防具階級依序為G8-4、G10-5、G10-5、G10-5、G8-4。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=VnGKoBgSUEc",
+  "video": "https://www.youtube.com/watch?v=VnGKoBgSUEc",
+  "proof": "計時榜 2026/05/06 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "英文",
+  "seen": false,
+  "series": "人魚龍",
+  "pieces": [
+   "somnacanth_longsword",
+   "nightshade_paolumu_head",
+   "glavenus_chest",
+   "bazelgeuse_arms",
+   "tigrex_waist",
+   "nightshade_paolumu_legs"
+  ],
+  "armor": [
+   "浮眠龍",
+   "斬龍",
+   "爆鱗龍",
+   "轟龍",
+   "浮眠龍"
+  ],
+  "driftSlots": [
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放"
+  ],
+  "drift": "頭部完美蓄力解放、身部完美蓄力解放、腕部完美蓄力解放、腰部完美蓄力解放、腳部完美蓄力解放。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "aknosom",
+  "type": "太刀",
+  "player": "Audy",
+  "rank": "★10",
+  "score": "22 秒",
+  "gear": "人魚龍太刀 G10-5。威合 Lv20，攻擊力 +300。頭、身、腕、腰、腳依序為浮眠龍、斬龍、爆鱗龍、轟龍、浮眠龍。防具階級依序為G9-4、G10-5、G10-5、G10-5、G9-2。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=RhaCWclm81Y",
+  "video": "https://www.youtube.com/watch?v=RhaCWclm81Y",
+  "proof": "計時榜 2026/07/14 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "英文",
+  "seen": false,
+  "series": "人魚龍",
+  "pieces": [
+   "somnacanth_longsword",
+   "nightshade_paolumu_head",
+   "glavenus_chest",
+   "bazelgeuse_arms",
+   "tigrex_waist",
+   "nightshade_paolumu_legs"
+  ],
+  "armor": [
+   "浮眠龍",
+   "斬龍",
+   "爆鱗龍",
+   "轟龍",
+   "浮眠龍"
+  ],
+  "driftSlots": [
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放"
+  ],
+  "drift": "頭部完美蓄力解放、身部完美蓄力解放、腕部完美蓄力解放、腰部完美蓄力解放、腳部完美蓄力解放。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "rajang",
+  "type": "充能斧",
+  "player": "Ryozo",
+  "rank": "★10",
+  "score": "33 秒",
+  "gear": "轟龍充能斧 G10-5。頭、身、腕、腰、腳依序為轟龍、爆鱗龍、滅盡龍、轟龍、爆鱗龍。防具階級依序為G10-5、G10-4、G10-4、G10-5、G8-5。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=9xppxMSmexI",
+  "video": "https://www.youtube.com/watch?v=9xppxMSmexI",
+  "proof": "計時榜 2025/04/20 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "日文",
+  "seen": false,
+  "series": "轟龍",
+  "pieces": [
+   "tigrex_chargeblade",
+   "tigrex_head",
+   "bazelgeuse_chest",
+   "nergigante_arms",
+   "tigrex_waist",
+   "bazelgeuse_legs"
+  ],
+  "armor": [
+   "轟龍",
+   "爆鱗龍",
+   "滅盡龍",
+   "轟龍",
+   "爆鱗龍"
+  ],
+  "driftSlots": [
+   "攻擊守勢",
+   "攻擊守勢",
+   "攻擊守勢",
+   "攻擊守勢",
+   "屹立不倒"
+  ],
+  "drift": "頭部攻擊守勢、身部攻擊守勢、腕部攻擊守勢、腰部攻擊守勢、腳部屹立不倒。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "rajang",
+  "type": "太刀",
+  "player": "Audy",
+  "rank": "★10",
+  "score": "39 秒",
+  "gear": "黑轟龍太刀 G10-5。頭、身、腕、腰、腳依序為痺毒龍、千刃龍、雌火龍、痺毒龍、爆鱗龍。防具階級依序為G10-5、G9-5、G10-5、G9-5、G10-5。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=ijkBj4QSyFc",
+  "video": "https://www.youtube.com/watch?v=ijkBj4QSyFc",
+  "proof": "計時榜 2026/06/22 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "英文",
+  "seen": false,
+  "series": "黑轟龍",
+  "pieces": [
+   "brute_tigrex_longsword",
+   "viper_tobikadachi_head",
+   "seregios_chest",
+   "rathian_arms",
+   "viper_tobikadachi_waist",
+   "bazelgeuse_legs"
+  ],
+  "armor": [
+   "痺毒龍",
+   "千刃龍",
+   "雌火龍",
+   "痺毒龍",
+   "爆鱗龍"
+  ],
+  "driftSlots": [
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙"
+  ],
+  "drift": "頭部以牙還牙、身部以牙還牙、腕部以牙還牙、腰部以牙還牙、腳部以牙還牙。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "lagombi",
+  "type": "充能斧",
+  "player": "Ryozo",
+  "rank": "★10",
+  "score": "32 秒",
+  "gear": "斬龍充能斧 G10-5。頭、身、腕、腰、腳依序為轟龍、斬龍、滅盡龍、轟龍、青熊獸。防具階級依序為G10-5、G9-2、G10-4、G10-5、G8-4。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=SBHGD8YDpUc",
+  "video": "https://www.youtube.com/watch?v=SBHGD8YDpUc",
+  "proof": "計時榜 2025/05/05 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "日文",
+  "seen": false,
+  "series": "斬龍",
+  "pieces": [
+   "glavenus_chargeblade",
+   "tigrex_head",
+   "glavenus_chest",
+   "nergigante_arms",
+   "tigrex_waist",
+   "arzuros_legs"
+  ],
+  "armor": [
+   "轟龍",
+   "斬龍",
+   "滅盡龍",
+   "轟龍",
+   "青熊獸"
+  ],
+  "driftSlots": [
+   "屹立不倒",
+   "攻擊守勢",
+   "屹立不倒",
+   "屹立不倒",
+   "攻擊守勢"
+  ],
+  "drift": "頭部屹立不倒、身部攻擊守勢、腕部屹立不倒、腰部屹立不倒、腳部攻擊守勢。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "aurorasomnacanth",
+  "type": "大劍",
+  "player": "CodeB7",
+  "rank": "★10",
+  "score": "33 秒",
+  "gear": "蒼火龍大劍 G10-5。流斬。頭、身、腕、腰、腳依序為千刃龍、爆鱗龍、霞龍、雷顎龍、獄狼龍。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=8_yNuysPH4o",
+  "video": "https://www.youtube.com/watch?v=8_yNuysPH4o",
+  "proof": "計時榜 2026/10/06 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "韓文／英文",
+  "seen": false,
+  "series": "蒼火龍",
+  "pieces": [
+   "azure_rathalos_greatsword",
+   "seregios_head",
+   "bazelgeuse_chest",
+   "chameleos_arms",
+   "fulgur_anjanath_waist",
+   "stygian_zinogre_legs"
+  ],
+  "armor": [
+   "千刃龍",
+   "爆鱗龍",
+   "霞龍",
+   "雷顎龍",
+   "獄狼龍"
+  ],
+  "driftSlots": [
+   "SP技能威力提升",
+   "鬥氣活性",
+   "屹立不倒",
+   "SP技能威力提升",
+   "SP技能威力提升"
+  ],
+  "drift": "頭部SP技能威力提升、身部鬥氣活性、腕部屹立不倒、腰部SP技能威力提升、腳部SP技能威力提升。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "tigrex",
+  "type": "太刀",
+  "player": "Audy",
+  "rank": "★10",
+  "score": "28 秒",
+  "gear": "恐暴龍太刀 G10-5。威合 Lv20，未追加能力值。頭、身、腕、腰、腳依序為斬龍、斬龍、爆鱗龍、轟龍、青熊獸。防具階級依序為G9-5、G10-5、G9-5、G10-5、G8-5。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=8z0aO-5PHmQ",
+  "video": "https://www.youtube.com/watch?v=8z0aO-5PHmQ",
+  "proof": "計時榜 2025/09/24 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "英文",
+  "seen": false,
+  "series": "恐暴龍",
+  "pieces": [
+   "deviljho_longsword",
+   "glavenus_head",
+   "glavenus_chest",
+   "bazelgeuse_arms",
+   "tigrex_waist",
+   "arzuros_legs"
+  ],
+  "armor": [
+   "斬龍",
+   "斬龍",
+   "爆鱗龍",
+   "轟龍",
+   "青熊獸"
+  ],
+  "driftSlots": [
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒"
+  ],
+  "drift": "頭部屹立不倒、身部屹立不倒、腕部屹立不倒、腰部屹立不倒、腳部屹立不倒。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "arzuros",
+  "type": "太刀",
+  "player": "Audy",
+  "rank": "★10",
+  "score": "29 秒",
+  "gear": "人魚龍太刀 G10-5。威合 Lv20，攻擊力 +300。頭、身、腕、腰、腳依序為浮眠龍、斬龍、爆鱗龍、轟龍、浮眠龍。防具階級依序為G8-4、G10-5、G10-5、G10-5、G8-4。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=_yL21N3x6o0",
+  "video": "https://www.youtube.com/watch?v=_yL21N3x6o0",
+  "proof": "計時榜 2026/05/10 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "英文",
+  "seen": false,
+  "series": "人魚龍",
+  "pieces": [
+   "somnacanth_longsword",
+   "nightshade_paolumu_head",
+   "glavenus_chest",
+   "bazelgeuse_arms",
+   "tigrex_waist",
+   "nightshade_paolumu_legs"
+  ],
+  "armor": [
+   "浮眠龍",
+   "斬龍",
+   "爆鱗龍",
+   "轟龍",
+   "浮眠龍"
+  ],
+  "driftSlots": [
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放"
+  ],
+  "drift": "頭部完美蓄力解放、身部完美蓄力解放、腕部完美蓄力解放、腰部完美蓄力解放、腳部完美蓄力解放。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "arzuros",
+  "type": "充能斧",
+  "player": "Ryozo",
+  "rank": "★10",
+  "score": "33 秒",
+  "gear": "銀火龍充能斧 G10-5。頭、身、腕、腰、腳依序為銀火龍、嘉年華 2024、滅盡龍、青熊獸、銀火龍。防具階級依序為G8-2、G9-5、G10-4、G6-3、G8-2。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=306UC6dCtW0",
+  "video": "https://www.youtube.com/watch?v=306UC6dCtW0",
+  "proof": "計時榜 2025/03/27 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "日文",
+  "seen": false,
+  "series": "銀火龍",
+  "pieces": [
+   "silver_rathalos_chargeblade",
+   "silver_rathalos_head",
+   "carnival-24-mail",
+   "nergigante_arms",
+   "arzuros_waist",
+   "silver_rathalos_legs"
+  ],
+  "armor": [
+   "銀火龍",
+   "嘉年華 2024",
+   "滅盡龍",
+   "青熊獸",
+   "銀火龍"
+  ],
+  "driftSlots": [
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒"
+  ],
+  "drift": "頭部屹立不倒、身部屹立不倒、腕部屹立不倒、腰部屹立不倒、腳部屹立不倒。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "great-wroggi",
+  "type": "太刀",
+  "player": "Audy",
+  "rank": "★10",
+  "score": "24 秒",
+  "gear": "人魚龍太刀 G10-5。威合 Lv20，攻擊力 +300。頭、身、腕、腰、腳依序為浮眠龍、斬龍、爆鱗龍、轟龍、浮眠龍。防具階級依序為G9-4、G10-5、G10-5、G10-5、G8-4。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=9kdAv9fJMv8",
+  "video": "https://www.youtube.com/watch?v=9kdAv9fJMv8",
+  "proof": "計時榜 2026/05/28 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "英文",
+  "seen": false,
+  "series": "人魚龍",
+  "pieces": [
+   "somnacanth_longsword",
+   "nightshade_paolumu_head",
+   "glavenus_chest",
+   "bazelgeuse_arms",
+   "tigrex_waist",
+   "nightshade_paolumu_legs"
+  ],
+  "armor": [
+   "浮眠龍",
+   "斬龍",
+   "爆鱗龍",
+   "轟龍",
+   "浮眠龍"
+  ],
+  "driftSlots": [
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放"
+  ],
+  "drift": "頭部完美蓄力解放、身部完美蓄力解放、腕部完美蓄力解放、腰部完美蓄力解放、腳部完美蓄力解放。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "beotodus",
+  "type": "太刀",
+  "player": "Audy",
+  "rank": "★10",
+  "score": "32 秒",
+  "gear": "爆鱗龍太刀 G10-5。氣刃無雙斬 Lv20，攻擊力 +300。頭、身、腕、腰、腳依序為痺毒龍、痺毒龍、千刃龍、炎王龍、泥翁龍。防具階級依序為G10-5、G10-5、G10-5、G8-5、G10-5。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=2KqWxcpgFP0",
+  "video": "https://www.youtube.com/watch?v=2KqWxcpgFP0",
+  "proof": "計時榜 2026/07/25 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "英文",
+  "seen": false,
+  "series": "爆鱗龍",
+  "pieces": [
+   "bazelgeuse_longsword",
+   "viper_tobikadachi_head",
+   "viper_tobikadachi_chest",
+   "seregios_arms",
+   "teostra_waist",
+   "almudron_legs"
+  ],
+  "armor": [
+   "痺毒龍",
+   "痺毒龍",
+   "千刃龍",
+   "炎王龍",
+   "泥翁龍"
+  ],
+  "driftSlots": [
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙"
+  ],
+  "drift": "頭部以牙還牙、身部以牙還牙、腕部以牙還牙、腰部以牙還牙、腳部以牙還牙。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "nargacuga",
+  "type": "大劍",
+  "player": "CodeB7",
+  "rank": "★10",
+  "score": "9 秒",
+  "gear": "人魚龍大劍 G10-5。激昂斬。頭、身、腕、腰、腳依序為浮眠龍、斬龍、爆鱗龍、轟龍、浮眠龍。",
+  "combo": "00:05 正面拔刀蓄力，00:09 在迅龍頭前命中並出現睡眠圖示。00:11 鎖頭，停在原位再蓄力。",
+  "window": "等迅龍仰頭後倒地，00:13 頭部落到劍前，00:14 蓄力斬打出 164,521。沒有在仰頭時搶先出刀。",
+  "source": "https://www.youtube.com/watch?v=QJDYvR2tIDk",
+  "video": "https://www.youtube.com/watch?v=QJDYvR2tIDk",
+  "proof": "計時榜 2026/05/18 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。 00:22 結算 00:09，睡眠及破壞力以本場畫面為限。",
+  "region": "韓文／英文",
+  "seen": true,
+  "series": "人魚龍",
+  "pieces": [
+   "somnacanth_greatsword",
+   "nightshade_paolumu_head",
+   "glavenus_chest",
+   "bazelgeuse_arms",
+   "tigrex_waist",
+   "nightshade_paolumu_legs"
+  ],
+  "armor": [
+   "浮眠龍",
+   "斬龍",
+   "爆鱗龍",
+   "轟龍",
+   "浮眠龍"
+  ],
+  "driftSlots": [
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放"
+  ],
+  "drift": "頭部完美蓄力解放、身部完美蓄力解放、腕部完美蓄力解放、腰部完美蓄力解放、腳部完美蓄力解放。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "lunagaron",
+  "type": "太刀",
+  "player": "Audy",
+  "rank": "★10",
+  "score": "33 秒",
+  "gear": "斬龍太刀 G10-5。威合 Lv20，屬性值 +300。頭、身、腕、腰、腳依序為剛纏獸、爆鱗龍、冰呪龍、轟龍、獄狼龍。防具階級依序為G9-5、G10-5、G10-5、G10-5、G10-5。",
+  "combo": "作者採用斬龍太刀威合，將勇猛納入配裝，保留 SP 作為收尾。",
+  "window": "依作者說明，等冰狼龍咆哮後再開 SP 收尾。大傷害的一擊需要凶會心觸發，不能保證每次都重現。",
+  "source": "https://www.youtube.com/watch?v=XXC81ZEg1EI",
+  "video": "https://www.youtube.com/watch?v=XXC81ZEg1EI",
+  "proof": "計時榜 2026/10/10 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "英文",
+  "seen": false,
+  "series": "斬龍",
+  "pieces": [
+   "glavenus_longsword",
+   "garangolm_head",
+   "bazelgeuse_chest",
+   "velkhana_arms",
+   "tigrex_waist",
+   "stygian_zinogre_legs"
+  ],
+  "armor": [
+   "剛纏獸",
+   "爆鱗龍",
+   "冰呪龍",
+   "轟龍",
+   "獄狼龍"
+  ],
+  "driftSlots": [
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒"
+  ],
+  "drift": "頭部屹立不倒、身部屹立不倒、腕部屹立不倒、腰部屹立不倒、腳部屹立不倒。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "gossharag",
+  "type": "太刀",
+  "player": "Audy",
+  "rank": "★10",
+  "score": "38 秒",
+  "gear": "雌火龍太刀 G10-5。氣刃無雙斬 Lv20，攻擊力 +100、會心率 +20%。頭、身、腕、腰、腳依序為霞龍、爆鱗龍、雌火龍、霞龍、爆鱗龍。防具階級依序為G8-2、G10-5、G9-5、G8-5、G9-5。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=hHzKfzdmW-I",
+  "video": "https://www.youtube.com/watch?v=hHzKfzdmW-I",
+  "proof": "計時榜 2025/12/16 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "英文",
+  "seen": false,
+  "series": "雌火龍",
+  "pieces": [
+   "rathian_longsword",
+   "chameleos_head",
+   "bazelgeuse_chest",
+   "rathian_arms",
+   "chameleos_waist",
+   "bazelgeuse_legs"
+  ],
+  "armor": [
+   "霞龍",
+   "爆鱗龍",
+   "雌火龍",
+   "霞龍",
+   "爆鱗龍"
+  ],
+  "driftSlots": [
+   "強化持續",
+   "連擊",
+   "連擊",
+   "強化持續",
+   "連擊"
+  ],
+  "drift": "頭部強化持續、身部連擊、腕部連擊、腰部強化持續、腳部連擊。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "brachydios",
+  "type": "太刀",
+  "player": "Audy",
+  "rank": "★10",
+  "score": "35 秒",
+  "gear": "風漂龍太刀 G10-5。威合 Lv20，屬性值 +300。頭、身、腕、腰、腳依序為迅龍、獄狼龍、冰呪龍、鋼龍、獄狼龍。防具階級依序為G8-2、G10-5、G10-4、G9-4、G10-5。",
+  "combo": "00:04 正面落斬後繞向尾部，00:09 轉至後方，00:14 在尾下出刀。00:19 轉回頭前蓄力。",
+  "window": "00:24 出現頭部破壞提示，趁倒地對頭追斬，00:29 仍在頭前命中。00:34 拉開正對碎龍再蓄力，約 00:38 收尾。",
+  "source": "https://www.youtube.com/watch?v=rm9Ofjf77pc",
+  "video": "https://www.youtube.com/watch?v=rm9Ofjf77pc",
+  "proof": "計時榜 2026/09/17 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。 00:46 結算 00:35。作者亦建議利用斷尾及破頭的倒地時間。",
+  "region": "英文",
+  "seen": true,
+  "series": "風漂龍",
+  "pieces": [
+   "legiana_longsword",
+   "nargacuga_head",
+   "stygian_zinogre_chest",
+   "velkhana_arms",
+   "kushaladaora_waist",
+   "stygian_zinogre_legs"
+  ],
+  "armor": [
+   "迅龍",
+   "獄狼龍",
+   "冰呪龍",
+   "鋼龍",
+   "獄狼龍"
+  ],
+  "driftSlots": [
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒",
+   "屹立不倒"
+  ],
+  "drift": "頭部屹立不倒、身部屹立不倒、腕部屹立不倒、腰部屹立不倒、腳部屹立不倒。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "brachydios",
+  "type": "大劍",
+  "player": "CodeB7",
+  "rank": "★10",
+  "score": "15 秒",
+  "gear": "人魚龍大劍 G10-5。激昂斬。頭、身、腕、腰、腳依序為浮眠龍、斬龍、爆鱗龍、轟龍、浮眠龍。",
+  "combo": "00:07 對著碎龍前肢蓄力，00:10 在側面命中，00:13 趁抬身時切換鎖定，移到頭側。",
+  "window": "00:16 等碎龍睡倒，00:18 鎖定貼地的頭部蓄力，約 00:20 打出 164,521，隨即顯示頭部破壞。",
+  "source": "https://www.youtube.com/watch?v=iqbzMBkQ6kc",
+  "video": "https://www.youtube.com/watch?v=iqbzMBkQ6kc",
+  "proof": "計時榜 2026/09/18 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。 00:28 結算 00:15。",
+  "region": "韓文／英文",
+  "seen": true,
+  "series": "人魚龍",
+  "pieces": [
+   "somnacanth_greatsword",
+   "nightshade_paolumu_head",
+   "glavenus_chest",
+   "bazelgeuse_arms",
+   "tigrex_waist",
+   "nightshade_paolumu_legs"
+  ],
+  "armor": [
+   "浮眠龍",
+   "斬龍",
+   "爆鱗龍",
+   "轟龍",
+   "浮眠龍"
+  ],
+  "driftSlots": [
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放"
+  ],
+  "drift": "頭部完美蓄力解放、身部完美蓄力解放、腕部完美蓄力解放、腰部完美蓄力解放、腳部完美蓄力解放。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "shogunceanataur",
+  "type": "太刀",
+  "player": "Audy",
+  "rank": "★10",
+  "score": "40 秒",
+  "gear": "爆鱗龍太刀 G10-5。氣刃無雙斬 Lv20，攻擊力 +300。頭、身、腕、腰、腳依序為痺毒龍、痺毒龍、千刃龍、炎王龍、泥翁龍。防具階級依序為G10-5、G10-5、G10-5、G8-5、G10-5。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=4DPVaD1XQsk",
+  "video": "https://www.youtube.com/watch?v=4DPVaD1XQsk",
+  "proof": "計時榜 2026/08/25 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "英文",
+  "seen": false,
+  "series": "爆鱗龍",
+  "pieces": [
+   "bazelgeuse_longsword",
+   "viper_tobikadachi_head",
+   "viper_tobikadachi_chest",
+   "seregios_arms",
+   "teostra_waist",
+   "almudron_legs"
+  ],
+  "armor": [
+   "痺毒龍",
+   "痺毒龍",
+   "千刃龍",
+   "炎王龍",
+   "泥翁龍"
+  ],
+  "driftSlots": [
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙"
+  ],
+  "drift": "頭部以牙還牙、身部以牙還牙、腕部以牙還牙、腰部以牙還牙、腳部以牙還牙。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "teostra",
+  "type": "大劍",
+  "player": "CodeB7",
+  "rank": "★8 · 古龍迎擊戰",
+  "score": "58 秒",
+  "gear": "風漂龍大劍 G10-5。激昂斬。頭、身、腕、腰、腳依序為銀火龍、冰人魚龍、冰呪龍、冰人魚龍、獄狼龍。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=Eb7rhZRpQ7Q",
+  "video": "https://www.youtube.com/watch?v=Eb7rhZRpQ7Q",
+  "proof": "計時榜 2026/10/02 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "韓文／英文",
+  "seen": false,
+  "series": "風漂龍",
+  "pieces": [
+   "legiana_greatsword",
+   "silver_rathalos_head",
+   "aurora_somnacanth_chest",
+   "velkhana_arms",
+   "aurora_somnacanth_waist",
+   "stygian_zinogre_legs"
+  ],
+  "armor": [
+   "銀火龍",
+   "冰人魚龍",
+   "冰呪龍",
+   "冰人魚龍",
+   "獄狼龍"
+  ],
+  "driftSlots": [
+   "鬥氣活性",
+   "蓄力大師",
+   "看破",
+   "弱點特效",
+   "蓄力大師"
+  ],
+  "drift": "頭部鬥氣活性、身部蓄力大師、腕部看破、腰部弱點特效、腳部蓄力大師。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "nergigante",
+  "type": "太刀",
+  "player": "Audy",
+  "rank": "★8 · 古龍迎擊戰",
+  "score": "120 秒",
+  "gear": "爆鱗龍太刀 G10-5。氣刃無雙斬 Lv20，攻擊力 +300。頭、身、腕、腰、腳依序為痺毒龍、痺毒龍、千刃龍、炎王龍、泥翁龍。防具階級依序為G10-5、G10-5、G10-5、G8-5、G10-5。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=10sBmAZ5ewY",
+  "video": "https://www.youtube.com/watch?v=10sBmAZ5ewY",
+  "proof": "計時榜 2026/08/07 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "英文",
+  "seen": false,
+  "series": "爆鱗龍",
+  "pieces": [
+   "bazelgeuse_longsword",
+   "viper_tobikadachi_head",
+   "viper_tobikadachi_chest",
+   "seregios_arms",
+   "teostra_waist",
+   "almudron_legs"
+  ],
+  "armor": [
+   "痺毒龍",
+   "痺毒龍",
+   "千刃龍",
+   "炎王龍",
+   "泥翁龍"
+  ],
+  "driftSlots": [
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙"
+  ],
+  "drift": "頭部以牙還牙、身部以牙還牙、腕部以牙還牙、腰部以牙還牙、腳部以牙還牙。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "nergigante",
+  "type": "大劍",
+  "player": "CodeB7",
+  "rank": "★8 · 古龍迎擊戰",
+  "score": "95 秒",
+  "gear": "人魚龍大劍 G10-5。激昂斬。頭、身、腕、腰、腳依序為浮眠龍、斬龍、爆鱗龍、轟龍、浮眠龍。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=sKF1KqC7rPk",
+  "video": "https://www.youtube.com/watch?v=sKF1KqC7rPk",
+  "proof": "計時榜 2026/05/25 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "韓文／英文",
+  "seen": false,
+  "series": "人魚龍",
+  "pieces": [
+   "somnacanth_greatsword",
+   "nightshade_paolumu_head",
+   "glavenus_chest",
+   "bazelgeuse_arms",
+   "tigrex_waist",
+   "nightshade_paolumu_legs"
+  ],
+  "armor": [
+   "浮眠龍",
+   "斬龍",
+   "爆鱗龍",
+   "轟龍",
+   "浮眠龍"
+  ],
+  "driftSlots": [
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放",
+   "完美蓄力解放"
+  ],
+  "drift": "頭部完美蓄力解放、身部完美蓄力解放、腕部完美蓄力解放、腰部完美蓄力解放、腳部完美蓄力解放。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "kirin",
+  "type": "太刀",
+  "player": "Audy",
+  "rank": "★8 · 古龍迎擊戰",
+  "score": "106 秒",
+  "gear": "爆鱗龍太刀 G10-5。氣刃無雙斬 Lv20，攻擊力 +300。頭、身、腕、腰、腳依序為痺毒龍、痺毒龍、千刃龍、炎王龍、泥翁龍。防具階級依序為G10-5、G10-5、G10-5、G8-5、G10-5。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=Xhbl2GfKdPg",
+  "video": "https://www.youtube.com/watch?v=Xhbl2GfKdPg",
+  "proof": "計時榜 2026/07/02 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "英文",
+  "seen": false,
+  "series": "爆鱗龍",
+  "pieces": [
+   "bazelgeuse_longsword",
+   "viper_tobikadachi_head",
+   "viper_tobikadachi_chest",
+   "seregios_arms",
+   "teostra_waist",
+   "almudron_legs"
+  ],
+  "armor": [
+   "痺毒龍",
+   "痺毒龍",
+   "千刃龍",
+   "炎王龍",
+   "泥翁龍"
+  ],
+  "driftSlots": [
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙"
+  ],
+  "drift": "頭部以牙還牙、身部以牙還牙、腕部以牙還牙、腰部以牙還牙、腳部以牙還牙。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "chameleos",
+  "type": "大劍",
+  "player": "CodeB7",
+  "rank": "★8 · 古龍迎擊戰",
+  "score": "66 秒",
+  "gear": "斬龍大劍 G10-5。激昂斬。頭、身、腕、腰、腳依序為剛纏獸、斬龍、纏蛙、轟龍、雷顎龍。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=2_7aQE73Y98",
+  "video": "https://www.youtube.com/watch?v=2_7aQE73Y98",
+  "proof": "計時榜 2026/06/09 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "韓文／英文",
+  "seen": false,
+  "series": "斬龍",
+  "pieces": [
+   "glavenus_greatsword",
+   "garangolm_head",
+   "glavenus_chest",
+   "chatacabra_arms",
+   "tigrex_waist",
+   "fulgur_anjanath_legs"
+  ],
+  "armor": [
+   "剛纏獸",
+   "斬龍",
+   "纏蛙",
+   "轟龍",
+   "雷顎龍"
+  ],
+  "driftSlots": [
+   "蠻力",
+   "屹立不倒",
+   "完美巧擊【持續】、蓄力大師",
+   "蓄力大師",
+   "蠻力"
+  ],
+  "drift": "頭部蠻力、身部屹立不倒、腕部完美巧擊【持續】、蓄力大師、腰部蓄力大師、腳部蠻力。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "namielle",
+  "type": "大劍",
+  "player": "CodeB7",
+  "rank": "★8 · 古龍迎擊戰",
+  "score": "133 秒",
+  "gear": "蠻顎龍大劍 G10-5。激昂斬。頭、身、腕、腰、腳依序為麒麟、兇爪龍、纏蛙、電龍、銀火龍。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=M-aOcnA2i0k",
+  "video": "https://www.youtube.com/watch?v=M-aOcnA2i0k",
+  "proof": "計時榜 2026/01/23 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "韓文／英文",
+  "seen": false,
+  "series": "蠻顎龍",
+  "pieces": [
+   "anjanath_greatsword",
+   "kirin_head",
+   "ebony_odogaron_chest",
+   "chatacabra_arms",
+   "astalos_waist",
+   "silver_rathalos_legs"
+  ],
+  "armor": [
+   "麒麟",
+   "兇爪龍",
+   "纏蛙",
+   "電龍",
+   "銀火龍"
+  ],
+  "driftSlots": [
+   "蓄力大師",
+   "蓄力大師",
+   "蓄力大師、屹立不倒",
+   "蓄力大師",
+   "蓄力大師"
+  ],
+  "drift": "頭部蓄力大師、身部蓄力大師、腕部蓄力大師、屹立不倒、腰部蓄力大師、腳部蓄力大師。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "malzeno",
+  "type": "太刀",
+  "player": "Audy",
+  "rank": "★8 · 古龍迎擊戰",
+  "score": "108 秒",
+  "gear": "恐暴龍太刀 G10-5。威合 Lv20，屬性值 +300。頭、身、腕、腰、腳依序為剛纏獸、斬龍、爆鱗龍、斬龍、青熊獸。防具階級依序為G9-5、G10-5、G9-5、G10-5、G8-5。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=JCEOLWJuhV0",
+  "video": "https://www.youtube.com/watch?v=JCEOLWJuhV0",
+  "proof": "計時榜 2025/11/23 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "英文",
+  "seen": false,
+  "series": "恐暴龍",
+  "pieces": [
+   "deviljho_longsword",
+   "garangolm_head",
+   "glavenus_chest",
+   "bazelgeuse_arms",
+   "glavenus_waist",
+   "arzuros_legs"
+  ],
+  "armor": [
+   "剛纏獸",
+   "斬龍",
+   "爆鱗龍",
+   "斬龍",
+   "青熊獸"
+  ],
+  "driftSlots": [
+   "蓄力大師",
+   "蓄力大師",
+   "蓄力大師",
+   "蓄力大師",
+   "蓄力大師"
+  ],
+  "drift": "頭部蓄力大師、身部蓄力大師、腕部蓄力大師、腰部蓄力大師、腳部蓄力大師。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "malzeno",
+  "type": "大劍",
+  "player": "CodeB7",
+  "rank": "★8 · 古龍迎擊戰",
+  "score": "102 秒",
+  "gear": "恐暴龍大劍 G10-5。流斬。頭、身、腕、腰、腳依序為剛纏獸、斬龍、爵銀龍、轟龍、青熊獸。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=dIQfPOBr4KI",
+  "video": "https://www.youtube.com/watch?v=dIQfPOBr4KI",
+  "proof": "計時榜 2025/11/29 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "韓文／英文",
+  "seen": false,
+  "series": "恐暴龍",
+  "pieces": [
+   "deviljho_greatsword",
+   "garangolm_head",
+   "glavenus_chest",
+   "malzeno_arms",
+   "tigrex_waist",
+   "arzuros_legs"
+  ],
+  "armor": [
+   "剛纏獸",
+   "斬龍",
+   "爵銀龍",
+   "轟龍",
+   "青熊獸"
+  ],
+  "driftSlots": [
+   "蠻力",
+   "完美巧擊",
+   "轉禍為福",
+   "無傷",
+   "鬥氣活性"
+  ],
+  "drift": "頭部蠻力、身部完美巧擊、腕部轉禍為福、腰部無傷、腳部鬥氣活性。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "velkhana",
+  "type": "太刀",
+  "player": "Audy",
+  "rank": "★8 · 古龍迎擊戰",
+  "score": "126 秒",
+  "gear": "爆鱗龍太刀 G10-5。氣刃無雙斬 Lv20，攻擊力 +300。頭、身、腕、腰、腳依序為痺毒龍、痺毒龍、千刃龍、炎王龍、泥翁龍。防具階級依序為G10-5、G10-5、G10-5、G8-5、G10-5。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=mgb3LvJvQGU",
+  "video": "https://www.youtube.com/watch?v=mgb3LvJvQGU",
+  "proof": "計時榜 2026/07/23 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "英文",
+  "seen": false,
+  "series": "爆鱗龍",
+  "pieces": [
+   "bazelgeuse_longsword",
+   "viper_tobikadachi_head",
+   "viper_tobikadachi_chest",
+   "seregios_arms",
+   "teostra_waist",
+   "almudron_legs"
+  ],
+  "armor": [
+   "痺毒龍",
+   "痺毒龍",
+   "千刃龍",
+   "炎王龍",
+   "泥翁龍"
+  ],
+  "driftSlots": [
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙",
+   "以牙還牙"
+  ],
+  "drift": "頭部以牙還牙、身部以牙還牙、腕部以牙還牙、腰部以牙還牙、腳部以牙還牙。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "velkhana",
+  "type": "大劍",
+  "player": "CodeB7",
+  "rank": "★8 · 古龍迎擊戰",
+  "score": "147 秒",
+  "gear": "火龍大劍 G10-5。流斬。頭、身、腕、腰、腳依序為雷顎龍、獄狼龍、冰呪龍、電龍、獄狼龍。",
+  "combo": "",
+  "window": "",
+  "source": "https://www.youtube.com/watch?v=oTv-IZ4JOuM",
+  "video": "https://www.youtube.com/watch?v=oTv-IZ4JOuM",
+  "proof": "計時榜 2026/07/26 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。",
+  "region": "韓文／英文",
+  "seen": false,
+  "series": "火龍",
+  "pieces": [
+   "rathalos_greatsword",
+   "fulgur_anjanath_head",
+   "stygian_zinogre_chest",
+   "velkhana_arms",
+   "astalos_waist",
+   "stygian_zinogre_legs"
+  ],
+  "armor": [
+   "雷顎龍",
+   "獄狼龍",
+   "冰呪龍",
+   "電龍",
+   "獄狼龍"
+  ],
+  "driftSlots": [
+   "SP技能威力提升",
+   "弱點特效",
+   "力量解放",
+   "鬥氣活性",
+   "SP技能威力提升"
+  ],
+  "drift": "頭部SP技能威力提升、身部弱點特效、腕部力量解放、腰部鬥氣活性、腳部SP技能威力提升。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "blackdiablos",
+  "type": "充能斧",
+  "player": "Ryozo",
+  "rank": "★10 · 緊急任務",
+  "score": "41 秒",
+  "gear": "風漂龍充能斧 G10-5。頭、身、腕、腰、腳依序為麒麟、爆鱗龍、滅盡龍、青熊獸、爆鱗龍。",
+  "combo": "00:04 在頭下劍擊，00:09 把斧舉過肩，00:17 黑角龍轉身時貼著腹部追擊。00:22 開 SP。",
+  "window": "00:27–00:33 貼近兩腳之間繼續打，00:39 部位破壞後黑角龍側倒，00:40 舉斧，00:42 多段爆炸收尾。",
+  "source": "https://www.youtube.com/watch?v=aw7_VmMfVaM",
+  "video": "https://www.youtube.com/watch?v=aw7_VmMfVaM",
+  "proof": "計時榜與原片結算一致，防具與漂移依片尾裝備詳情逐欄核對。 00:49 結算 00:41。01:00–01:06 依序展開武器、頭、身、腕、腰、腳。",
+  "region": "日文",
+  "seen": true,
+  "series": "風漂龍",
+  "pieces": [
+   "legiana_chargeblade",
+   "kirin_head",
+   "bazelgeuse_chest",
+   "nergigante_arms",
+   "arzuros_waist",
+   "bazelgeuse_legs"
+  ],
+  "armor": [
+   "麒麟",
+   "爆鱗龍",
+   "滅盡龍",
+   "青熊獸",
+   "爆鱗龍"
+  ],
+  "driftSlots": [
+   "屹立不倒 Lv1（防禦力 +4）",
+   "屹立不倒 Lv1（會心率 +1%）",
+   "屹立不倒 Lv1（會心率 +1%）",
+   "屹立不倒 Lv1（會心率 +1%）",
+   "屹立不倒 Lv1（攻擊力 +7）"
+  ],
+  "drift": "頭部屹立不倒 Lv1（防禦力 +4）、身部屹立不倒 Lv1（會心率 +1%）、腕部屹立不倒 Lv1（會心率 +1%）、腰部屹立不倒 Lv1（會心率 +1%）、腳部屹立不倒 Lv1（攻擊力 +7）。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "jyuratodus",
+  "type": "充能斧",
+  "player": "Ryozo",
+  "rank": "★10",
+  "score": "30 秒",
+  "gear": "雷狼龍充能斧 G10-5。頭、身、腕、腰、腳依序為麒麟、滅盡龍、滅盡龍、青熊獸、銀火龍。",
+  "combo": "00:04 從正面貼身劍擊，00:10 沿側身變形出斧，00:17 鎖住露出水面的頭部，00:20 接 SP。",
+  "window": "00:23 出現頭部破壞，泥魚龍翻倒。站在頭側持續打，00:27 連續命中，00:30 再次重擊頭部。",
+  "source": "https://www.youtube.com/watch?v=zCoxDE_hV24",
+  "video": "https://www.youtube.com/watch?v=zCoxDE_hV24",
+  "proof": "計時榜與原片結算一致，防具與漂移依片尾裝備詳情逐欄核對。 00:39 結算 00:30。00:53–01:01 依序展開雷狼龍充能斧及五件防具。",
+  "region": "日文",
+  "seen": true,
+  "series": "雷狼龍",
+  "pieces": [
+   "zinogre_chargeblade",
+   "kirin_head",
+   "nergigante_chest",
+   "nergigante_arms",
+   "arzuros_waist",
+   "silver_rathalos_legs"
+  ],
+  "armor": [
+   "麒麟",
+   "滅盡龍",
+   "滅盡龍",
+   "青熊獸",
+   "銀火龍"
+  ],
+  "driftSlots": [
+   "屹立不倒 Lv1（防禦力 +4）",
+   "屹立不倒 Lv1（防禦力 +3）",
+   "屹立不倒 Lv1（會心率 +1%）",
+   "屹立不倒 Lv1（會心率 +1%）",
+   "屹立不倒 Lv1（會心率 +1%）"
+  ],
+  "drift": "頭部屹立不倒 Lv1（防禦力 +4）、身部屹立不倒 Lv1（防禦力 +3）、腕部屹立不倒 Lv1（會心率 +1%）、腰部屹立不倒 Lv1（會心率 +1%）、腳部屹立不倒 Lv1（會心率 +1%）。",
+  "driftKnown": true,
+  "v02": true
+ },
+ {
+  "id": "volvidon",
+  "type": "單手劍",
+  "player": "Lhuce",
+  "rank": "★10 · 緊急任務",
+  "score": "56 秒",
+  "gear": "泡狐龍單手劍 G10-5。頭、身、腕、腰、腳依序為滅盡龍、嘉年華 2024、蒼火龍、櫻火龍、銀火龍。",
+  "combo": "00:06 從側面落斬，00:16 赤甲獸捲身時留在附近，00:24–00:26 趁牠背向獵人時從後方連擊。",
+  "window": "00:36 等翻滾經過，00:45–00:46 再次貼背追擊，00:56 回到頭前發動 SP。作者特別提醒把握背向且停住的空檔。",
+  "source": "https://www.youtube.com/watch?v=gNQ1KAsJu7U",
+  "video": "https://www.youtube.com/watch?v=gNQ1KAsJu7U",
+  "proof": "計時榜 2025/01/02 投稿，武器與用時依該筆紀錄。防具及漂移對照同一影片說明欄。作者簡寫 Carny Chest，依 2025 年 1 月投稿對照當時的嘉年華裝備。五件標為 SS，技能表列輕巧 Lv5。 01:12 結算 00:56。",
+  "region": "英文",
+  "seen": true,
+  "series": "泡狐龍",
+  "pieces": [
+   "mizutsune_swordshield",
+   "nergigante_head",
+   "carnival-24-mail",
+   "azure_rathalos_arms",
+   "pink_rathian_waist",
+   "silver_rathalos_legs"
+  ],
+  "armor": [
+   "滅盡龍",
+   "嘉年華 2024",
+   "蒼火龍",
+   "櫻火龍",
+   "銀火龍"
+  ],
+  "driftSlots": [
+   "輕巧",
+   "輕巧",
+   "輕巧",
+   "輕巧",
+   "輕巧"
+  ],
+  "drift": "頭部輕巧、身部輕巧、腕部輕巧、腰部輕巧、腳部輕巧。",
+  "driftKnown": true,
+  "v02": true
  }
 ]
