@@ -25,7 +25,7 @@ const filters=[
  ['guide','有打法',hasGuide],
  ['gear','六件裝備',r=>r.pieces.length===6],
  ['verified','畫面＋六件',verified],
- ['new','本版核對',r=>r.v02],
+ ['new','本版核對',r=>r.v021],
  ['drift','逐件漂移',r=>r.driftKnown],
  ['full','完整實戰',complete],
  ['only','僅配裝',r=>!hasGuide(r)],
@@ -46,11 +46,11 @@ function Record({r,open,Art}){
  return <div className="sourceRun">
  <div className="runTop"><div><small>{r.rank} · {r.type}</small><h3>{r.player}</h3></div><strong>{r.score}</strong></div>
  <div className="runPad">
- <div className="eMarks"><span>{evidence(r)}</span><span>{r.region}</span>{r.v02&&<span>本版核對</span>}{r.driftKnown&&<span>逐件漂移</span>}{r.pieces.length===6?<span>武器及五件防具</span>:<span>部分裝備</span>}</div>
+ <div className="eMarks"><span>{evidence(r)}</span><span>{r.region}</span>{r.v021&&<span>v0.2.1 核對</span>}{r.driftKnown&&<span>逐件漂移</span>}{r.pieces.length===6?<span>武器及五件防具</span>:<span>部分裝備</span>}</div>
  <h4>這一場的裝備</h4><p>{r.gear}</p>
  <Chips ids={r.pieces} {...{open,Art}}/>
  {!!r.pieces.length&&<small className="ref13">點裝備查圖鑑，實戰等級與漂移以本場來源為準。</small>}
-  {r.drift&&<section className="drift14"><h4>漂移鍊成</h4>
+  {r.drift&&<section className="drift14"><h4>漂移鍊成{!r.driftKnown&&' · 尚未逐件確認'}</h4>
  {r.driftSlots?<dl>{r.driftSlots.map((v,j)=><div key={j}><dt>{slots[j+1]} · {r.armor[j]}</dt><dd>{v}</dd></div>)}</dl>:<p>{r.drift}</p>}</section>}
  {hasGuide(r)?<div className="eSteps"><div><h4>連招與打點</h4><p>{r.combo}</p></div>
  <div><h4>輸出時機</h4><p>{r.window}</p></div></div>:<p className="missing14">已查到配裝，尚未核實這一場的連招與輸出時機。</p>}
@@ -104,7 +104,7 @@ export function RunIndex({norm}){
  const [type,change]=useState(''),[mode,view]=useState(start[1]),[q,set]=useState('')
  const active=filters.find(f=>f[1]===mode)
  const find=s=>norm(s).includes(norm(q.trim()))
- const shown=rows.filter(r=>active[2](r)&&(!type||r.type===type)&&find([names[r.id],r.type,r.player,r.gear,r.drift,r.combo,r.window,r.proof,r.region,r.rank].join(' '))).sort((a,b)=>Number(!!b.v02)-Number(!!a.v02)||Number(complete(b))-Number(complete(a))||Number(b.seen)-Number(a.seen)||Number(hasGuide(b))-Number(hasGuide(a)))
+ const shown=rows.filter(r=>active[2](r)&&(!type||r.type===type)&&find([names[r.id],r.type,r.player,r.gear,r.drift,r.combo,r.window,r.proof,r.region,r.rank].join(' '))).sort((a,b)=>Number(!!b.v021)-Number(!!a.v021)||Number(complete(b))-Number(complete(a))||Number(b.seen)-Number(a.seen)||Number(hasGuide(b))-Number(hasGuide(a)))
  const list=roster.filter(m=>find(m.name)&&races[m.id]&&(!type||races[m.id][type]))
  return <>
  <a className="crumb" href="?monsters=1">魔物圖鑑</a>
