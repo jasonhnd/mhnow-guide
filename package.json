@@ -3,7 +3,8 @@
   "name": "mhnow-pocket",
   "type": "module",
   "scripts": {
-    "prebuild": "node scripts/check.mjs",
+    "check": "node scripts/check.mjs",
+    "prebuild": "npm run check",
     "build": "vite build"
   },
   "dependencies": {
