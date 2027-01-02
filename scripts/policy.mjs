@@ -44,3 +44,40 @@ export function checkStability(version, issue, checklist) {
   assert.deepEqual(gates.map(g => g[2]), ['G1','G2','G3','G4','G5','G6'], '穩定版缺少驗收項目')
   assert.ok(gates.every(g => g[1].toLowerCase() === 'x'), '穩定版仍有未完成的驗收')
 }
+
+// 只取實際填寫的三級標題段落，排除範本註解與程式碼範例。
+function section(body, title) {
+  const lines = (body ?? '').replace(/<!--[^]*?-->/g, '').replace(/^```[^]*?^```[ \t]*\r?$/gm, '').split(/\r?\n/)
+  const start = lines.findIndex(line => line.trim() === '### ' + title)
+  if (start < 0) return ''
+  const content = []
+  for (const line of lines.slice(start + 1)) {
+    if (/^#{1,3}\s/.test(line)) break
+    content.push(line)
+  }
+  return content.join('\n').trim()
+}
+
+function filled(value) {
+  return /[\p{L}\p{N}]/u.test(value) && !/^(_?No response_?|TBD|TODO|待補|待填|無)$/i.test(value)
+}
+
+// checkVersion 已先驗證版號格式及遞增幅度。大版本另依穩定版規則驗收。
+export function checkMilestone(previous, version, issue, body) {
+  const [major, minor] = previous.split('.')
+  const [nextMajor, nextMinor] = version.split('.')
+  if (major !== nextMajor || minor === nextMinor) return
+
+  const target = 'v' + version
+  assert.ok(issue.milestone?.state === 'open' && issue.milestone.title === target,
+    '中版本須連結開啟中的 ' + target + ' 產品里程碑。日常功能優化與資料更新請升小版本')
+  for (const title of ['玩家目標', '交付範圍', '驗收條件']) {
+    assert.ok(filled(section(issue.body, title)), '產品里程碑主 Issue 缺少「### ' + title + '」內容')
+  }
+
+  const results = section(body, '里程碑驗收結果')
+  const tasks = [...results.matchAll(/^[ \t]*[-*+] \[([ xX])\][ \t]*(.*)$/gm)]
+  assert.ok(tasks.length, '中版本 PR 須在「### 里程碑驗收結果」逐項列出驗收清單')
+  assert.ok(tasks.every(([,done,detail]) => done !== ' ' && filled(detail.trim())),
+    '產品里程碑仍有未完成或未填寫結果的驗收項目')
+}

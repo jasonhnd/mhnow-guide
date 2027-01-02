@@ -6,6 +6,12 @@
 
 請勿將憑證、帳號資料、私人訊息或未遮蔽的截圖放入公開倉庫。安全問題請以私密方式聯絡維護者，公開 Issue 僅記錄可安全揭露的範圍。
 
+## 開發前決定交付範圍
+
+一般需求、改善既有功能、補資料與修訂文件，使用日常 Issue 表單並升小版本，不必建立 GitHub Milestone。即使一次補齊整批攻略，仍按小版本處理。
+
+若要交付新的核心玩家流程，先依[版本規則](docs/ROADMAP.md)建立[產品里程碑主 Issue](https://github.com/jasonhnd/mhnow-guide/issues/new?template=milestone.yml)，填妥三個規劃欄位，指派至以目標版號命名的 GitHub Milestone。各階段子任務用自己的 Issue 和小版本，完成全部驗收才用交付 PR 關閉主 Issue。
+
 ## 分支和提交
 
 以下以編號 123 的素材修正為例，請換成實際編號。外部貢獻者可從自己的分支副本提出 PR。
@@ -19,7 +25,7 @@ npm ci
 選擇 `feat/`、`fix/`、`data/`、`docs/` 或 `chore/`。分支名稱接上 Issue 編號與英文短名。一次 PR 聚焦一個可獨立驗收的需求。提交訊息以繁體中文說明目的，如 `fix: 修正生產階段重複計算的龍骨 (#123)`。
 
 1. 在分支內修改檔案，依[版本規則](docs/ROADMAP.md)選擇升版幅度。版號只調整一次，後續修訂沿用同一版號。
-2. 執行 `npm version patch --no-git-tag-version` 或 `npm version minor --no-git-tag-version`。檢查套件與鎖定檔差異，避免帶入無關更新。
+2. 預設執行 `npm version patch --no-git-tag-version`。只有交付完整產品里程碑時才執行 `npm version minor --no-git-tag-version`。檢查套件與鎖定檔差異，避免帶入無關更新。
 3. 在 CHANGELOG 最前面新增 `## [版號] - YYYY-MM-DD`，用條列說明使用者看得到的影響，附上 `#123`。保留舊版紀錄。
 4. 執行 `npm test`、`npm run build`、`npm run preview`。測試受影響頁面與一條未受影響的舊連結。
 5. 逐一加入變更，檢查 `git diff --cached --check` 和 `git diff --cached`，提交後執行 `git push -u origin HEAD`。不要推送至 main。
@@ -33,6 +39,19 @@ npm ci
 ## 建立 PR
 
 在說明中獨立寫一行 `Closes #123`，並附上操作步驟、修正前後差異、資料依據、升版理由、預覽驗證與回復方式。PR 要以 main 為目標。若變更涉及部署設定，先將預期變動、影響與回復步驟記入 PR，執行後補上驗證結果。
+
+### 中版本交付 PR
+
+主 Issue 必須屬於開啟中且名稱與目標版號相同的 GitHub Milestone。保留表單產生的三級標題 `### 玩家目標`、`### 交付範圍`、`### 驗收條件`。交付 PR 第一條 `Closes` 指向主 Issue。說明中另列下方段落，將範例換成逐條驗收的實測結果與證據。
+
+```md
+### 里程碑驗收結果
+
+- [x] 儲存配裝後重新整理，仍可開啟同一組六件裝備。附測試名稱或預覽連結。
+- [x] 切換武器後核對技能清單，畫面與已確認的測試案例相符。附操作紀錄。
+```
+
+範例僅示範格式。未驗收的項目保留 `- [ ]`，不可合併。若只更新了 Issue 或 Milestone，請同步更新 PR 說明以重新觸發檢查。
 
 ### 合併前檢查
 

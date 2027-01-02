@@ -3,6 +3,9 @@ description: 提出功能改善、文件、建置與部署需求
 title: "[需求] "
 labels: ["enhancement"]
 body:
+  - type: markdown
+    attributes:
+      value: 日常功能優化、資料更新與修正一律升小版本。規劃完整的核心玩家任務時請使用「產品里程碑」表單。
   - type: textarea
     id: need
     attributes:

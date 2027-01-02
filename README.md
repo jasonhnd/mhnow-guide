@@ -66,7 +66,7 @@ npm run dev
 
 | 指令 | 用途 |
 | --- | --- |
-| `npm test` | 檢查對戰搜尋、部位、分頁、最近目標、配裝缺項、實戰證據分級、投稿比對、匯出、版本遞增、Issue 連結、變更紀錄及穩定版門檻 |
+| `npm test` | 檢查對戰搜尋、部位、分頁、最近目標、配裝缺項、實戰證據分級、投稿比對、匯出、版本遞增、產品里程碑、Issue 連結、變更紀錄及穩定版門檻 |
 | `npm run check` | 檢查魔物、圖片、攻略、武器和實戰資料之間的關聯 |
 | `npm run build` | 先檢查資料，再建置至 `dist/` 並產生 `version.json` |
 | `npm run preview` | 預覽上一次建置的靜態網站 |
@@ -83,6 +83,10 @@ npm run dev
 | `Rental.jsx`、`Winter.jsx`、`InsectTactics.jsx`、`WeaponTactics.jsx` | 體驗裝、活動與各武器打法 |
 | `public/beasts/`、`public/items/` | 隨網站發佈的本機圖片 |
 | `scripts/`、`.github/` | 資料檢查、驗收測試、Issue 表單與工作流程 |
+
+## 版本管理
+
+自 v0.6.1 起，功能優化、輔助功能、資料更新及維護都升小版本。中版本只在事先規劃的產品里程碑通過整體驗收時發佈。大版本 1.0.0 仍需通過六項穩定版驗收。詳見[版本規則](docs/ROADMAP.md)與[發佈流程](docs/RELEASE.md)。
 
 ## 如何參與
 
