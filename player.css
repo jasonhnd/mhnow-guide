@@ -175,3 +175,14 @@ header .headSearch+button{margin-left:0}
 .bookFooter{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:978px;margin:auto;padding:10px 16px 18px;border-top:1px solid #cdd6c9;color:#605e54;font-size:14px}
 .bookFooter a{min-height:44px;flex:none;font-size:15px;color:#125e51}
 @media(max-width:380px){.bookFooter{padding-inline:10px;font-size:13px}.bookFooter a{font-size:14px}}
+
+/* 最新版本提示 */
+.updateNotice{display:flex;gap:12px;align-items:center;padding:10px 13px;margin-top:12px;min-height:48px;border:1px solid #d9c798;border-radius:12px;background:#fff6dc;color:#493817;font-size:15px;line-height:1.5}
+.updateNotice:hover{background:#ffedbb}
+.updateNotice span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:750;color:#78480e}
+.updateNotice strong{flex:1;overflow-wrap:anywhere}
+.updateNotice>svg{color:#82551b}
+@media(max-width:580px){
+ .updateNotice{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 6px}
+ .updateNotice>svg{grid-column:2;grid-row:1/3}
+}
