@@ -1,0 +1,31 @@
+name: 產品里程碑
+description: 規劃中版本要交付的完整玩家任務與驗收條件
+title: "[里程碑] "
+labels: ["release"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        開發前建立主 Issue，並由維護者指派到以目標版號命名的 GitHub Milestone。
+        日常優化、資料新增或勘誤與分批交付請另開一般 Issue，採用小版本。
+  - type: textarea
+    id: goal
+    attributes:
+      label: 玩家目標
+      description: 哪類玩家目前遇到什麼困難？交付後能完整完成哪個核心任務？
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 交付範圍
+      description: 說明包含與排除的流程、資料及對既有使用者的影響。有子任務時列出對應 Issue。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 驗收條件
+      description: 逐項寫出可重現的操作、預期結果及驗證方法，交付 PR 需逐條提供結果。
+    validations:
+      required: true

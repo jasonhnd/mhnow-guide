@@ -2,11 +2,11 @@
 
 ## 發佈路徑
 
-1. 在 Issue 確認範圍和驗收條件，於專用分支修改內容，依[版本規則](ROADMAP.md)更新版號與 CHANGELOG。
-2. PR 觸發[驗證工作流程](../.github/workflows/verify.yml)。GitHub 檢查資料、版本與建置，Cloudflare Pages 產生分支預覽。核對預覽內容、解決討論，再合併至 main。
+1. 在 Issue 確認範圍和驗收條件，於專用分支修改內容，依[版本規則](ROADMAP.md)更新版號與 CHANGELOG。日常功能優化及資料更新預設升小版本。只有完成產品里程碑的交付 PR 可升中版本。
+2. PR 觸發[驗證工作流程](../.github/workflows/verify.yml)。GitHub 檢查資料、版本與建置。中版本還會核對主 Issue、GitHub Milestone 及 PR 驗收結果。Cloudflare Pages 產生分支預覽。核對預覽內容、解決討論，再合併至 main。
 3. Cloudflare Pages 從儲存庫根目錄執行 `npm run build` 並發佈 `dist`。正式分支為 main。不要手動將預覽分支設成正式版本。
 4. [版本發佈流程](../.github/workflows/release.yml)比對兩個公開網址的 `version.json`。只有版號與完整 Git SHA 皆相符，且提交仍是 main 最新版本時，才建立標籤及 Release。0.x 會標為預發行版。
-5. 核對 [GitHub Actions](https://github.com/jasonhnd/mhnow-guide/actions)、[版本列表](https://github.com/jasonhnd/mhnow-guide/releases)及實際頁面。上一版完成發佈前，請勿合併下一個 PR。
+5. 核對 [GitHub Actions](https://github.com/jasonhnd/mhnow-guide/actions)、[版本列表](https://github.com/jasonhnd/mhnow-guide/releases)及實際頁面。中版本確認雙站、標籤及 Release 均正確後才關閉對應的產品里程碑。上一版完成發佈前，請勿合併下一個 PR。
 
 正式服務與預覽狀態分開管理。合併會啟動網站部署，Release 驗證失敗時不會自動撤回已上線的內容。
 
@@ -31,6 +31,7 @@ git tag --points-at HEAD
 
 ## 故障處理
 
+- **中版本驗證失敗**　先核對是否屬於日常工作。若是，依 main 改用小版本並同步套件、鎖定檔及更新紀錄。若是里程碑交付，補齊主 Issue 與逐項驗收結果，核對 Milestone 標題和狀態，再更新 PR 說明。
 - **推送後沒有部署**　確認 GitHub 的 Cloudflare Workers and Pages 應用程式可存取本庫，Pages 的正式分支是 main，且自動部署已開啟。只授權必要儲存庫。
 - **資料檢查失敗**　檢查日誌中的魔物代號、武器名稱與圖片路徑。修正原分支並重新推送，保留檢查。
 - **站點版本不同**　核對 Pages 部署所用提交、正式網域綁定、DNS 與快取。等待兩處同步再重跑發佈工作，不要移動已存在的標籤。
