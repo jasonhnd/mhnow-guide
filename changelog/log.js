@@ -1,3 +1,4 @@
+import {observeLatestRelease} from '../releaseRead.mjs'
 import map from '../searchMap.json'
 
 const search = document.querySelector('input')
@@ -64,3 +65,4 @@ jump.addEventListener('change', () => {
 window.addEventListener('hashchange', focusVersion)
 filter()
 focusVersion()
+observeLatestRelease(entries[0].node)

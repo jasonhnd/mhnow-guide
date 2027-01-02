@@ -1,6 +1,7 @@
 import {CoverageLink} from './Coverage.jsx'
-import React,{useState,useEffect,useRef} from 'react'
-import {Search,BookOpen,Swords,Layers3,Compass,Shield,MapPin,Star,Target,Pickaxe,Eye,ChevronDown,LibraryBig,PawPrint,ScrollText,Bookmark,ShieldCheck} from 'lucide-react'
+import {hasReadRelease,subscribeToReads} from './releaseRead.mjs'
+import React,{useState,useEffect,useRef,useSyncExternalStore} from 'react'
+import {Megaphone,ChevronRight,Search,BookOpen,Swords,Layers3,Compass,Shield,MapPin,Star,Target,Pickaxe,Eye,ChevronDown,LibraryBig,PawPrint,ScrollText,Bookmark,ShieldCheck} from 'lucide-react'
 import monsters from './monsters.json'
 import manual from './manual.json'
 import db from './gear.json'
@@ -66,6 +67,17 @@ function Entries({norm,open,Art,q}){
  {!duel.type&&!hasBuild(hit)&&!targets.length&&!paths.length&&!drops.length&&!eq.length&&<p className="bookEmpty">沒有相符結果，試試較短的名稱或技能關鍵字。</p>}
  </div>
 }
+const update=__HANDBOOK_UPDATE__
+const updateRead=()=>hasReadRelease(update.id)
+function UpdateNotice(){
+ const read=useSyncExternalStore(subscribeToReads,updateRead)
+ if(read)return null
+ return <a className="updateNotice" href={'/changelog/#'+update.id}>
+  <span><Megaphone size={16} aria-hidden="true"/>新版 {update.id}</span>
+  <strong>{update.summary}</strong>
+  <ChevronRight size={18} aria-hidden="true"/>
+ </a>
+}
 function Home(props){
  const [q,change]=useState(params.get('search')||'')
  const [saved]=useMarks()
@@ -73,6 +85,7 @@ function Home(props){
  return <div className="bookHome">
  <SearchBox {...{q,set}} focus={params.has('search')&&!q} placeholder="搜尋魔物、武器、配裝或素材"/>
  {q.trim()?<><button className="clearSearch" onClick={()=>set('')}>清除搜尋</button><Entries {...props} q={q}/></>:<>
+ <UpdateNotice/>
  <BaseCamp saved={saved} favs={props.favs}/>
  <div className="chapterPair"><div><Title icon={Compass} href="?guide=hunt" link="狩獵指南">實戰課題</Title>
  <ReadLinks list={[[weapon('操蟲棍'),'操蟲棍如何維持強化？','獵蟲耐力與回收'],['?guide=time','75 秒裡能打多久？','輸出時間試算'],['?guide=crit','弱點和會心怎麼搭配？','傷害試算']]}/></div>

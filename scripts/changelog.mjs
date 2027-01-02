@@ -48,6 +48,13 @@ export function parseLog(source, version) {
   return releases
 }
 
+// 首頁只需要純文字摘要，連結指向該版，其餘內容留在更新頁。
+export function latestNotice(source, version) {
+  const [{ number, title }] = parseLog(source, version)
+  const summary = title.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replaceAll('`', '')
+  return { id:'v' + number, summary }
+}
+
 function article({ number, date, title, groups, related }, latest) {
   const [y,m,d] = date.split('-').map(Number)
   return `<article id="v${number}" tabindex="-1">
