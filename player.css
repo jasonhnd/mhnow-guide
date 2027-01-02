@@ -166,3 +166,8 @@ header .headSearch+button{margin-left:0}
  .combatSteps .activeStep p+p{padding:9px 11px;border-radius:9px;background:#edf4ee}
 }
 @media(max-width:350px){.stepChoices button{font-size:14px}}
+.tacticHead{scroll-margin-top:10px}
+@media(max-width:720px){
+ .playbook .tacticMenu button{min-height:44px}
+ .huntPage :is(a,button,select,summary){scroll-margin-top:var(--dock-gap)}
+}
