@@ -24,12 +24,12 @@ export function CoverageLink({mode='sets'}){
 function Status({missing}){
  return missing.length?<div className="auditGap"><b>待查</b> {missing.join('、')}</div>:<div className="auditOK">查證欄位齊備</div>
 }
-const aliases={'薔薇棘棍（圖鑑生產名）':'薔薇棘棍','琥珀曲棍‧改':'琥珀曲棍','禮物包裝弓':'包裝禮物弓'}
+export const gearAlias={'薔薇棘棍（圖鑑生產名）':'薔薇棘棍','琥珀曲棍‧改':'琥珀曲棍','禮物包裝弓':'包裝禮物弓'}
 const byId=Object.fromEntries(Object.values(db.items).map(item=>[item.id,item]))
 function Pieces({items,drifts,open,ids}){
  function part(name,i){
   if(!name)return '待查'
-  const item=ids?ids.map(id=>byId[id]).find(item=>item.slot===i):db.items[aliases[name]||name]
+  const item=ids?ids.map(id=>byId[id]).find(item=>item.slot===i):db.items[gearAlias[name]||name]
   return item?<button onClick={()=>open(item)} aria-label={'查看'+name+'裝備詳情'}>{name}</button>:name
  }
  return <dl className="auditGear">{slots.map((s,i)=><div key={s}><dt>{s}</dt><dd className={!items[i]?'unknown':''}>{part(items[i],i)}{i>0&&drifts&&<small>{drifts[i-1]}</small>}</dd></div>)}</dl>

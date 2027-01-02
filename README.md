@@ -4,9 +4,18 @@
 
 這是一份以手機閱讀為主的繁體中文非官方攻略。**目前為 0.x 開發預覽版。** 已有成績的狩獵不一定有完整配裝。只有在來源能辨識裝備、技能與動作時，才可將它們標示為已查證。
 
+## 從狩獵到強化
+
+1. **準備開打**　在首頁選魔物和慣用武器，或同時輸入[獄狼龍 操蟲棍](https://mhnow.bnps.io/?search=獄狼龍%20操蟲棍)。點「看打法」先看起手打點。手機上可切換站位、看招與閃避、爆發時機。
+2. **找同場配裝**　點「實戰」看玩家成績。只有計時時可切回基本打法。想找遊戲內選單，請用[配裝手冊](https://mhnow.bnps.io/?builds=1)篩選「體驗組合」。
+3. **確認打點與掉落**　「部位」按傷害類型排列肉質。「素材裝備」可按魔物星級篩選，並查看部位追加報酬與可製作裝備。
+4. **試算強化**　點武器或防具，用詳情頂端的「階級」及「素材」快速定位。可點素材名稱反查來源，再用瀏覽器返回。要跨次使用同一階級請點「記住階級」。
+
+首頁會在本機保留最近五隻大型魔物及手動選擇的武器。切回「依魔物建議」即可恢復按魔物選擇。分享連結指定的武器優先，開啟連結不會覆寫慣用武器。
+
 ## 十星操蟲棍實戰
 
-[這次新增的 35 場](https://mhnow.bnps.io/?monsters=1&runs=new)可直接在魔物頁查看五件防具、逐件漂移、連招與攻擊時機。想看覺蟲擊可從[獄狼龍 24 秒](https://mhnow.bnps.io/?monster=stygianzinogre&fight=操蟲棍&run=359#runs)開始，想看沒有漂移的打法可看[恐暴龍 63 秒](https://mhnow.bnps.io/?monster=deviljho&fight=操蟲棍&run=340#runs)。兩場都是玩家實戰。
+[v0.2.4 新增的 35 場](https://mhnow.bnps.io/?coverage=runs&updated=0.2.4)可直接在魔物頁查看五件防具、逐件漂移、連招與攻擊時機。想看覺蟲擊可從[獄狼龍 24 秒](https://mhnow.bnps.io/?monster=stygianzinogre&fight=操蟲棍&run=359#runs)開始，想看沒有漂移的打法可看[恐暴龍 63 秒](https://mhnow.bnps.io/?monster=deviljho&fight=操蟲棍&run=340#runs)。兩場都是玩家實戰。
 
 ## 查詢指南
 
@@ -19,7 +28,7 @@
 | [附配裝的實戰紀錄](https://mhnow.bnps.io/?monsters=1&runs=full) | 依魔物、武器或玩家篩選，檢視成績與證據 |
 | [武器](https://mhnow.bnps.io/?weapon=all) | 14 類武器操作、攻擊節奏與輸出時機 |
 | [裝備](https://mhnow.bnps.io/?library=1) | 點選武器或防具，設定目前與目標階級，試算逐級素材 |
-| [配裝](https://mhnow.bnps.io/?kit=1) | 官方範例、體驗紀錄、玩家轉錄與打法分析 |
+| [配裝](https://mhnow.bnps.io/?builds=1) | 官方範例、體驗紀錄、玩家轉錄與打法分析 |
 | [指南](https://mhnow.bnps.io/?guide=hunt) | 狩獵核心機制與操作說明 |
 
 查證簿使用網址保留篩選與頁碼。[v0.2.3 查證報告](docs/coverage-v0.2.3.md)列出 [127 場核對結果](https://mhnow.bnps.io/?coverage=runs&updated=0.2.3)，包括原先缺動作與時機的 98 場。新增[土砂龍斬擊斧](https://mhnow.bnps.io/?archive=1&rental=barroth-sa)、[嵐龍長槍](https://mhnow.bnps.io/?archive=1&rental=amatsu-lance)及[嵐龍太刀](https://mhnow.bnps.io/?archive=1&rental=amatsu-ls)的體驗面板。
@@ -45,7 +54,7 @@ npm run dev
 
 | 指令 | 用途 |
 | --- | --- |
-| `npm test` | 檢查配裝缺項、實戰證據分級、投稿比對、匯出、版本遞增、Issue 連結、變更紀錄及穩定版門檻 |
+| `npm test` | 檢查對戰搜尋、部位、分頁、最近目標、配裝缺項、實戰證據分級、投稿比對、匯出、版本遞增、Issue 連結、變更紀錄及穩定版門檻 |
 | `npm run check` | 檢查魔物、圖片、攻略、武器和實戰資料之間的關聯 |
 | `npm run build` | 先檢查資料，再建置至 `dist/` 並產生 `version.json` |
 | `npm run preview` | 預覽上一次建置的靜態網站 |

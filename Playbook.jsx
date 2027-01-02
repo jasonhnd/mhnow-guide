@@ -16,10 +16,17 @@ function Situation({plan}){
 export default function Playbook({kind,plan}){
  const id=React.useId()
  const [mode,setMode]=useState(0)
- const [expanded,expand]=useState(true)
+ const [expanded,expand]=useState(false)
+ function toggle(event){
+  const heading=event.currentTarget
+  expand(!expanded)
+  if(!expanded&&matchMedia('(max-width: 720px)').matches){
+   requestAnimationFrame(()=>heading.scrollIntoView({block:'start'}))
+  }
+ }
  return <section className={'tactics tactics-'+kind} aria-label="配裝打法分析">
-  <button className="tacticHead" aria-expanded={expanded} aria-controls={id} onClick={()=>expand(!expanded)}>
-   <span><small><Crosshair size={16}/>{plan.label||"配裝解析 · 實戰建議"}</small><strong>{plan.focus}</strong></span>
+  <button className="tacticHead" aria-expanded={expanded} aria-controls={id} onClick={toggle}>
+   <span><small><Crosshair size={16}/>{plan.label||"配裝解析 · 實戰建議"} · {expanded?'收合':'展開打法'}</small><strong>{plan.focus}</strong></span>
    {expanded?<ChevronUp size={20}/>:<ChevronDown size={20}/>}
   </button>
   <div id={id} className="playbook" hidden={!expanded}>

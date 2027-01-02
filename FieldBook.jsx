@@ -1,13 +1,15 @@
 import {CoverageLink} from './Coverage.jsx'
-import React,{useState} from 'react'
+import React,{useState,useEffect,useRef} from 'react'
 import {Search,BookOpen,Swords,Layers3,Compass,Shield,MapPin,Star,Target,Pickaxe,Eye,ChevronDown,LibraryBig,PawPrint,ScrollText,Bookmark,ShieldCheck} from 'lucide-react'
 import monsters from './monsters.json'
 import manual from './manual.json'
 import db from './gear.json'
 import {MatIcon} from './Material.jsx'
 import './field.css'
-import {RunIndex,RunBanner} from './Runs.jsx'
+import {RunIndex,RunBanner,MonsterRuns} from './Runs.jsx'
 import Matchup,{initial} from './Matchup.jsx'
+import {BaseCamp,Builds,FoundBuilds,hasBuild,remember,runInfo,WeaponChoice,saveWeapon} from './Player.jsx'
+import {searchHunt,huntView,replaceFilters} from './player.mjs'
 import {damage} from './combat.js'
 
 const params=new URLSearchParams(location.search),all=Object.values(db.items),gear=Object.fromEntries(all.map(i=>[i.id,i]))
@@ -27,7 +29,7 @@ const lookup=(s,norm)=>str=>s.trim().split(/\s+/).every(t=>norm(str).includes(no
 const gearTitle=i=>i.key==='winter-25'?'禮物包裝弓':i.name
 function Icon({m}){return <img className="fieldIcon" src={art(m)} alt="" width="60" height="60"/>}
 function Title({icon:I,children,href,link}){return <div className="bookTitle"><h2><I size={20}/>{children}</h2>{href&&<a href={href}>{link}</a>}</div>}
-function SearchBox({q,set,placeholder}){return <label className="bookSearch"><Search size={21}/><input value={q} onChange={e=>set(e.target.value)} aria-label={placeholder} type="search" placeholder={placeholder}/></label>}
+function SearchBox({q,set,placeholder,focus}){return <label className="bookSearch"><Search size={21}/><input autoFocus={focus} value={q} onChange={e=>set(e.target.value)} aria-label={placeholder} type="search" placeholder={placeholder}/></label>}
 function Choices({label,list,selected,choose}){return <div role="group" aria-label={label} className="bookChoice">{list.map(([k,v])=><button key={k} aria-pressed={k===selected} onClick={()=>choose(k)}>{v}</button>)}</div>}
 function Filter({label,value,options,set}){return <label className="bookFilter"><select aria-label={label} value={value} onChange={e=>set(e.target.value)}><option value="">{label}</option>{options.map(n=><option key={n}>{n}</option>)}</select><ChevronDown size={15}/></label>}
 function Weak({m}){return <span className="weakLine">{m.small?m.mats[0][0]:m.weak.map(x=><b key={x} className={'weak'+x}>{x}</b>)}</span>}
@@ -40,35 +42,37 @@ export function GearRefs({i}){
 function ReadLinks({list}){return <div className="readList">{list.map(([href,title,tag])=><a href={href} key={href}><span>{title}</span><small>{tag}</small></a>)}</div>}
 function Entries({norm,open,Art,q}){
  const hit=lookup(q,norm)
+ const duel=searchHunt(q,norm,large,types)
  const targets=monsters.filter(m=>hit(m.name+' '+m.species+' '+m.area.join(' ')+' '+m.weak.join(' ')))
  const paths=types.filter(n=>hit(n+' '+manual[n].core+' '+manual[n].action.join(' ')))
  const drops=Object.keys(materialIndex).filter(hit)
- const eq=all.filter(i=>hit([i.name,i.end,i.base,i.type,i.series,i.sk,i.skills?.map(s=>s[1]).join(' ')].filter(Boolean).join(' ')))
+ const eq=all.filter(i=>hit([gearTitle(i),i.name,i.ele,i.end,i.base,i.type,i.series,i.sk,i.skills?.map(s=>s[1]).join(' ')].filter(Boolean).join(' ')))
  return <div className="foundBook">
- {!!paths.length&&<><Title icon={Swords}>武器操作</Title><div className="bookChoice">{paths.map(n=><a href={weapon(n)} key={n}>{n}</a>)}</div></>}
+ {!!duel.matches.length&&<><Title icon={Target}>對戰攻略</Title>
+ <div className="beastDeck">{duel.matches.map(m=><div key={m.id} className="duel"><Icon m={m}/><div><strong>{m.name} · {duel.type}</strong>
+ <div><a href={url({monster:m.id,fight:duel.type})}>看打法</a><a href={url({monster:m.id,fight:duel.type,view:'runs'})}>{runInfo(m,duel.type)}</a></div></div></div>)}</div></>}
+ {duel.type&&!duel.matches.length&&<div className="bookChoice"><a href={weapon(duel.type)}>{duel.type}操作</a><a href={url({monsters:1,runs:'full',type:duel.type})}>完整實戰</a><a href={url({builds:1,type:duel.type})}>配裝手冊</a></div>}
+ {!duel.type&&!!paths.length&&<><Title icon={Swords}>武器操作</Title><div className="bookChoice">{paths.map(n=><a href={weapon(n)} key={n}>{n}</a>)}</div></>}
  {!!targets.length&&<><Title icon={PawPrint} href={hunt({find:q})} link={'全部 '+targets.length}>魔物</Title><Deck list={targets.slice(0,6)}/></>}
  {!!drops.length&&<><Title icon={Pickaxe} href={hunt({find:q})} link="查素材來源">狩獵素材</Title><div className="dropLinks">{drops.slice(0,8).map(n=><a key={n} href={url({material:n})}><MatIcon name={n}/>{n}</a>)}</div></>}
+ <FoundBuilds {...{hit,q,Art}}/>
  {!!eq.length&&<><Title icon={Shield} href={url({library:1,q})} link="搜尋裝備圖鑑">相關裝備</Title><GearRows {...{open,Art}} list={eq.slice(0,8)}/></>}
- {!targets.length&&!paths.length&&!drops.length&&!eq.length&&<p className="bookEmpty">沒有相符結果，試試較短的名稱或技能關鍵字。</p>}
+ {!duel.type&&!hasBuild(hit)&&!targets.length&&!paths.length&&!drops.length&&!eq.length&&<p className="bookEmpty">沒有相符結果，試試較短的名稱或技能關鍵字。</p>}
  </div>
 }
-const focus=['violetmizutsune','daimyohermitaur','acidicglavenus'].map(k=>byName[k])
 function Home(props){
- const [q,set]=useState('')
- const paths=[['?monsters=1',PawPrint,'魔物圖鑑',large.length+' 大型 · '+(monsters.length-large.length)+' 小型'],['?weapon=all',Swords,'武器操作','14 類實戰教學'],['?library=1',Shield,'裝備圖鑑','828 武器 · 400 防具'],['?kit=1',Layers3,'配裝手冊','官網範例與體驗裝']]
+ const [q,change]=useState(params.get('search')||'')
+ const [saved]=useMarks()
+ const set=v=>{change(v);replaceFilters({search:v})}
  return <div className="bookHome">
- <SearchBox {...{q,set}} placeholder="搜尋魔物、武器、技能或狩獵素材"/>
- {q.trim()?<Entries {...props} q={q}/>:<>
- <div className="frontSpread">
- <a className="coverStory" href={beast(focus[0])} style={{backgroundImage:'url('+cover(focus[0])+')'}}><div><small>季度 12　／　狩獵焦點</small><h2>焰狐龍</h2><p>躲過追蹤泡泡，瞄準白焰解除攻勢</p><span>閱讀討伐攻略</span></div></a>
- <div className="gateGrid">{paths.map(([href,I,n,s])=><a href={href} key={n}><I/><div><strong>{n}</strong><small>{s}</small></div></a>)}</div></div>
- <RunBanner/><CoverageLink mode="pairs"/>
- <Title icon={Target} href="?monsters=1" link="查看全部魔物">選擇狩獵目標</Title>
- <div className="spotGrid">{['acidicglavenus','daimyohermitaur','amatsu','espinas','zinogre','rathalos'].map(k=>{const m=byName[k];return <a key={k} href={beast(m)}><img src={cover(m)} alt=""/><span><strong>{m.name}</strong><Weak m={m}/></span></a>})}</div>
+ <SearchBox {...{q,set}} focus={params.has('search')&&!q} placeholder="搜尋魔物、武器、配裝或素材"/>
+ {q.trim()?<><button className="clearSearch" onClick={()=>set('')}>清除搜尋</button><Entries {...props} q={q}/></>:<>
+ <BaseCamp saved={saved} favs={props.favs}/>
  <div className="chapterPair"><div><Title icon={Compass} href="?guide=hunt" link="狩獵指南">實戰課題</Title>
  <ReadLinks list={[[weapon('操蟲棍'),'操蟲棍如何維持強化？','獵蟲耐力與回收'],['?guide=time','75 秒裡能打多久？','輸出時間試算'],['?guide=crit','弱點和會心怎麼搭配？','傷害試算']]}/></div>
  <div><Title icon={ScrollText} href="?archive=1" link="活動紀錄">素材與配裝</Title>
  <ReadLinks list={[[url({material:'龍玉碎片'}),'哪些魔物會掉龍玉碎片？','查看星級'],[url({library:1,mode:'活動減免紀錄'}),'活動裝備強化用量','7 件紀錄'],['?winter=rush','冬日祭三把武器','6 種風格']]}/></div></div>
+ <RunBanner/><CoverageLink mode="pairs"/>
  <p className="sourceNote">大型魔物與圖像依 <a href="https://monsterhunternow.com/zh/monsters" rel="noreferrer" target="_blank">官方圖鑑</a>，小型魔物參考社群資料。攻略為依機制整理的實戰建議。資料整理於 2027.01.01。</p>
  </>}
  </div>
@@ -79,9 +83,8 @@ function List({norm}){
  const [saved,star]=useMarks()
  const hit=lookup(f.find,norm)
  const result=monsters.filter(m=>(!f.group||({big:!m.small,small:m.small,elder:m.species==='古龍種',rift:m.mats.some(r=>r[3]),fav:saved.includes(m.id)})[f.group])&&(!f.zone||m.area.includes(f.zone))&&(!f.weak||m.weak.includes(f.weak))&&(!f.species||m.species===f.species)&&hit([m.name,m.species,...m.area,...m.weak,...m.parts.map(p=>p[0]),...m.mats.map(r=>r[0])].join(' ')))
- return <><Title icon={PawPrint}>魔物圖鑑</Title>
+ return <><Title icon={PawPrint} href="?monsters=1&runs=1" link="玩家實戰">魔物圖鑑</Title>
  <div className="bookBlock">
- <RunBanner/><CoverageLink mode="pairs"/>
  <SearchBox q={f.find} set={find=>update({find})} placeholder="搜尋魔物、可破壞部位或掉落素材"/>
  <Choices label="魔物分組" selected={f.group} choose={group=>update({group,species:'',weak:group==='small'?'':f.weak,zone:group==='elder'?'':f.zone})} list={[[ '', '全部'],['big','大型'],['elder','古龍'],['small','小型'],['rift','突變素材'],['fav','收藏']]}/>
  <div className="filterRow">{[['weak','弱點屬性',el],['zone','出現區域',['森林','沙漠','沼澤','雪原','火山']],['species','種族',[...new Set(large.map(m=>m.species))]]].map(([k,label,options])=><Filter key={k} {...{label,options}} value={f[k]} set={value=>update({[k]:value})}/>)}</div></div>
@@ -96,7 +99,7 @@ function useMarks(){
  function star(id){let v=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];set(v);try{localStorage.setItem(key,JSON.stringify(v))}catch{}}
  return [saved,star]
 }
-function Mark({m,saved,star}){return <button className="bookStar" aria-label={'收藏'+m.name} aria-pressed={saved.includes(m.id)} onClick={()=>star(m.id)}><Star size={19} fill={saved.includes(m.id)?'currentColor':'none'}/></button>}
+function Mark({m,saved,star}){return <button className="bookStar" aria-label={(saved.includes(m.id)?'取消收藏':'收藏')+m.name} aria-pressed={saved.includes(m.id)} onClick={()=>star(m.id)}><Star size={19} fill={saved.includes(m.id)?'currentColor':'none'}/></button>}
 function Bonus({m,name}){
  const target=[...new Set(m.zones?.filter(z=>z[5].includes(name)).map(z=>z[0]))]
  return target.length?<small className="hitMat">部位追加 · {target.join('、')}</small>:null
@@ -125,35 +128,73 @@ function FindMaterial({name}){
  <div className="beastDeck">{list.map(m=>{const r=m.mats.find(d=>d[0]===name);return <a key={m.id} className="beastMini" href={beast(m)}><Icon m={m}/><span><strong>{m.name}</strong><small>{m.area.join('、')||'特殊狩獵'}</small><b className="hitMat">{m.small?'小型魔物':(r[3]?'次元突變 · ':'')+'★'+Math.max(m.min,r[2])+' 起'}</b><Bonus m={m} name={name}/></span></a>})}</div></>
 }
 function Hunt({m,open,Art}){
- const [level,setLevel]=useState(10),[part,change]=useState('all'),[saved,star]=useMarks()
+ const [level,setLevel]=useState(()=>{
+  const n=Number(params.get('stars'))
+  return Number.isInteger(n)&&n>=m.min&&n<=10?n:10
+ })
+ const [part,change]=useState(['arms','armor'].includes(params.get('craft'))?params.get('craft'):'all')
+ const [saved,star]=useMarks()
  const [t,select]=useState(()=>initial(m)),[mode,setMode]=useState(()=>damage(t))
- function changeType(value){select(value);setMode(damage(value))}
+ const [page,show]=useState(()=>m.small?'fight':huntView(params,location.hash))
+ const dock=useRef(null)
+ function revealPanel(){
+  const anchor=dock.current
+  if(anchor&&anchor.getBoundingClientRect().top<=parseFloat(getComputedStyle(anchor).scrollMarginTop)){
+   requestAnimationFrame(()=>anchor.scrollIntoView({block:'start'}))
+  }
+ }
+ useEffect(()=>{
+  remember(m)
+  if(!m.small)replaceFilters({view:page,fight:t})
+ },[m])
+ function changeType(value){
+  if(value===t)return
+  revealPanel();select(value);setMode(damage(value));saveWeapon(value)
+  replaceFilters({fight:value,run:null,view:page})
+ }
+ function switchPage(view){
+  show(view);replaceFilters({view,fight:t})
+  revealPanel()
+ }
+ const fight=m.small||page==='fight',loot=m.small||page==='loot'
  const made=m.gear.map(id=>gear[id])
  const shown=made.filter(i=>part==='all'||(part==='armor')===!!i.slot)
  const drop=m.mats.filter(r=>r[2]<=level)
  const canUse=m.small?all.filter(i=>db.recipes[i.recipe]?.some(r=>r[m.mats[0][0]])):[]
  return <article className="huntPage">
- <div className="bookMeta"><a className="crumb" href="?monsters=1">魔物圖鑑</a><Mark {...{m,saved,star}}/></div>
- <div className={'huntHead'+(m.small?' little':'')}>
- {!m.small&&<img className="huntPhoto" src={cover(m)} alt={m.name}/>}
- <div className="huntMain"><div className="huntID"><Icon m={m}/><div><small>{m.small?'小型魔物':m.species+'　·　★'+m.min+' 起'}</small><h2>{m.name}</h2></div></div>
- <div className="bookFacts"><span>出現區域</span><b>{m.area.join('、')||'特殊狩獵'}</b>
- {!m.small&&<><span>攻擊屬性</span><b>{m.attack.join('、')||'無'}</b><span>弱點屬性</span><Weak m={m}/></>}</div>
- </div></div>
- <Matchup {...{m,t,open,Art,owners}} select={changeType}/>
- {!m.small&&<><Title icon={Target}>討伐要點</Title>
+ <div className="huntTop">
+ <a href="?monsters=1" className="crumb">‹ 魔物圖鑑</a>
+ <WeaponChoice t={t} m={m} set={changeType}/><Mark {...{m,saved,star}}/>
+ </div>
+ <div className={'targetBanner'+(m.small?' tiny':'' )}>
+ {!m.small&&<img alt="" className="missionArt" src={cover(m)} fetchPriority="high"/>}
+ <div><small>{m.small?'小型魔物':m.species+' · ★'+m.min+' 起'}</small><h2>{m.name}</h2>
+ {!m.small&&<div className="weakLine">弱點 <Weak m={m}/></div>}</div>
+ <Icon m={m}/></div>
+ <div className="habitat"><MapPin size={15}/>{m.area.join('、')||'特殊狩獵'}{!m.small&&<span>攻擊 · {m.attack.join('、')||'無'}</span>}</div>
+ {!m.small&&<><div className="panelAnchor" ref={dock}/><div className="huntDock" role="group" aria-label="攻略分頁">
+ {[['fight','打法'],['runs','實戰'],['parts','部位'],['loot','素材裝備']].map(([v,label])=><button key={v} aria-pressed={page===v} onClick={()=>switchPage(v)}>{label}</button>)}</div></>}
+ {page==='runs'&&<MonsterRuns {...{m,t,Art,open}} select={changeType} back={()=>switchPage('fight')}/>}
+ {fight&&<Matchup key={t} {...{m,t,open,Art,owners}} select={changeType} viewRuns={()=>switchPage('runs')}/>}
+ {fight&&!m.small&&<><Title icon={Target}>討伐要點</Title>
  <div className="twoTips">{m.tips.map((text,j)=><section key={j}>{!m.small&&<h3>{j?'抓反擊時機':'辨認招式'}</h3>}<p>{text}</p></section>)}</div></>}
- {!m.small&&<><Title icon={ShieldCheck}>可破壞部位</Title>
+ {page==='parts'&&<><Title icon={ShieldCheck}>可破壞部位</Title>
  <div className="partsLine">{m.parts.map(([v,c],idx)=><span key={idx}>{v}{c&&<b>{c}</b>}</span>)}{!m.parts.length&&<small>官方圖鑑尚未列出部位。</small>}</div>
  {m.partSource&&<p className="sourceNote">部位依 {m.partSource} 社群紀錄整理。</p>}<Zones {...{m,mode,setMode}}/>
- <Title icon={Swords}>依弱點找武器</Title><div className="bookChoice">{m.weak.map(x=><a key={x} href={arsenal(null,x)}>{x}屬性武器</a>)}</div></>}
- <div className="bookTitle"><h2><Pickaxe size={19}/>可獲得素材</h2>{!m.small&&<label className="bookFilter"><select aria-label="魔物強度" value={level} onChange={e=>setLevel(+e.target.value)}>{Array.from({length:11-m.min},(_,n)=>m.min+n).map(n=><option key={n} value={n}>{n===10?'全部星級':'★'+n+' 可取得'}</option>)}</select><ChevronDown size={16}/></label>}</div>
+ <Title icon={Swords}>依弱點找武器</Title><div className="bookChoice">{m.weak.map(x=>{
+  const usable=all.some(i=>i.type===t&&i.ele===x)
+  return <a key={x} href={arsenal(usable?t:null,x)}>{x}屬性{usable?t:'武器'}</a>
+ })}</div></>}
+ {loot&&<><div className="bookTitle"><h2><Pickaxe size={19}/>可獲得素材</h2>{!m.small&&<label className="bookFilter"><select aria-label="魔物強度" value={level} onChange={e=>{setLevel(+e.target.value);replaceFilters({stars:e.target.value})}}>{Array.from({length:11-m.min},(_,n)=>m.min+n).map(n=><option key={n} value={n}>{n===10?'全部星級':'★'+n+' 可取得'}</option>)}</select><ChevronDown size={16}/></label>}</div>
+ {!!made.length&&<button className="runSkip" onClick={e=>e.currentTarget.closest('article').querySelector('.craftHere').scrollIntoView()}>查看可製作的 {made.length} 件裝備 ↓</button>}
  <div className="dropsGrid">{drop.map(([n,r,g,rift])=><a href={url({material:n})} key={n}><MatIcon name={n}/><span><strong>{n}</strong><small>{m.small?'小型魔物素材':(rift?'次元突變 · ':'')+'稀有度 '+r+' · ★'+Math.max(m.min,g)+' 起'}</small><Bonus m={m} name={n}/></span></a>)}</div>
  <p className="sourceNote">點素材查其他來源。{!m.small&&'星級為最低取得門檻，掉落與部位破壞報酬依實際狩獵結果。'}{m.mats.some(r=>r[3])?'標示次元突變的素材限對應個體。':''}</p>
- {!!made.length&&<><Title icon={Shield}>可製作裝備</Title>
- <Choices label="可製作裝備" list={[[ 'all','全部 '+made.length],['arms','武器 '+made.filter(i=>!i.slot).length],['armor','防具 '+made.filter(i=>i.slot).length]]} selected={part} choose={change}/>
+ {!!made.length&&<><div className="craftHere"/><Title icon={Shield}>可製作裝備</Title>
+ <Choices label="可製作裝備" list={[[ 'all','全部 '+made.length],['arms','武器 '+made.filter(i=>!i.slot).length],['armor','防具 '+made.filter(i=>i.slot).length]]} selected={part} choose={v=>{change(v);replaceFilters({craft:v})}}/>
  <GearRows {...{open,Art}} list={shown}/></>}
  {m.small&&<><Title icon={Shield}>用到此素材的裝備</Title><GearRows {...{open,Art}} list={canUse.slice(0,6)}/><p className="sourceNote">含生產與強化用量，列出其中六件。</p></>}
+ </>}
+ <button className="toTarget" onClick={()=>window.scrollTo(0,0)}>↑ 回到{m.name} · 切換武器</button>
  <div className="bookSources"><a href={m.url} target="_blank" rel="noreferrer">{m.small?'社群圖鑑 · GameWith':'官方魔物圖鑑'}</a>{m.extra&&<a href={m.extra} target="_blank" rel="noreferrer">火山目擊紀錄</a>}<a href="?monsters=1">全部魔物</a></div>
  </article>
 }
@@ -188,6 +229,7 @@ function Lesson({n,open,Art}){
  return <article className="lesson">
  <div className="bookMeta"><a className="crumb" href="?weapon=all">全部武器</a><label className="bookFilter"><select aria-label="切換武器" value={n} onChange={e=>location.assign(weapon(e.target.value))}>{types.map(v=><option key={v}>{v}</option>)}</select><ChevronDown size={16}/></label></div>
  <div className="lessonIntro"><div><small>基本風格 · 操作與實戰</small><h2>{n}</h2><p>{g.core}</p></div><Art i={weapons[idx]}/></div>
+ <div className="bookChoice"><a href={url({monsters:1,runs:'full',type:n})}>看實戰</a><a href={url({builds:1,type:n})}>找配裝</a><a href={arsenal(n)}>查強化素材</a></div>
  <Title icon={Target}>開場怎麼打</Title><p className="bookBlock">{g.opening}</p>
  <Title icon={Swords}>基本操作</Title><ol className="inputs">{g.action.map(v=><li key={v}>{v}</li>)}</ol>
  <Title icon={Eye}>抓準出手時機</Title><div className="twoTips"><section><h3>出現破綻時</h3><p>{g.punish}</p></section><section><h3>容易失手的地方</h3><p>{g.risk}</p></section></div>
@@ -199,6 +241,7 @@ function Lesson({n,open,Art}){
 }
 export default function FieldBook({tab,...props}){
  let m=byName[params.get('monster')],n=params.get('weapon')
+ if(tab===10)return <Builds {...props}/>
  if(tab===7&&params.has('runs'))return <RunIndex {...props}/>
  if(tab===7&&!params.has('material')&&!m)return <List {...props}/>
  if(tab===7&&params.has('material'))return <FindMaterial name={params.get('material')}/>
