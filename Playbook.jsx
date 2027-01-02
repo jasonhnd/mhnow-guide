@@ -16,10 +16,10 @@ function Situation({plan}){
 export default function Playbook({kind,plan}){
  const id=React.useId()
  const [mode,setMode]=useState(0)
- const [expanded,expand]=useState(true)
+ const [expanded,expand]=useState(false)
  return <section className={'tactics tactics-'+kind} aria-label="配裝打法分析">
   <button className="tacticHead" aria-expanded={expanded} aria-controls={id} onClick={()=>expand(!expanded)}>
-   <span><small><Crosshair size={16}/>{plan.label||"配裝解析 · 實戰建議"}</small><strong>{plan.focus}</strong></span>
+   <span><small><Crosshair size={16}/>{plan.label||"配裝解析 · 實戰建議"} · {expanded?'收合':'展開打法'}</small><strong>{plan.focus}</strong></span>
    {expanded?<ChevronUp size={20}/>:<ChevronDown size={20}/>}
   </button>
   <div id={id} className="playbook" hidden={!expanded}>

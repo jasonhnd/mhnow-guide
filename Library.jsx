@@ -39,14 +39,14 @@ export default function Library({open,Art,Element,norm,favs,favorite}){
  const [f,apply]=useState(initial), [more,expand]=useState(false), [limit,setLimit]=useState(30),[pair,pairSet]=useState([]),[comparing,mark]=useState(false)
  const tab=[1,2,3].includes(Number(f.cat))?Number(f.cat):0
  const update=next=>{apply({...f,...next});setLimit(30)}
- const reset=()=>{apply({});setLimit(30);expand(false)}
+ const reset=()=>{apply({cat:tab||''});setLimit(30);expand(false)}
  useEffect(()=>{
   const url=new URL(location.href)
   if(filterKeys.some(k=>f[k]))url.searchParams.set('library','1')
   for(const k of filterKeys){if(f[k])url.searchParams.set(k,f[k]);else url.searchParams.delete(k)}
   history.replaceState(history.state,'',url)
  },[f])
- const selectTab=j=>{update({cat:j||'',kind:'',ele:'',skill:'',grade:'',sort:'',mode:'',series:'',q:''});expand(false)}
+ const selectTab=j=>{update({cat:j||'',kind:'',ele:'',skill:'',grade:'',sort:'',mode:'',series:''});expand(false)}
  const searchable=React.useMemo(()=>Object.fromEntries(all.map(i=>[i.id,norm([title(i),i.name,i.end,i.type,alias[i.type],cls(i),i.ele,i.series,i.sp,tags(i),i.spec?.flat().join(' '),i.limited?'限定 活動':'',i.key==='hope'?'希望'+i.type:'',i.key==='winter-25'?'包裝禮物弓':'',i.name==='花環雙劍'?'花環裝飾':'',i.key==='halloween-24'&&!i.slot?'禍鐮':''].join(' '))])),[])
  const pool=rootEntries.filter(i=>group(i,tab)&&(tab!==3||favs.includes(i.id)))
  const active=[f.series,f.grade,f.mode,f.skill].filter(Boolean).length
@@ -86,7 +86,7 @@ export default function Library({open,Art,Element,norm,favs,favorite}){
  <button className="favorite" aria-label={(on?'取消收藏':'收藏')+title(i)} aria-pressed={on} onClick={()=>favorite(i.id)}><Star size={18} fill={on?'currentColor':'none'}/></button>
  </div>})}</div>
  {limit<result.length&&<button className="loadMore" onClick={()=>setLimit(limit+30)}>顯示更多 · 還有 {result.length-limit} 件<ChevronDown size={17}/></button>}
- {!result.length&&<div className="noneFound">{tab===3&&!favs.length?'點選裝備旁的星號，將常用裝備收進這裡。':'沒有相符的裝備，請調整搜尋或篩選條件。'}<button onClick={reset}>瀏覽全部裝備</button></div>}
+ {!result.length&&<div className="noneFound">{tab===3&&!favs.length?'點選裝備旁的星號，將常用裝備收進這裡。':'沒有相符的裝備，請調整搜尋或篩選條件。'}<button onClick={()=>{apply({});expand(false);setLimit(30)}}>瀏覽全部裝備</button></div>}
  <p className="sub">圖示角標為起始階級，面板為基礎強化上限。一般裝備依官方圖鑑，限定裝備另據活動公告及社群資料整理。</p>
  </div>
 }
