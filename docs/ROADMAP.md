@@ -21,6 +21,7 @@
 | [v0.2.0](https://github.com/jasonhnd/mhnow-guide/issues/2) | 讓資料缺漏可見 | [查證報告](coverage-v0.2.0.md)與四種清單分別記錄配裝、對戰、實戰及計時投稿，可追溯到原頁 |
 | [v0.3.0](https://github.com/jasonhnd/mhnow-guide/issues/15) | 手機操作與回歸測試 | 搜尋、篩選、素材試算、收藏與舊連結能重複驗證。手機寬度模擬與 G4 實機驗收分開 |
 | [v0.4.0](https://github.com/jasonhnd/mhnow-guide/issues/17) | 素材圖鑑與裝備反查 | 武器、防具能連回已確認的配裝和實戰，素材來源、用途與試算可往返 |
+| [v0.5.0](https://github.com/jasonhnd/mhnow-guide/issues/19) | 站內更新紀錄 | 每版可查看日期、版號、分類與改動，支援搜尋和直接連結 |
 | 後續 0.x | 依查證與使用回報排定 | 拆成具體 Issue 後才排入里程碑，未達標繼續開發 |
 
 ## 1.0.0 驗收清單

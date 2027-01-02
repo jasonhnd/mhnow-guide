@@ -1,6 +1,6 @@
 # 獵人攻略手冊 · 魔物獵人 Now
 
-[開啟手冊](https://mhnow.bnps.io/) · [版本紀錄](CHANGELOG.md) · [路線圖](docs/ROADMAP.md) · [回報問題](https://github.com/jasonhnd/mhnow-guide/issues/new/choose)
+[開啟手冊](https://mhnow.bnps.io/) · [更新紀錄](https://mhnow.bnps.io/changelog/) · [路線圖](docs/ROADMAP.md) · [回報問題](https://github.com/jasonhnd/mhnow-guide/issues/new/choose)
 
 這是一份以手機閱讀為主的繁體中文非官方攻略。**目前為 0.x 開發預覽版。** 已有成績的狩獵不一定有完整配裝。只有在來源能辨識裝備、技能與動作時，才可將它們標示為已查證。
 
