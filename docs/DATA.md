@@ -20,6 +20,12 @@
 | `rental-data.json`、`coverage.mjs` | 依活動與風格記錄體驗選單、逐件確認的部位及來源。缺項直接由同一份資料產生。查證方式與數量見 [v0.2.3 查證報告](coverage-v0.2.3.md)、[v0.2.2 查證報告](coverage-v0.2.2.md)、[v0.2.1 查證報告](coverage-v0.2.1.md)及 [v0.2.0 基準](coverage-v0.2.0.md)。 |
 | `searchMap.json` | 補充名稱對照與檢索詞，實測繁體中文搜尋結果。 |
 
+## 素材與裝備關聯
+
+`connections.mjs` 按圖鑑代號、配方、活動用量及逐場裝備欄建立索引。未知部位留空，同場重複投稿只計一次。用途只顯示首個可查步驟，活動總量或風格另標。未收錄用途不代表遊戲中沒有用途。
+
+2027-01-02 核對[官方採集點](https://scopelyexplore.helpshift.com/hc/zh-hant/15-monster-hunter-now/faq/2469-gathering-points/)，「火藥草」與配方名稱「火炎草」的差異在頁面標明。[毒狗龍王圖鑑](https://monsterhunternow.com/zh/monsters/great-wroggi)的「毒狗龍的優質骨」可用配方別名反查。[過往精鍊素材任務](https://monsterhunternow.com/zh/news/season11final)僅作範例，不能推論當期取得方式。冬日祭弓強化券、風格開放與強化素材保留原圖待查狀態。
+
 ## 查證範例
 
 看到一場 48 秒討伐，只在結算畫面確認時間時，可記錄魔物、星級、玩家、武器與成績。若影片沒有展示防具詳情，不得從技能總數反推五件防具或漂移。不同玩家、不同日期與不同風格的畫面也不可拼成同一套官方裝備。

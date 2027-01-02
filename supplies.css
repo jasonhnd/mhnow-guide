@@ -1,0 +1,45 @@
+.libraryLinks,.refFilter,.resumeTrial,.huntSource>div,.placeLine,.sampleMats{display:flex;align-items:center;gap:9px}
+.libraryLinks{justify-content:space-between;margin:-8px 0 6px}
+.libraryLinks a,.refFilter button,.refFilter a,.huntSource>div a,.allUses,.sampleMats a{min-height:42px;justify-content:center;color:#146256;font-size:15px}
+.libraryLinks a{padding:0 6px}
+.refFilter,.resumeTrial{padding:5px 12px;justify-content:space-between;border-radius:11px;background:#e0efe6;border:1px solid #bcd2c6;margin:6px 0 12px;font-size:15px;font-weight:650;color:#154e46;overflow-wrap:anywhere}
+.refFilter button{flex:none;font-size:14px}
+.resumeTrial{justify-content:flex-start;padding:9px 13px}
+.resumeTrial small,.huntSource small{display:block}
+.supplyDetail .matHead{margin-bottom:13px}
+.huntSource{background:var(--warm);border:1px solid var(--rule);border-radius:13px}
+.huntSource>a{display:flex;padding:12px;gap:12px;color:var(--ink)}
+.huntSource>a span{flex:1}
+.huntSource strong{font-size:17px}
+.huntSource b{display:block;font-size:14px;color:#905616}
+.huntSource>div{border-top:1px solid var(--rule);justify-content:space-evenly}
+.huntSource>div a{flex:1}
+.placeLine{color:#174d41;font-weight:650;margin:10px 0}
+.sampleMats{display:grid;grid-template-columns:1fr 1fr;margin:16px 0}
+.sampleMats a,.allUses{border:1px solid var(--rule);background:var(--warm);border-radius:10px;gap:6px}
+.sampleMats .mi{height:28px;width:28px}
+.sampleMats a{padding:5px}
+.dropsGrid>a>span:nth-last-child(2):not(.mi){flex:1}
+.dropsGrid .selectedDrop{border-color:#c69330;background:#fffae2;box-shadow:inset 3px 0 #f3b84c}
+.usageList{scroll-margin-top:var(--dock-gap)}
+.allUses{margin-top:10px;display:flex}
+.gearRefs{flex-wrap:wrap}
+.cardText .matUsed{color:#126357;font-weight:700}
+@media(max-width:390px){
+ .sampleMats{gap:6px}
+ .sampleMats a{font-size:13px}
+ .supplyChoices{gap:4px}
+ .supplyChoices button{font-size:13px;padding:4px}
+ .libraryLinks a{font-size:14px}
+}
+.huntSource>a img{width:52px;height:52px;flex:none}
+.huntSource>a>span{min-width:0}
+.huntSource>div a{font-size:14px}
+.weaponRoute{display:flex;flex-direction:column;background:var(--warm);border:1px solid var(--rule);border-radius:14px}
+.weaponRoute .typeCard{flex:1;box-shadow:none;border:none}
+.weaponRoute>div{display:flex;align-items:center;border-top:1px solid var(--rule)}
+.weaponRoute>div a{flex:1;min-height:44px;justify-content:center}
+.weaponRoute>div a:first-child{flex:1.6}
+.weaponRoute>div a+a{border-left:1px solid var(--rule)}
+.materialHint{min-height:44px;overflow-wrap:anywhere}
+@media(max-width:720px){main .guide{--offset:0px}}

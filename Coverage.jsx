@@ -4,11 +4,11 @@ import db from './gear.json'
 import monsters from './monsters.json'
 import footage from './footage.json'
 import races from './race.json'
-import data from './rental-data.json'
-import {makeSets,makeLedger,slots,stages,csv} from './coverage.mjs'
+import {gearAlias} from './connections.mjs'
+import {builds as sets} from './catalog.js'
+import {makeLedger,slots,stages,csv} from './coverage.mjs'
 import './coverage.css'
 
-const sets=makeSets(db,data)
 const {pairs,records,submissions}=makeLedger(db,monsters,footage,races)
 const sizes=stages.map((_,j)=>pairs.filter(p=>p.stage===j).length)
 const pages={sets:'配裝逐套',pairs:'對戰組合',runs:'逐場查證',times:'計時投稿'}
@@ -24,7 +24,6 @@ export function CoverageLink({mode='sets'}){
 function Status({missing}){
  return missing.length?<div className="auditGap"><b>待查</b> {missing.join('、')}</div>:<div className="auditOK">查證欄位齊備</div>
 }
-export const gearAlias={'薔薇棘棍（圖鑑生產名）':'薔薇棘棍','琥珀曲棍‧改':'琥珀曲棍','禮物包裝弓':'包裝禮物弓'}
 const byId=Object.fromEntries(Object.values(db.items).map(item=>[item.id,item]))
 function Pieces({items,drifts,open,ids}){
  function part(name,i){

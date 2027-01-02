@@ -4,9 +4,10 @@ import {createRoot} from 'react-dom/client'
 import {Compass,Swords,Shield,BookOpen,Info,X,Search,ExternalLink,Check,ChevronRight,ChevronDown,Layers3,Pickaxe,Zap,Droplet,Snowflake,Flame,Skull,Music,Gift,Star} from 'lucide-react'
 import WeaponTactics,{winterKeys} from './WeaponTactics.jsx'
 import Guide from "./Guide.jsx"
-import Rental,{inAmatsu,Kinsect,igName} from './Rental.jsx'
+import Rental,{Kinsect,igName} from './Rental.jsx'
 import Material,{MatIcon} from './Material.jsx'
-import Winter,{festivalIndex} from './Winter.jsx'
+import {relations} from './catalog.js'
+import Winter from './Winter.jsx'
 import db from './gear.json'
 import './style.css'
 import Library,{Compare,byId} from './Library.jsx'
@@ -19,9 +20,11 @@ import footage from './footage.json'
 import {runLink} from './coverage.mjs'
 import Coverage from './Coverage.jsx'
 import './player.css'
+import './supplies.css'
+import {winterStyle,readTrial} from './connections.mjs'
 import simplified from './searchMap.json'
 const {sets,events,items,recipes}=db,all=Object.values(items),slots=['武器','頭部','身體','腕部','腰部','腳部']
-const tabs=['官網範例','裝備圖鑑','活動紀錄','操蟲棍體驗紀錄','冬日祭','狩獵指南','首頁','魔物圖鑑','武器攻略','配裝與實戰查證簿','配裝手冊']
+const tabs=['官網範例','裝備圖鑑','活動紀錄','操蟲棍體驗紀錄','冬日祭','狩獵指南','首頁','魔物圖鑑','武器攻略','配裝與實戰查證簿','配裝手冊','素材圖鑑']
 const menus=[[6,'首頁','./',LibraryBig],[7,'魔物','?monsters=1',PawPrint],[8,'武器','?weapon=all',Swords],[1,'裝備','?library=1',Shield],[0,'配裝','?builds=1',Layers3],[5,'指南','?guide=hunt',Compass]]
 const setsMenu=[[0,'官網範例','?kit=1'],[3,'操蟲棍紀錄','?ig=water'],[4,'冬日祭','?winter=drill'],[2,'活動紀錄','?archive=1']]
 const link='https://mhn.quest/'
@@ -72,12 +75,16 @@ function Sheet({close,children,title,item}){
 function Stats({pairs}){return <div className="stats">{pairs.map(([k,v])=><div key={k}><small>{k}</small><b>{v}</b></div>)}</div>}
 function Level({i,value,min,label,change}){return <label>{label}<div className="sel"><select aria-label={label} value={value} onChange={e=>change(+e.target.value)}>{Array.from({length:(i.levels?.length??(11-i.start)*5)-min},(_,n)=>n+min).map(j=><option key={j} value={j}>{grade(i,j)}</option>)}</select><ChevronDown size={18}/></div></label>}
 function rangeFor(i,pref,max){
- const memory=history.state?.trial
+ const u=new URLSearchParams(location.search)
+ const memory=history.state?.trial||(u.get('item')===i.id&&readTrial(u,i))
  if(memory?.id===i.id&&Number.isInteger(memory.from)&&Number.isInteger(memory.to)&&memory.from>=-1&&memory.to>=Math.max(0,memory.from)&&memory.to<=max)return memory
  return pref||{from:-1,to:max}
 }
 function trial(i,from,to){
- history.replaceState({...history.state,trial:{id:i.id,from,to}},'',location.href)
+ const url=new URL(location.href)
+ url.searchParams.set('from',from)
+ url.searchParams.set('to',to)
+ history.replaceState({...history.state,trial:{id:i.id,from,to}},'',url)
 }
 function Normal({i,pref,save}){
  const max=i.levels.length-1
@@ -103,7 +110,7 @@ function Normal({i,pref,save}){
  {i.history?<EventCosts {...{i,from,to}}/>:<>
  <div className="heading materialHeading"><h2><Pickaxe size={19}/>所需素材</h2><b className="z"><MatIcon name="ZENY"/>{fmt(total.ZENY||0)} 金幣</b></div>
  <small>{grade(i,from)} 至 {grade(i,to)} · {from<0?'含生產':'不含已有階級'} · 不含風格與漂移</small>
- {from===to?<p>已達到目標，無需素材。</p>:<><Material cost={total}/><details><summary>逐級消耗 · {costs.length} 步</summary>{costs.map((c,j)=><div className="step" key={j}><b>{grade(i,j+from+1)} {from+j===-1?'生產':''}</b><Material cost={c} steps/></div>)}</details></>}
+ {from===to?<p>已達到目標，無需素材。</p>:<><Material ctx={{i,from,to}} cost={total}/><details><summary>逐級消耗 · {costs.length} 步</summary>{costs.map((c,j)=><div className="step" key={j}><b>{grade(i,j+from+1)} {from+j===-1?'生產':''}</b><Material ctx={{i,from,to}} cost={c} steps/></div>)}</details></>}
  {i.key==='p-rathi'&&<p className="warn">公告示例另需風格強化 Lv10。此處僅計算武器基礎階級，未包含風格消耗。</p>}
  <p className="sub">{i.limited?'活動素材為社群紀錄，請留意適用期間。':'屬性來自官方圖鑑。素材依社群資料庫的一般配方試算，含常駐減免，不含限時折扣。'}{i.compare?'已用第二份素材表核對各階用量。':'用量僅有一份社群資料可查。'}請以遊戲強化預覽為準。</p>
  <div className="links"><Ext to={i.url}>{i.limited?'官方活動':'官方圖鑑'}</Ext><Ext to={link}>社群素材庫</Ext>{i.compare&&<Ext to={i.compare}>分階素材表</Ext>}</div></>}</>
@@ -130,11 +137,11 @@ function EventCosts({i,from,to}){
  {from===to?<p>已達到目標，無需素材。</p>:<>
  {h.conflict&&<p className="warn">生產至滿級的強化券合計有差異。MHN Quest 逐級相加為 {h.conflict[1]} 張，活動攻略列 {h.conflict[0]} 張。下方採逐級表試算，請對照遊戲確認。</p>}
  {!!missing&&<p className="warn">{full?(i.fragmentUnknown?'只列已知票券，未含 G8 起的龍玉碎片。':'以下為活動攻略的滿級合計。'):range?'依官方補給階級與攻略總量分段，沒有拆分單級數量。':(Object.keys(total).length?'只加總有紀錄的步驟。':'尚無此區間的確切合計。')}尚有 {missing} 步缺少單級數量。</p>}
- {Object.keys(amount).length>0&&<Material cost={amount}/>}
+ {Object.keys(amount).length>0&&<Material ctx={{i,from,to}} cost={amount}/>}
  <details key={from+'-'+to} open={!!missing||selected.length<3}><summary>逐級消耗 · {selected.length-missing} / {selected.length} 步有紀錄</summary>
- {groups.map(({cost,at,end})=><div className="step" key={at}><b>{grade(i,at)}{at===0?' 生產':''}{end!==at?' ～ '+grade(i,end):''}</b>{cost?<Material cost={cost} steps/>:<p>單級用量待核對</p>}</div>)}</details>
+ {groups.map(({cost,at,end})=><div className="step" key={at}><b>{grade(i,at)}{at===0?' 生產':''}{end!==at?' ～ '+grade(i,end):''}</b>{cost?<Material ctx={{i,from,to}} cost={cost} steps/>:<p>單級用量待核對</p>}</div>)}</details>
  </>}
- {h.ranges&&<details><summary>禮物包裝弓 · 分段用量</summary>{h.ranges.map(([a,b,c])=><div className="step" key={a}><b>{grade(i,a)} → {grade(i,b)}</b><Material cost={c} steps/></div>)}</details>}
+ {h.ranges&&<details><summary>禮物包裝弓 · 分段用量</summary>{h.ranges.map(([a,b,c])=><div className="step" key={a}><b>{grade(i,a)} → {grade(i,b)}</b><Material ctx={{i,from,to}} cost={c} steps/></div>)}</details>}
  <p className="sub">{!i.event?'僅適用 2026 年活動減免期間。':''}{h.note}</p>
  <div className="links"><Ext to={i.url}>官方活動</Ext><Ext to={i.source}>活動素材表</Ext>{h.conflict&&<Ext to={link}>社群素材庫</Ext>}</div>
  </section>
@@ -154,11 +161,12 @@ function EventGear({i,pref,save}){
  {report&&<small role="status">{report}</small>}
  <EventCosts {...{i,from,to}}/>
  {!past&&<details><summary>風格強化與開放 · 另計</summary>
- <Material cost={{'【冬日祭2026～2027】風格強化素材':615,'【冬日祭2026～2027】風格開放素材':420}}/>
+ <Material ctx={{i,from,to}} cost={winterStyle}/>
  <p>每把武器強化最多用 615 個，亦可用強化券提升等級。開放兩種風格各 30 個，解鎖九項能力值各 40 個，共 420 個。</p></details>}
  </>
 }
-function Detail({i,save,pref,show,inspect,favorite,favs}){
+function Detail({i,save,pref,inspect,favorite,favs}){
+ const linked=relations.get(i.id).sets
  const [alt,swap]=useState(false)
  const saved=favs.includes(i.id)
  const image=alt?i.alt||i.initial:i.img
@@ -167,10 +175,8 @@ function Detail({i,save,pref,show,inspect,favorite,favs}){
  <div className="lineage"><b>{i.series}{!i.img?' · 單件圖待核對':i.screen?' · 實機截圖':''}</b>{(i.alt||i.initial)&&<button onClick={()=>swap(!alt)}>{i.alt?(alt?'查看外觀 A':'查看外觀 B'):(alt?'查看最終外觀':'查看生產外觀')}</button>}<button aria-pressed={saved} onClick={()=>favorite(i.id)}><Star size={15} fill={saved?'currentColor':'none'}/>{saved?'已收藏':'收藏'}</button></div>
  {!i.event&&<small className="sim">{i.history?'階級可調整，缺少單級紀錄時僅列已知用量。':'圖鑑與素材試算 · 調整階級不會改動體驗紀錄'}</small>}
  {i.event?<EventGear {...{i,save,pref}}/>:<Normal i={i} save={save} pref={pref}/>}
- {festivalIndex(i.name)>=0&&<button className="related" onClick={()=>show(-2-festivalIndex(i.name))}>冬日祭 · 查看體驗風格與配裝<ChevronRight size={17}/></button>}
- {inAmatsu(i.name)&&<button className="related" onClick={()=>show(-1)}>嵐龍操蟲棍 · 查看體驗組合<ChevronRight size={17}/></button>}
  <Family {...{i,inspect,Art}}/>{i.artSource&&<div className="links"><Ext to={i.artSource}>裝備圖片來源 · GameWith</Ext></div>}
- {i.uses.length>0&&<section><h2>收錄此裝備的配裝</h2>{i.uses.map(j=><button key={j} className="related" onClick={()=>show(j)}>{sets[j].items[0]}<ChevronRight size={17}/></button>)}</section>}</div>
+ {!!linked.length&&<section><h2>收錄此裝備的配裝</h2>{linked.map(s=><a key={s.href} className="related" href={s.href}><span>{s.title}{s.style&&' · '+s.style}<small>{s.kind}</small></span><ChevronRight size={17}/></a>)}</section>}</div>
 }
 const subjects=['風格 · 螺旋斬','行雲流水與勇猛','覺醒一擊','變形攻擊強化','連擊與真本領','無屬性 · 滅龍瓶','冰屬性攻擊強化．境界','冰屬性攻擊強化與集中','冰屬性特化']
 function Transcripts({open}){
@@ -234,7 +240,7 @@ const firstRecord=Number(entry.get('record'))-1
 const firstKit=Number(entry.get('kit'))-1
 const winterEntry=Math.max(0,winterKeys.indexOf(entry.get('winter')))
 function App(){
- const [no,select]=useState(()=>{if(sets[firstKit])return firstKit;try{const n=Number(localStorage.getItem("mh-set-v1")??1);return sets[n]?n:1}catch{return 1}}),[tab,setTab]=useState(()=>entry.has('builds')?10:entry.has('coverage')?9:entry.has('monster')||entry.has('monsters')||entry.has('material')?7:entry.has('weapon')?8:entry.has('library')?1:entry.has('guide')?5:entry.has('winter')?4:sets[firstKit]?0:db.records[firstRecord]||entry.has('archive')?2:entry.has('ig')?3:entry.has('item')?1:6),[selected,choose]=useState(()=>[Math.floor(winterEntry/2),winterEntry%2]),[rentalKey,reset]=useState(0),[modal,set]=useState(()=>Object.hasOwn(byId,entry.get('item'))?byId[entry.get('item')]:null)
+ const [no,select]=useState(()=>{if(sets[firstKit])return firstKit;try{const n=Number(localStorage.getItem("mh-set-v1")??1);return sets[n]?n:1}catch{return 1}}),[tab,setTab]=useState(()=>entry.has('materials')||entry.has('material')?11:entry.has('builds')?10:entry.has('coverage')?9:entry.has('monster')||entry.has('monsters')?7:entry.has('weapon')?8:entry.has('library')?1:entry.has('guide')?5:entry.has('winter')?4:sets[firstKit]?0:db.records[firstRecord]||entry.has('archive')?2:entry.has('ig')?3:entry.has('item')?1:6),[selected,choose]=useState(()=>[Math.floor(winterEntry/2),winterEntry%2]),[rentalKey,reset]=useState(0),[modal,set]=useState(()=>Object.hasOwn(byId,entry.get('item'))?byId[entry.get('item')]:null)
  const [favs,stars]=useState(()=>{try{return JSON.parse(localStorage.getItem(favKey)||'[]').filter(id=>byId[id])}catch{return []}})
  function favorite(id){const v=favs.includes(id)?favs.filter(i=>i!==id):[...favs,id];stars(v);try{localStorage.setItem(favKey,JSON.stringify(v))}catch{}}
  const [prefs,update]=useState(()=>{try{return JSON.parse(localStorage.getItem(cacheKey))||{}}catch{return {}}})
@@ -258,23 +264,39 @@ function App(){
  },[no,selected,tab,modal])
  useEffect(()=>{document.title='獵人攻略手冊 · '+tabs[tab]},[tab])
  function save(value){try{const d={...prefs,[modal.id]:value};localStorage.setItem(cacheKey,JSON.stringify(d));update(d);return true}catch{return false}}
- function close(){if(history.state?.sheet){history.back();return}const u=new URL(location.href);u.searchParams.delete('item');history.replaceState(null,'',u);set(null)}
- function inspect(x){const url=new URL(location.href);url.searchParams.set('item',x.id);history.replaceState(history.state,'',url);set(x)}
- function open(x){const u=new URL(location.href);if(x.id)u.searchParams.set('item',x.id);u.hash='detail';history.pushState({sheet:true},'',u);set(x)}
+ function close(){
+  if(history.state?.sheet){history.back();return}
+  const u=new URL(location.href)
+  for(const key of ['item','from','to'])u.searchParams.delete(key)
+  if(tab===1)u.searchParams.set('library','1')
+  u.hash=''
+  history.replaceState(null,'',u);set(null)
+ }
+ function open(x){
+  const u=new URL(location.href)
+  for(const key of ['item','from','to'])u.searchParams.delete(key)
+  if(x.id)u.searchParams.set('item',x.id)
+  u.hash='detail'
+  history.pushState({sheet:true,pair:x.pair?.map(i=>i.id)},'',u)
+  set(x)
+ }
+ const inspect=open
  function show(j){if(modal&&modal!=='pick'){
    location.assign(j===-1?'?ig=water':j<=-2?'?winter='+winterKeys[(-2-j)*2]:'?kit='+(j+1))
    return
   }
   if(modal){set(null);history.replaceState(null,'',location.pathname)}if(j<=-2){choose([-2-j,0]);go(4);window.scrollTo(0,0);return}if(j===-1){reset(k=>k+1);go(3);window.scrollTo(0,0);return}go(0);select(j);try{localStorage.setItem("mh-set-v1",j)}catch{};window.scrollTo(0,0)}
- useEffect(()=>{if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);const f=()=>{const id=new URLSearchParams(location.search).get('item');set(Object.hasOwn(byId,id)?byId[id]:null)};window.addEventListener('popstate',f);return()=>window.removeEventListener('popstate',f)},[])
+ useEffect(()=>{if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);const f=()=>{const id=new URLSearchParams(location.search).get('item')
+  const pair=history.state?.pair?.map(k=>byId[k])
+  set(Object.hasOwn(byId,id)?byId[id]:pair?.length===2&&pair.every(Boolean)?{pair}:null)};window.addEventListener('popstate',f);return()=>window.removeEventListener('popstate',f)},[])
  const onSets=setsMenu.some(([idx])=>idx===tab)
  return <><header><div><a className="brand11" href="./"><span className="crest"><Swords size={23}/></span><h1>獵人攻略手冊</h1></a><small>魔物獵人 Now</small>{tab!==6&&<a href="?search=" aria-label="全站搜尋" className="headSearch"><Search size={21}/></a>}<button aria-label="資料說明" onClick={()=>open('help')}><Info size={21}/></button></div></header>
- <nav aria-label="手冊目錄" className="fieldNav">{menus.map(([id,label,to,I])=><a key={id} aria-current={id===((onSets||tab===9||tab===10)?0:tab)?'page':undefined} href={to}><I size={19}/>{label}</a>)}</nav>
+ <nav aria-label="手冊目錄" className="fieldNav">{menus.map(([id,label,to,I])=><a key={id} aria-current={id===((onSets||tab===9||tab===10)?0:tab===11?1:tab)?'page':undefined} href={to}><I size={19}/>{label}</a>)}</nav>
  {onSets&&<div className="subMenu">{setsMenu.map(([id,label,to])=><a key={id} aria-current={id===tab?'page':undefined} href={to}>{label}</a>)}</div>}
  {onSets&&<div className="setHub"><a href="?builds=1">‹ 全部配裝</a><a href="?coverage=sets">配裝查證簿</a></div>}
  <main className={tab>=6?'fieldPage':tab===0?'layout':tab===1?'libMain':''}>
  {tab===9?<Coverage norm={norm} open={open}/>:tab>=6?<FieldBook {...{tab,open,norm,Art,favs}}/>:tab===5?<Guide {...{open,Ext,Art,Stats}}/>:tab===4?<Winter {...{open,Piece,Ext,Art,Element,selected,choose}}/>:tab===3?<Rental initial={rentalKey?0:({ice:1,fire:2})[new URLSearchParams(location.search).get('ig')]} key={rentalKey} {...{open,Art,Stats}}/>:tab===0?<><aside><SetList no={no} change={show}/></aside><Kit no={no} open={open} pick={()=>open('pick')}/></>:tab===1?<Library {...{open,Art,Element,norm,favs,favorite}}/>:<Archive open={open} show={show}/>}
  </main>
- {modal&&<Sheet item={modal.id} key={modal.id||0} close={close} title={modal.pair?'裝備比較':modal==='pick'?'選擇配裝':modal==='help'?'資料說明':'裝備詳情'}>{modal==='pick'?<SetList no={no} change={show}/>:modal==='help'?<div className="detail"><h2>獵人攻略手冊 · v{handbookVersion}{handbookVersion.startsWith('0.') && ' 開發預覽版'}</h2><p>資料基準日 2027.01.01　<a href="https://github.com/jasonhnd/mhnow-guide/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">版本紀錄</a></p><p>魔物圖鑑收錄官網 73 隻大型魔物與社群記錄的 9 隻小型魔物。亞種與稀有種分開列出。次元突變、次元臨界等特殊狀態不重複計數。弱點屬性與可破壞部位是兩種不同資訊。星級表示素材的最低取得條件，並非掉率。</p><p>「武器」提供 14 類基本操作和實戰建議。「配裝」可依武器與來源找套裝。首頁可同時搜尋魔物及武器，例如「獄狼龍 操蟲棍」。最近查閱的五隻大型魔物、常用武器與收藏儲存於這台裝置。點裝備查看強化用量，綠色素材名稱可反查魔物。</p><p>14 類武器共 828 條強化路線，防具 400 件。官網圖鑑 1,150 件，另收 78 件活動裝備。系列加部位或武器類型是索引名稱。收藏與階級僅儲存在這台裝置。</p><p>14 套官網範例，保留公告原名和部件。操蟲棍另有 3 份體驗紀錄及 3 份玩家轉錄的推薦組合。活動紀錄另收 9 份其他武器的玩家轉錄。冬日祭另列六種風格，三組可從選單圖示辨識防具。配裝解析依官方機制推演，官網範例、玩家轉錄和租借紀錄分開標示。未確認的技能與漂移鑲嵌不填入。活動範圍與推薦示例分開收錄。</p><p>點裝備可查看目標屬性、技能和強化素材。預設從未生產算到滿級，僅用於試算，不代表體驗階級。「記住階級」只存於本瀏覽器。</p><p>{all.filter(i=>!i.limited).length} 件一般裝備的面板與圖片來自官方圖鑑。活動裝備另採官方公告與 GameWith 收錄的單件圖片。素材圖來自官方圖鑑、社群素材庫和玩家實機截圖。無法核對的項目只標示缺圖。圖鑑防具行的技能名涵蓋後續解鎖項。</p><p>篩選「活動減免紀錄」可查看 7 件裝備。嘉年華 2026 的單件圖採自日本玩家「怠惰な人」的遊戲畫面，部分為低解析度預覽。活動券圖片來自日本與台灣玩家的遊戲畫面。</p><p>用量為社群資料，{all.filter(i=>i.compare).length} 件一般裝備經兩份素材表逐階核對。其餘一般裝備僅有一份素材用量資料。活動裝備依社群強化資料與公告註記，活動防具的同階防禦參考值已另作標示。</p><div className="links"><Ext to="https://monsterhunternow.com/zh/weapons">武器</Ext><Ext to="https://monsterhunternow.com/zh/armor">防具</Ext><Ext to={link}>社群素材庫</Ext><Ext to="https://guide.ludens.com.tw/mhnow/upgrade/">分階素材表</Ext></div></div>:modal.pair?<Compare pair={modal.pair} {...{inspect,Art}}/>:<Detail i={modal} save={save} pref={prefs[modal.id]||prefs[modal.name]} {...{show,inspect,favs,favorite}}/>}</Sheet>}</>
+ {modal&&<Sheet item={modal.id} key={modal.id||0} close={close} title={modal.pair?'裝備比較':modal==='pick'?'選擇配裝':modal==='help'?'資料說明':'裝備詳情'}>{modal==='pick'?<SetList no={no} change={show}/>:modal==='help'?<div className="detail"><h2>獵人攻略手冊 · v{handbookVersion}{handbookVersion.startsWith('0.') && ' 開發預覽版'}</h2><p>資料基準日 2027.01.01　<a href="https://github.com/jasonhnd/mhnow-guide/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">版本紀錄</a></p><p>魔物圖鑑收錄官網 73 隻大型魔物與社群記錄的 9 隻小型魔物。亞種與稀有種分開列出。次元突變、次元臨界等特殊狀態不重複計數。弱點屬性與可破壞部位是兩種不同資訊。星級表示素材的最低取得條件，並非掉率。</p><p>「武器」提供 14 類基本操作和實戰建議。「配裝」可依武器與來源找套裝。首頁可同時搜尋魔物及武器，例如「獄狼龍 操蟲棍」。最近查閱的五隻大型魔物、常用武器與收藏儲存於這台裝置。點裝備查看強化用量，點素材名稱可反查來源與裝備用途。</p><p>14 類武器共 828 條強化路線，防具 400 件。官網圖鑑 1,150 件，另收 78 件活動裝備。系列加部位或武器類型是索引名稱。收藏與階級僅儲存在這台裝置。</p><p>14 套官網範例，保留公告原名和部件。操蟲棍另有 3 份體驗紀錄及 3 份玩家轉錄的推薦組合。活動紀錄另收 9 份其他武器的玩家轉錄。冬日祭另列六種風格，三組可從選單圖示辨識防具。配裝解析依官方機制推演，官網範例、玩家轉錄和租借紀錄分開標示。未確認的技能與漂移鑲嵌不填入。活動範圍與推薦示例分開收錄。</p><p>點裝備可查看目標屬性、技能和強化素材。預設從未生產算到滿級，僅用於試算，不代表體驗階級。「記住階級」只存於本瀏覽器。</p><p>{all.filter(i=>!i.limited).length} 件一般裝備的面板與圖片來自官方圖鑑。活動裝備另採官方公告與 GameWith 收錄的單件圖片。素材圖來自官方圖鑑、社群素材庫和玩家實機截圖。無法核對的項目只標示缺圖。圖鑑防具行的技能名涵蓋後續解鎖項。</p><p>篩選「活動減免紀錄」可查看 7 件裝備。嘉年華 2026 的單件圖採自日本玩家「怠惰な人」的遊戲畫面，部分為低解析度預覽。活動券圖片來自日本與台灣玩家的遊戲畫面。</p><p>用量為社群資料，{all.filter(i=>i.compare).length} 件一般裝備經兩份素材表逐階核對。其餘一般裝備僅有一份素材用量資料。活動裝備依社群強化資料與公告註記，活動防具的同階防禦參考值已另作標示。</p><div className="links"><Ext to="https://monsterhunternow.com/zh/weapons">武器</Ext><Ext to="https://monsterhunternow.com/zh/armor">防具</Ext><Ext to={link}>社群素材庫</Ext><Ext to="https://guide.ludens.com.tw/mhnow/upgrade/">分階素材表</Ext></div></div>:modal.pair?<Compare pair={modal.pair} {...{inspect,Art}}/>:<Detail i={modal} save={save} pref={prefs[modal.id]||prefs[modal.name]} {...{inspect,favs,favorite}}/>}</Sheet>}</>
 }
 createRoot(document.getElementById('root')).render(<App/>)

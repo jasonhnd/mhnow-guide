@@ -5,14 +5,14 @@ import monsters from './monsters.json'
 import footage from './footage.json'
 import races from './race.json'
 import plans from './matchups.json'
-import rentals from './rental-data.json'
+import {builds,relations} from './catalog.js'
+import {gearName,gearAlias} from './connections.mjs'
 import {targets} from './combat.js'
-import {complete,makeSets} from './coverage.mjs'
+import {complete} from './coverage.mjs'
 import {replaceFilters,matchBuild,recentHunts} from './player.mjs'
-import {CoverageLink,gearAlias} from './Coverage.jsx'
+import {CoverageLink} from './Coverage.jsx'
 
 const types=db.types,large=monsters.filter(m=>!m.small),byId=new Map(large.map(m=>[m.id,m]))
-const builds=makeSets(db,rentals)
 const stats=new Map()
 for(const r of footage){
  if(r.duplicateOf!=null)continue
@@ -78,7 +78,7 @@ export function BaseCamp({saved,favs}){
  </div>
  <div className="bookTitle"><h2>其他狩獵目標</h2><a href="?monsters=1">全部魔物 <ChevronRight size={16}/></a></div>
  <div className="quickHunts">{picks.map(k=><a key={k} href={link({monster:k,...pref&&{fight:pref}})}><img src={'/beasts/'+k+'.png'} alt=""/>{byId.get(k).name}</a>)}</div>
- <div className="myLists"><a href="?monsters=1&group=fav"><Star size={16}/>收藏魔物 {saved.length}</a><a href="?library=1&cat=3"><Star size={16}/>收藏裝備 {favs.length}</a></div>
+ <div className="myLists"><a href="?materials=1"><Pickaxe size={16}/>查素材</a><a href="?monsters=1&group=fav"><Star size={16}/>收藏魔物 {saved.length}</a><a href="?library=1&cat=3"><Star size={16}/>收藏裝備 {favs.length}</a></div>
  </>
 }
 export function BuildList({list,Art}){
@@ -95,17 +95,19 @@ export function FoundBuilds({hit,q,Art}){
 }
 export const hasBuild=hit=>builds.some(s=>matchBuild(s,hit))
 export function Builds({Art,norm}){
- const [f,set]=useState({q:params.get('q')||'',type:params.get('type')||'',source:params.get('source')||''})
+ const [f,set]=useState({gear:params.get('gear')||'',q:params.get('q')||'',type:params.get('type')||'',source:params.get('source')||''})
  const update=v=>{set({...f,...v});replaceFilters(v)}
  const hit=s=>f.q.trim().split(/\s+/).every(k=>norm(s).includes(norm(k)))
- const result=builds.filter(s=>(!f.type||s.type===f.type)&&(!f.source||s.kind===f.source)&&matchBuild(s,hit))
+ const ref=relations.get(f.gear)
+ const result=(ref?ref.sets:builds).filter(s=>(!f.type||s.type===f.type)&&(!f.source||s.kind===f.source)&&matchBuild(s,hit))
  return <>
- <div className="bookTitle"><h2><Layers3 size={20}/>配裝手冊</h2><a href={link({monsters:1,runs:'full',type:f.type})}>找玩家實戰 <ChevronRight size={15}/></a></div>
+ <div className="bookTitle"><h2><Layers3 size={20}/>配裝手冊</h2><a href={link({monsters:1,runs:ref?.runs.length?1:'full',gear:ref?.runs.length?f.gear:'',type:f.type})}>{ref?.runs.length?'同件實戰':'找玩家實戰'} <ChevronRight size={15}/></a></div>
+ {ref&&<div className="refFilter"><span>使用{gearName(ref.i)}的配裝</span><button onClick={()=>update({gear:''})}>移除條件 ×</button></div>}
  <div className="buildFilters"><label className="bookSearch"><Search size={18}/><input type="search" aria-label="搜尋配裝" placeholder="搜尋活動、武器或風格" value={f.q} onChange={e=>update({q:e.target.value})}/></label>
  <label className="bookFilter"><select aria-label="依武器找配裝" value={f.type} onChange={e=>update({type:e.target.value})}><option value="">全武器</option>{types.map(t=><option key={t}>{t}</option>)}</select><ChevronDown size={16}/></label></div>
  <div className="bookChoice sourceChoice">{['','體驗組合','官網範例','玩家轉錄'].map(source=><button aria-pressed={f.source===source} key={source} onClick={()=>update({source})}>{source||'全部'}</button>)}</div>
- <div className="bookMeta"><strong>{result.length} 套配裝</strong><button onClick={()=>update({q:'',type:'',source:''})}>清除篩選</button></div>
- {result.length?<BuildList list={result} Art={Art}/>:<p className="bookEmpty">這個條件還沒有配裝，請切換來源或清除篩選。</p>}
+ <div className="bookMeta"><strong>{result.length} 套配裝</strong><button onClick={()=>update({gear:'',q:'',type:'',source:''})}>清除篩選</button></div>
+ {result.length?<BuildList list={result} Art={Art}/>:<p className="bookEmpty">這個條件還沒有配裝。請切換來源或清除篩選。{f.type&&<a className="clearSearch" href={link({monsters:1,runs:'gear',type:f.type})}>查看{f.type}玩家的六件裝備 ›</a>}</p>}
  <p className="sourceNote">體驗組合保留遊戲內可辨識的部位。官網範例與玩家轉錄分開列出。<a href="?archive=1">查看活動紀錄</a></p><CoverageLink/>
  </>
 }
