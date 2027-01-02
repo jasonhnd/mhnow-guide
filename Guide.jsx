@@ -133,7 +133,7 @@ export default function Guide(props){
    <p>獵蟲若命中弱點，回到右肩後還能讓獵人的 SP 計量表持續增加一段時間。不同棍配備的獵蟲，攻擊動作和切斷、打擊特性也有差異。兩把面板接近的棍，適合的防具和節奏可能不同。</p>
    <h3>下一場可以觀察的六件事</h3>
    <ol className="studyList"><li>開場幾秒後第一次進入強化？</li><li>整場累計強化了多久？</li><li>獵蟲的追擊造成多少傷害？</li><li>獵蟲能否持續命中弱點？</li><li>一場能施放幾次 SP 技能？</li><li>風格動作能否配合獵蟲的出擊與回收？</li></ol>
-   <div className="links"><Ext to={glaive}>操蟲棍操作說明</Ext><Ext to="https://monsterhunternow.com/zh/news/insectglaivetraining">獵蟲與武器特性</Ext></div>
+   <div className="links"><a href="?weapon=操蟲棍">看操蟲棍打法</a><Ext to={glaive}>操蟲棍操作說明</Ext><Ext to="https://monsterhunternow.com/zh/news/insectglaivetraining">獵蟲與武器特性</Ext></div>
   </Chapter>
   <Chapter index={4}>
    <p>需要哪種素材，會改變你挑哪隻魔物、打哪個部位，以及願意花多少時間追著牠跑。</p>
@@ -141,14 +141,14 @@ export default function Guide(props){
    <h3>同一隻魔物，五種不同目標</h3>
    <Pairs rows={[[ '高星挑戰','看能否在限時內打出足夠的總傷害。'],['日常連戰','比較討伐速度和受傷頻率。'],['稀有素材','看指定部位的破壞成功率。'],['多人狩獵','看團隊輸出、控制和創造攻擊機會的能力。'],['極限競速','追求最短討伐時間。']]}/>
    <p>例如你今天只缺尾部素材，就值得考慮花時間繞到身後。破壞部位會多一次相應的報酬機會，但掉落隨機，並不保證取得指定素材。</p>
-   <div className="links"><Ext to={hunt}>部位破壞與報酬</Ext><Ext to={faq+'2265-driftsmelting/'}>漂移鍊成說明</Ext></div>
+   <div className="links"><a href="?materials=1">查素材來源與用途</a><a href="?library=1">試算強化</a><Ext to={hunt}>部位破壞與報酬</Ext><Ext to={faq+'2265-driftsmelting/'}>漂移鍊成說明</Ext></div>
   </Chapter>
   <Chapter index={5}>
    <p>官方預先準備了整套裝備，讓獵人暫時試用尚未持有或不熟悉的武器。租借前可查看武器、防具、裝備技能與風格。部分組合還包含漂移鍊成或風格強化。體驗數值固定，不套用活動加成。</p>
    <h3>從玩家角度看，試用有四個用途</h3>
    <Pairs rows={[[ '學習操作','先試武器的主要動作與攻擊節奏。'],['看懂搭配','觀察多個技能同時發動時，實際能打出什麼效果。'],['減少試錯','先體驗，再決定是否投入稀有素材。'],['安排成長','找出值得優先製作的裝備，規劃下一次狩獵。']]}/>
    <p>歷次體驗組合放在一起，可以看出官方如何示範不同打法。它們是有來源的配裝範本，官方沒有承諾每一套都能打出當前版本的最高傷害。</p>
-   <div className="links"><Ext to={faq+'2583-rental-sets/'}>官方體驗組合說明</Ext></div>
+   <div className="links"><a href="?builds=1&source=體驗組合">查體驗組合</a><Ext to={faq+'2583-rental-sets/'}>官方體驗組合說明</Ext></div>
   </Chapter>
   <Chapter index={6}>
    <p>先照遊戲畫面保留原裝，再分開分析它的打法。讀一套配裝時，可以依序問六個問題。</p>

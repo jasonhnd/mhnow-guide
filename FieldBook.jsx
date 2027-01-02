@@ -4,11 +4,13 @@ import {Search,BookOpen,Swords,Layers3,Compass,Shield,MapPin,Star,Target,Pickaxe
 import monsters from './monsters.json'
 import manual from './manual.json'
 import db from './gear.json'
+import {Supplies,SupplyDetail} from './Supplies.jsx'
+import {builds,materials,relations} from './catalog.js'
 import {MatIcon} from './Material.jsx'
 import './field.css'
 import {RunIndex,RunBanner,MonsterRuns} from './Runs.jsx'
 import Matchup,{initial} from './Matchup.jsx'
-import {BaseCamp,Builds,FoundBuilds,hasBuild,remember,runInfo,WeaponChoice,saveWeapon} from './Player.jsx'
+import {BaseCamp,BuildList,Builds,FoundBuilds,hasBuild,remember,runInfo,WeaponChoice,saveWeapon} from './Player.jsx'
 import {searchHunt,huntView,replaceFilters} from './player.mjs'
 import {damage} from './combat.js'
 
@@ -22,8 +24,6 @@ const arsenal=(kind,ele)=>url({library:1,cat:1,...kind&&{kind},...ele&&{ele}})
 const hunt=v=>url({monsters:1,...v})
 const types=db.types
 const weapons=types.map((type,j)=>all.find(i=>i.type===type&&i.key===['brac','ratha','velk','a-glav','zino','amat','s-zino','goss','mizu','espi','malz','v-mizu','brac','velk'][j])||all.find(i=>i.type===type&&i.img))
-const materialIndex=Object.create(null)
-for(const m of monsters)for(const [n] of m.mats)(materialIndex[n]??=[]).push(m)
 const owners=Object.fromEntries(large.flatMap(m=>m.gear.map(id=>[id,m])))
 const lookup=(s,norm)=>str=>s.trim().split(/\s+/).every(t=>norm(str).includes(norm(t)))
 const gearTitle=i=>i.key==='winter-25'?'禮物包裝弓':i.name
@@ -36,8 +36,14 @@ function Weak({m}){return <span className="weakLine">{m.small?m.mats[0][0]:m.wea
 function Deck({list}){return <div className="beastDeck">{list.map(m=><a className="beastMini" key={m.id} href={beast(m)}><Icon m={m}/><span><strong>{m.name}</strong><small>{m.species} · {m.area.join('、')||'特殊狩獵'}</small><Weak m={m}/></span></a>)}</div>}
 function GearRows({list,open,Art}){return <div className="fieldGear">{list.map(i=><button key={i.id} onClick={()=>open(i)}><span><Art i={i}/></span><div><strong>{gearTitle(i)}</strong><small>{i.type} · {i.slot?i.series:i.ele} · G{i.start} 起</small></div></button>)}</div>}
 export function GearRefs({i}){
- const m=owners[i.id]
- return <div className="gearRefs">{m&&<a href={beast(m)}><Icon m={m}/>{m.name}攻略</a>}{!i.slot&&manual[i.type]&&<a href={weapon(i.type)}><BookOpen size={17}/>{i.type}操作</a>}</div>
+ const m=owners[i.id],refs=relations.get(i.id)
+ return <div className="gearRefs">
+ {m&&<a href={url({monster:m.id,view:'loot',...!i.slot&&{fight:i.type}})}><Icon m={m}/>{m.name}掉落</a>}
+ {!i.slot&&manual[i.type]&&<a href={weapon(i.type)}><BookOpen size={17}/>{i.type}操作</a>}
+ {!!refs.sets.length&&<a href={url({builds:1,gear:i.id})}><Layers3 size={16}/>使用此裝備 · {refs.sets.length} 套</a>}
+ {!!refs.runs.length&&<a href={url({monsters:1,runs:1,gear:i.id})}><Swords size={16}/>同件實戰 · {refs.runs.length} 場</a>}
+ {!refs.runs.length&&!refs.sets.length&&<a href={i.slot?url({library:1,series:i.series}):url({monsters:1,runs:'full',type:i.type})}>{i.slot?'同系列裝備':'同類武器實戰'}</a>}
+ </div>
 }
 function ReadLinks({list}){return <div className="readList">{list.map(([href,title,tag])=><a href={href} key={href}><span>{title}</span><small>{tag}</small></a>)}</div>}
 function Entries({norm,open,Art,q}){
@@ -45,16 +51,16 @@ function Entries({norm,open,Art,q}){
  const duel=searchHunt(q,norm,large,types)
  const targets=monsters.filter(m=>hit(m.name+' '+m.species+' '+m.area.join(' ')+' '+m.weak.join(' ')))
  const paths=types.filter(n=>hit(n+' '+manual[n].core+' '+manual[n].action.join(' ')))
- const drops=Object.keys(materialIndex).filter(hit)
+ const drops=[...materials.values()].filter(m=>hit(m.keywords)).sort((a,b)=>Number(hit(b.name))-Number(hit(a.name))).map(m=>m.name)
  const eq=all.filter(i=>hit([gearTitle(i),i.name,i.ele,i.end,i.base,i.type,i.series,i.sk,i.skills?.map(s=>s[1]).join(' ')].filter(Boolean).join(' ')))
  return <div className="foundBook">
  {!!duel.matches.length&&<><Title icon={Target}>對戰攻略</Title>
  <div className="beastDeck">{duel.matches.map(m=><div key={m.id} className="duel"><Icon m={m}/><div><strong>{m.name} · {duel.type}</strong>
  <div><a href={url({monster:m.id,fight:duel.type})}>看打法</a><a href={url({monster:m.id,fight:duel.type,view:'runs'})}>{runInfo(m,duel.type)}</a></div></div></div>)}</div></>}
- {duel.type&&!duel.matches.length&&<div className="bookChoice"><a href={weapon(duel.type)}>{duel.type}操作</a><a href={url({monsters:1,runs:'full',type:duel.type})}>完整實戰</a><a href={url({builds:1,type:duel.type})}>配裝手冊</a></div>}
+ {duel.type&&!duel.matches.length&&<div className="bookChoice"><a href={weapon(duel.type)}>{duel.type}操作</a><a href={url({monsters:1,runs:'full',type:duel.type})}>完整實戰</a><BuildRoute type={duel.type}/></div>}
  {!duel.type&&!!paths.length&&<><Title icon={Swords}>武器操作</Title><div className="bookChoice">{paths.map(n=><a href={weapon(n)} key={n}>{n}</a>)}</div></>}
  {!!targets.length&&<><Title icon={PawPrint} href={hunt({find:q})} link={'全部 '+targets.length}>魔物</Title><Deck list={targets.slice(0,6)}/></>}
- {!!drops.length&&<><Title icon={Pickaxe} href={hunt({find:q})} link="查素材來源">狩獵素材</Title><div className="dropLinks">{drops.slice(0,8).map(n=><a key={n} href={url({material:n})}><MatIcon name={n}/>{n}</a>)}</div></>}
+ {!!drops.length&&<><Title icon={Pickaxe} href={url({materials:1,q})} link={"全部 "+drops.length+" 種"}>素材來源</Title><div className="dropLinks">{drops.slice(0,8).map(n=><a key={n} href={url({material:n})}><MatIcon name={n}/>{n}</a>)}</div></>}
  <FoundBuilds {...{hit,q,Art}}/>
  {!!eq.length&&<><Title icon={Shield} href={url({library:1,q})} link="搜尋裝備圖鑑">相關裝備</Title><GearRows {...{open,Art}} list={eq.slice(0,8)}/></>}
  {!duel.type&&!hasBuild(hit)&&!targets.length&&!paths.length&&!drops.length&&!eq.length&&<p className="bookEmpty">沒有相符結果，試試較短的名稱或技能關鍵字。</p>}
@@ -120,13 +126,6 @@ function Zones({m,mode,setMode}){
  {!!alt.length&&<details><summary>特殊狀態與部位破壞後（{alt.length}）</summary>{chart(alt)}</details>}</div>
  <p className="sourceNote">數值越高，該類攻擊越有效。橘色代表 <a href="https://mhnowcalc.com/zh/2026/11/10/hitzone-zh/" target="_blank" rel="noreferrer">肉質達 130 的弱點</a>。肉質與部位追加報酬參考 <a href="https://mhn.quest/" target="_blank" rel="noreferrer">MHN Quest</a> 社群紀錄。</p></>
 }
-function FindMaterial({name}){
- const list=materialIndex[name]||[]
- return <><a className="crumb" href="?monsters=1">魔物圖鑑</a>
- <div className="matHead"><MatIcon name={name}/><div><h2>{name}</h2><small>可獲得此素材的魔物 · {list.length}</small></div></div>
- <p className="sourceNote">星級表示可出現該素材的最低魔物強度，不保證每次掉落。部位追加表示破壞該部位時有機會額外取得，依 <a href="https://mhn.quest/" target="_blank" rel="noreferrer">MHN Quest</a> 社群紀錄整理。</p>
- <div className="beastDeck">{list.map(m=>{const r=m.mats.find(d=>d[0]===name);return <a key={m.id} className="beastMini" href={beast(m)}><Icon m={m}/><span><strong>{m.name}</strong><small>{m.area.join('、')||'特殊狩獵'}</small><b className="hitMat">{m.small?'小型魔物':(r[3]?'次元突變 · ':'')+'★'+Math.max(m.min,r[2])+' 起'}</b><Bonus m={m} name={name}/></span></a>})}</div></>
-}
 function Hunt({m,open,Art}){
  const [level,setLevel]=useState(()=>{
   const n=Number(params.get('stars'))
@@ -159,8 +158,9 @@ function Hunt({m,open,Art}){
  const fight=m.small||page==='fight',loot=m.small||page==='loot'
  const made=m.gear.map(id=>gear[id])
  const shown=made.filter(i=>part==='all'||(part==='armor')===!!i.slot)
- const drop=m.mats.filter(r=>r[2]<=level)
- const canUse=m.small?all.filter(i=>db.recipes[i.recipe]?.some(r=>r[m.mats[0][0]])):[]
+ const target=params.get('drop')
+ const drop=m.mats.filter(r=>r[2]<=level).sort((a,b)=>Number(b[0]===target)-Number(a[0]===target))
+ const canUse=m.small?[...materials.get(m.mats[0][0]).usage.values()].map(o=>o.i):[]
  return <article className="huntPage">
  <div className="huntTop">
  <a href="?monsters=1" className="crumb">‹ 魔物圖鑑</a>
@@ -187,20 +187,25 @@ function Hunt({m,open,Art}){
  })}</div></>}
  {loot&&<><div className="bookTitle"><h2><Pickaxe size={19}/>可獲得素材</h2>{!m.small&&<label className="bookFilter"><select aria-label="魔物強度" value={level} onChange={e=>{setLevel(+e.target.value);replaceFilters({stars:e.target.value})}}>{Array.from({length:11-m.min},(_,n)=>m.min+n).map(n=><option key={n} value={n}>{n===10?'全部星級':'★'+n+' 可取得'}</option>)}</select><ChevronDown size={16}/></label>}</div>
  {!!made.length&&<button className="runSkip" onClick={e=>e.currentTarget.closest('article').querySelector('.craftHere').scrollIntoView()}>查看可製作的 {made.length} 件裝備 ↓</button>}
- <div className="dropsGrid">{drop.map(([n,r,g,rift])=><a href={url({material:n})} key={n}><MatIcon name={n}/><span><strong>{n}</strong><small>{m.small?'小型魔物素材':(rift?'次元突變 · ':'')+'稀有度 '+r+' · ★'+Math.max(m.min,g)+' 起'}</small><Bonus m={m} name={n}/></span></a>)}</div>
+ {target&&m.mats.some(r=>r[0]===target)&&!drop.some(r=>r[0]===target)&&<button className="runSkip" onClick={()=>{setLevel(10);replaceFilters({stars:null})}}>{target}超出所選星級，查看全部星級</button>}
+ <div className="dropsGrid">{drop.map(([n,r,g,rift])=><a className={target===n?'selectedDrop':undefined} href={url({material:n})} key={n}><MatIcon name={n}/><span><strong>{n}</strong><small>{m.small?'小型魔物素材':(rift?'次元突變 · ':'')+'稀有度 '+r+' · ★'+Math.max(m.min,g)+' 起'}</small><Bonus m={m} name={n}/></span></a>)}</div>
  <p className="sourceNote">點素材查其他來源。{!m.small&&'星級為最低取得門檻，掉落與部位破壞報酬依實際狩獵結果。'}{m.mats.some(r=>r[3])?'標示次元突變的素材限對應個體。':''}</p>
  {!!made.length&&<><div className="craftHere"/><Title icon={Shield}>可製作裝備</Title>
  <Choices label="可製作裝備" list={[[ 'all','全部 '+made.length],['arms','武器 '+made.filter(i=>!i.slot).length],['armor','防具 '+made.filter(i=>i.slot).length]]} selected={part} choose={v=>{change(v);replaceFilters({craft:v})}}/>
  <GearRows {...{open,Art}} list={shown}/></>}
- {m.small&&<><Title icon={Shield}>用到此素材的裝備</Title><GearRows {...{open,Art}} list={canUse.slice(0,6)}/><p className="sourceNote">含生產與強化用量，列出其中六件。</p></>}
+ {m.small&&<><Title icon={Shield} href={url({library:1,mat:m.mats[0][0]})} link={"全部 "+canUse.length+" 件"}>用到此素材的裝備</Title><GearRows {...{open,Art}} list={canUse.slice(0,6)}/><p className="sourceNote">含生產與強化用量，列出其中六件。</p></>}
  </>}
  <button className="toTarget" onClick={()=>window.scrollTo(0,0)}>↑ 回到{m.name} · 切換武器</button>
  <div className="bookSources"><a href={m.url} target="_blank" rel="noreferrer">{m.small?'社群圖鑑 · GameWith':'官方魔物圖鑑'}</a>{m.extra&&<a href={m.extra} target="_blank" rel="noreferrer">火山目擊紀錄</a>}<a href="?monsters=1">全部魔物</a></div>
  </article>
 }
+function BuildRoute({type}){
+ return builds.some(s=>s.type===type)?<a href={url({builds:1,type})}>找配裝</a>:<a href={url({monsters:1,runs:'gear',type})}>實戰配裝</a>
+}
 function TypeCard({j,Art}){
  const n=types[j]
- return <a className="typeCard" href={weapon(n)}><span><Art i={weapons[j]}/></span><div><strong>{n}</strong><small>{manual[n].core}</small></div></a>
+ return <article className="weaponRoute"><a className="typeCard" href={weapon(n)}><span><Art i={weapons[j]}/></span><div><strong>{n}操作</strong><small>{manual[n].core}</small></div></a>
+ <div><a href={arsenal(n)}>武器庫 · {all.filter(i=>i.type===n).length}</a><BuildRoute type={n}/><a href={url({monsters:1,runs:'full',type:n})}>實戰</a></div></article>
 }
 function WeaponIndex({Art}){
  return <><Title icon={Swords} href={arsenal()} link="開啟武器庫">武器操作</Title>
@@ -220,31 +225,27 @@ function Bugs({open,Art}){
 }
 function Lesson({n,open,Art}){
  const g=manual[n],idx=types.indexOf(n),bug=n==='操蟲棍'
- const loadouts=db.sets.flatMap((s,j)=>s.type===n?[[url({kit:j+1}),s.items[0],'官網範例']]:[])
- db.records.forEach(([_,names],j)=>{if(db.items[names[0]].type===n)loadouts.push([url({record:j+1}),names[0],'玩家轉錄'])})
- if(bug)loadouts.push(['?ig=water','嵐龍 · 水','體驗紀錄'],['?ig=ice','三週年 · 冰牙龍','體驗紀錄'],['?ig=fire','棘龍 · 火','部分紀錄'])
- const win={'單手劍':['drill','雪鏟'],'雙劍':['spiral','花環雙劍'],'弓':['bow','禮物包裝弓']}[n]
- if(win)loadouts.push(['?winter='+win[0],win[1],'冬日祭風格'])
+ const loadouts=builds.filter(s=>s.type===n)
  const list=all.filter(i=>i.type===n)
  return <article className="lesson">
  <div className="bookMeta"><a className="crumb" href="?weapon=all">全部武器</a><label className="bookFilter"><select aria-label="切換武器" value={n} onChange={e=>location.assign(weapon(e.target.value))}>{types.map(v=><option key={v}>{v}</option>)}</select><ChevronDown size={16}/></label></div>
  <div className="lessonIntro"><div><small>基本風格 · 操作與實戰</small><h2>{n}</h2><p>{g.core}</p></div><Art i={weapons[idx]}/></div>
- <div className="bookChoice"><a href={url({monsters:1,runs:'full',type:n})}>看實戰</a><a href={url({builds:1,type:n})}>找配裝</a><a href={arsenal(n)}>查強化素材</a></div>
+ <div className="bookChoice"><a href={url({monsters:1,runs:'full',type:n})}>看實戰</a><BuildRoute type={n}/><a href={arsenal(n)}>查強化素材</a></div>
  <Title icon={Target}>開場怎麼打</Title><p className="bookBlock">{g.opening}</p>
  <Title icon={Swords}>基本操作</Title><ol className="inputs">{g.action.map(v=><li key={v}>{v}</li>)}</ol>
  <Title icon={Eye}>抓準出手時機</Title><div className="twoTips"><section><h3>出現破綻時</h3><p>{g.punish}</p></section><section><h3>容易失手的地方</h3><p>{g.risk}</p></section></div>
  {bug&&<Bugs {...{open,Art}}/>}
  <Title icon={Shield} href={arsenal(n)} link={'全部 '+list.length+' 把'}>選擇武器屬性</Title>
  <div className="bookChoice">{['無屬性',...el].filter(x=>list.some(i=>i.ele===x)).map(x=><a key={x} href={arsenal(n,x)}>{x} · {list.filter(i=>i.ele===x).length}</a>)}</div>
- {!!loadouts.length&&<><Title icon={Layers3}>配裝與打法紀錄</Title><ReadLinks list={loadouts}/></>}
+ {!!loadouts.length&&<><Title icon={Layers3} href={url({builds:1,type:n})} link="全部配裝">配裝與打法紀錄</Title><BuildList list={loadouts} Art={Art}/></>}
  <p className="sourceNote">操作依據 <a target="_blank" rel="noreferrer" href={g.url}>官方{n}說明</a>。出手時機為實戰分析，變更風格後請對照該風格的操作說明。</p></article>
 }
 export default function FieldBook({tab,...props}){
  let m=byName[params.get('monster')],n=params.get('weapon')
+ if(tab===11)return params.has('material')?<SupplyDetail name={params.get('material')} {...props}/>:<Supplies {...props}/>
  if(tab===10)return <Builds {...props}/>
  if(tab===7&&params.has('runs'))return <RunIndex {...props}/>
  if(tab===7&&!params.has('material')&&!m)return <List {...props}/>
- if(tab===7&&params.has('material'))return <FindMaterial name={params.get('material')}/>
  if(tab===7)return <Hunt m={m} {...props}/>
  if(tab===8)return Object.hasOwn(manual,n)?<Lesson n={n} {...props}/>:<WeaponIndex {...props}/>
  return <Home {...props}/>
